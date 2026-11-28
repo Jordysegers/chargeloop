@@ -77,9 +77,7 @@ window.CL.ld=ld;
 (async function(){var def=SEO[page];if(!def)return;
  var pn=location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'').replace(/(.)\/$/,'$1')||'/',site='https://chargeloop.nl';
  if(pn===def.p){var l=document.head.querySelector('link[rel="canonical"]');if(!l){l=document.createElement('link');l.rel='canonical';document.head.appendChild(l)}l.href=site+def.p;setMeta('property','og:url',site+def.p)}
- var m=await imgs(),o=(m.__seo||{})[page]||{};
- if(o.t){document.title=o.t;setMeta('property','og:title',o.t)}
- if(o.d){setMeta('name','description',o.d);setMeta('property','og:description',o.d)}
+ /* titel en beschrijving uit Beheer zet de server (middleware.js) in de HTML */
  if(page==='home'){var c=await contact(),same=[c.facebook,c.instagram,c.linkedin].filter(function(x){return /^https?:/.test(x||'')});
   var org={'@type':'Organization','@id':site+'/#org',name:'ChargeLoop',url:site+'/',logo:site+'/icon-512.png',slogan:'Tap, Charge & Return.',description:document.querySelector('meta[name="description"]').getAttribute('content')};
   if(c.email)org.email=c.email;if(c.tel)org.telephone=c.tel;if(same.length)org.sameAs=same;
