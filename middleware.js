@@ -64,6 +64,10 @@ export function applySeo(html, o) {
     html = html.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(d) + '">');
     html = html.replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(d) + '">');
   }
+  if (o && o.ni === true && !/max-image-preview/.test(html)) {
+    // Geen afbeelding naast deze pagina in de zoekresultaten (deelafbeelding voor WhatsApp e.d. blijft)
+    html = html.replace('</head>', '<meta name="robots" content="max-image-preview:none"></head>');
+  }
   return html;
 }
 
@@ -76,7 +80,7 @@ export default async function middleware(request) {
 
     const seo = await loadSeo();
     const o = seo && seo[key];
-    if (!o || (!clean(o.t, 120) && !clean(o.d, 320))) return next(); // niets ingesteld: standaardpagina
+    if (!o || (!clean(o.t, 120) && !clean(o.d, 320) && o.ni !== true)) return next(); // niets ingesteld: standaardpagina
 
     const res = await fetch(url.toString(), { headers: { [SKIP]: '1', accept: 'text/html' } });
     const type = res.headers.get('content-type') || '';

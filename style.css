@@ -1394,3 +1394,7 @@ footer .copy{border-top-color:rgba(255,255,255,.16)}
 .fq-intro{background:var(--navy);color:#fff;border-radius:24px;padding:24px 26px;margin:6px 0 16px}
 .fq-intro b{display:block;font:400 1.35rem/1.15 var(--h);text-transform:uppercase;margin-bottom:8px}
 .fq-intro p{color:#C9D6E2;font-size:15px;line-height:1.6;margin:0}.fq-intro p+p{margin-top:8px}
+/* v116 SEO-beheer: vinkje geen afbeelding in Google */
+.seo-f label.seo-cb{display:flex;align-items:center;gap:10px;font-weight:500;cursor:pointer}
+.seo-f label.seo-cb input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--navy)}
+.seo-gi{float:right;width:92px;height:92px;object-fit:cover;border-radius:10px;margin:0 0 8px 14px}
