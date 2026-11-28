@@ -53,7 +53,7 @@ async function loadSeo() {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const clean = (s, n) => (typeof s === 'string' ? s.replace(/\s+/g, ' ').trim().slice(0, n) : '');
 
-export function applySeo(html, o) {
+export function applySeo(html, o, key) {
   const t = clean(o && o.t, 120);
   const d = clean(o && o.d, 320);
   if (t) {
@@ -63,6 +63,11 @@ export function applySeo(html, o) {
   if (d) {
     html = html.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(d) + '">');
     html = html.replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(d) + '">');
+  }
+  if (o && key && typeof o.img === 'number' && o.img > 0) {
+    // Eigen afbeelding uit Beheer voor Google en gedeelde links
+    const img = 'https://chargeloop.nl/seo-afbeelding/' + key + '.jpg?v=' + Math.floor(o.img);
+    html = html.replace(/<meta property="og:image" content="[^"]*">/, '<meta property="og:image" content="' + img + '">');
   }
   if (o && o.ni === true && !/max-image-preview/.test(html)) {
     // Geen afbeelding naast deze pagina in de zoekresultaten (deelafbeelding voor WhatsApp e.d. blijft)
@@ -80,13 +85,13 @@ export default async function middleware(request) {
 
     const seo = await loadSeo();
     const o = seo && seo[key];
-    if (!o || (!clean(o.t, 120) && !clean(o.d, 320) && o.ni !== true)) return next(); // niets ingesteld: standaardpagina
+    if (!o || (!clean(o.t, 120) && !clean(o.d, 320) && o.ni !== true && !(o.img > 0))) return next(); // niets ingesteld: standaardpagina
 
     const res = await fetch(url.toString(), { headers: { [SKIP]: '1', accept: 'text/html' } });
     const type = res.headers.get('content-type') || '';
     if (!res.ok || !type.includes('text/html')) return next();
 
-    const html = applySeo(await res.text(), o);
+    const html = applySeo(await res.text(), o, key);
     const headers = new Headers(res.headers);
     headers.delete('content-length');
     headers.delete('content-encoding');

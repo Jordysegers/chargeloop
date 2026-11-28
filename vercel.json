@@ -54,6 +54,10 @@
   {
    "source": "/robots.txt",
    "destination": "/api/seo?f=robots"
+  },
+  {
+   "source": "/seo-afbeelding/:p",
+   "destination": "/api/seoimg?p=:p"
   }
  ]
 }
