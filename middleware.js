@@ -4,7 +4,11 @@
 // gewoon de normale statische pagina met de standaardteksten.
 
 export const config = {
-  matcher: ['/', '/faq', '/contact', '/voor-bedrijven', '/evenementen-en-festivals', '/vind-een-station'],
+  matcher: [
+    '/', '/faq', '/contact', '/voor-bedrijven', '/evenementen-en-festivals', '/vind-een-station',
+    // Afbeeldingen: zodat je in Beheer > Media per afbeelding kunt kiezen dat Google hem niet toont
+    '/(.*\\.(?:webp|jpg|jpeg|png|gif))', '/seo-afbeelding/:path*',
+  ],
 };
 
 const PAGES = {
@@ -22,10 +26,11 @@ const SB_KEY = (typeof process !== 'undefined' && process.env && process.env.SUP
 
 const SKIP = 'x-cl-seo-pass';
 const TTL = 60 * 1000; // instellingen max. 1 minuut vasthouden per server-instantie
-let cache = { at: 0, data: null };
+let cache = { at: 0, data: null, media: null };
 
-function next() {
-  return new Response(null, { headers: { 'x-middleware-next': '1' } });
+function next(extra) {
+  // Doorgaan naar de gewone pagina of het bestand; extra = headers die aan het antwoord worden toegevoegd
+  return new Response(null, { headers: Object.assign({ 'x-middleware-next': '1' }, extra || {}) });
 }
 
 async function loadSeo() {
@@ -33,21 +38,27 @@ async function loadSeo() {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 800);
   try {
-    const r = await fetch(SB_URL + '/rest/v1/kv?select=data&collection=eq.settings&id=eq.seo', {
+    // SEO-teksten (settings/seo) en de Media-instellingen (settings/media) in één verzoek
+    const r = await fetch(SB_URL + '/rest/v1/kv?select=id,data&collection=eq.settings&id=in.(seo,media)', {
       headers: { apikey: SB_KEY }, // zoals sb.js: alleen de openbare sleutel
       signal: ctrl.signal,
     });
-    if (!r.ok) { cache = { at: Date.now(), data: cache.data || {} }; return cache.data; }
+    if (!r.ok) { cache = { at: Date.now(), data: cache.data || {}, media: cache.media || {} }; return cache.data; }
     const rows = await r.json();
-    const data = (rows && rows[0] && rows[0].data && typeof rows[0].data === 'object') ? rows[0].data : {};
-    cache = { at: Date.now(), data };
-    return data;
+    const pick = (id) => { const x = (rows || []).find((w) => w && w.id === id); return x && x.data && typeof x.data === 'object' ? x.data : {}; };
+    cache = { at: Date.now(), data: pick('seo'), media: pick('media') };
+    return cache.data;
   } catch (e) {
-    cache = { at: Date.now(), data: cache.data || {} }; // fout: even niet opnieuw proberen, zodat bezoekers niet wachten
+    cache = { at: Date.now(), data: cache.data || {}, media: cache.media || {} }; // fout: even niet opnieuw proberen, zodat bezoekers niet wachten
     return cache.data;
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function loadMedia() {
+  await loadSeo();
+  return cache.media || {};
 }
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -80,6 +91,13 @@ export default async function middleware(request) {
   try {
     if (request.method !== 'GET' || request.headers.get(SKIP)) return next();
     const url = new URL(request.url);
+    if (/\.(?:webp|jpe?g|png|gif)$/i.test(url.pathname) || url.pathname.startsWith('/seo-afbeelding/')) {
+      // Afbeelding die in Beheer > Media op "Niet in Google" staat: blijft werken op de site, maar Google toont hem niet
+      const media = await loadMedia();
+      const name = decodeURIComponent(url.pathname.slice(1));
+      if (media.hide && media.hide[name] === true) return next({ 'x-robots-tag': 'noindex, noimageindex' });
+      return next();
+    }
     const key = PAGES[url.pathname];
     if (!key) return next();
 

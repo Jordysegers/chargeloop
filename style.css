@@ -1404,3 +1404,19 @@ footer .copy{border-top-color:rgba(255,255,255,.16)}
 .seo-id{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--navy)}
 .seo-in{flex-basis:100%;color:var(--muted);font-size:13px}
 .seo-f label.seo-ib{display:inline-flex;align-items:center;color:#fff;font-size:14px;gap:0}
+/* Beheer: Media */
+.md-f{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 16px}.md-f button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--navy)}.md-f button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.md-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.md-c{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}.md-c[hidden]{display:none}
+.md-t{display:block;height:170px;box-sizing:border-box;background:#F4F1EC;padding:10px}.md-t img{width:100%;height:100%;object-fit:contain;display:block}
+.md-c.off .md-t img{opacity:.45}
+.md-i{display:grid;gap:6px;padding:12px 14px 14px}.md-i b{font-size:14px;word-break:break-all;color:var(--navy)}.md-i>span{font-size:13px;color:var(--muted)}.md-i em{font-style:normal;color:#B26A00}
+.md-sw{display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:4px;font-size:14px;font-weight:500;color:var(--navy)}
+.md-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.md-sw i{flex:none;width:38px;height:22px;border-radius:999px;background:#C9CED6;position:relative;transition:background .15s}
+.md-sw i:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.md-sw input:checked+i{background:#2E9E5B}.md-sw input:checked+i:after{transform:translateX(16px)}
+.md-sw input:focus-visible+i{outline:2px solid var(--navy);outline-offset:2px}
+.md-c.off .md-st{color:#C0392B}
+.md-w{font-size:12.5px;color:#B26A00;line-height:1.4}
+.md-tip{margin-top:22px;padding:14px 16px;border-radius:12px;background:#F4F1EC;font-size:14px;line-height:1.5;color:var(--navy)}
