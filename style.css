@@ -1382,3 +1382,22 @@ p:has(>.wai){margin-top:18px}
 .top.small .hero{padding:72px 0 80px!important}
 @media(max-width:700px){.top.small .hero{padding:40px 0 56px!important}}
 .b-navy,footer{background:#022943}
+/* v108 footer: slotregel met twee acties, kolommen, rustige onderrand */
+footer{background:#011D31!important;padding:80px 0 32px}
+footer .ftop{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:56px;margin-bottom:56px;border-bottom:1px solid rgba(255,255,255,.12)}
+footer .fsig{margin:0;font:400 clamp(3rem,7vw,6rem)/.9 var(--h);text-transform:uppercase;color:#fff;letter-spacing:.005em}
+footer .fsig span,footer .fsig em{display:inline}
+footer .fsig em{font-style:normal;color:var(--or)}
+footer .fact{display:flex;gap:12px;flex-wrap:wrap}
+footer a.fb{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:10px;font:600 16px var(--b);text-decoration:none;border:1.5px solid transparent}
+footer a.fb-or{background:var(--or);color:#022943}footer a.fb-or:hover{background:#FF7D36;color:#022943}
+footer a.fb-ln{color:#fff;border-color:rgba(255,255,255,.3)}footer a.fb-ln:hover{border-color:#fff}
+footer .fcols{gap:48px}
+footer h4{font:600 14px var(--b)!important;text-transform:none!important;letter-spacing:0!important;color:#7F98AE;margin-bottom:16px!important}
+footer a{padding:5px 0}
+footer .ftel{font:400 1.5rem/1.2 var(--h)!important;color:#fff!important;padding:0 0 10px!important}
+footer .soc a{background:rgba(255,255,255,.08)!important}
+footer .copy{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12)!important;color:#7F98AE;font-size:14px}
+footer .copy a.ftt{display:inline;padding:0;color:#B9CBDB}
+@media(max-width:700px){footer{padding:56px 0 calc(32px + env(safe-area-inset-bottom))}footer .ftop{padding-bottom:40px;margin-bottom:40px}footer .fact{width:100%}footer a.fb{flex:1;justify-content:center;padding:0 16px}}
+@media(max-width:520px){footer .fcols{grid-template-columns:1fr 1fr;gap:32px 16px}footer .fcols>div:first-child,footer .fcols>div:last-child{grid-column:1/-1}footer a.fb{font-size:15px;padding:0 12px;white-space:nowrap}}

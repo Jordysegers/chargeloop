@@ -21,15 +21,16 @@ body[data-page=home]{background:#fff}
 .hb-nv{background:var(--nv);color:#fff}.hb-nv:hover{background:var(--nv2)}
 .hb-wh{background:#fff;color:var(--nv)}.hb-wh:hover{background:var(--sd)}
 
-/* hero: foto van een station op de bar, tekst op het donkere deel */
-.top.hx{position:relative;background:#022943 url(zaak-cafe.webp) 72% 50%/cover no-repeat!important;padding-bottom:0}
-.top.hx::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,41,67,.94) 0%,rgba(2,41,67,.82) 38%,rgba(2,41,67,.2) 72%,rgba(2,41,67,0) 100%);pointer-events:none}
-.top.hx>.wrap{position:relative;z-index:2}
-.hx-in{padding:88px 0 168px;max-width:600px}
-body[data-page=home] .top.hx h1{color:#fff;font:400 clamp(3.6rem,8vw,7rem)/.9 var(--h);text-transform:uppercase;letter-spacing:.005em;margin:0;white-space:normal}
+/* hero: vlak navy, tekst links, scherpe foto van een echt station rechts */
+.top.hx{position:relative;background:#022943!important;padding-bottom:0}
+.hx-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center;padding:56px 0 160px}
+.hx-in{max-width:560px}
+body[data-page=home] .top.hx h1{color:#fff;font:400 clamp(3.4rem,6.4vw,6.2rem)/.92 var(--h);text-transform:uppercase;letter-spacing:.005em;margin:0;white-space:normal}
 .top.hx h1 span,.top.hx h1 em{display:block}
 .top.hx h1 em{font-style:normal;color:var(--or)}
-.hx-l{color:#D5E1EC;font-size:1.1rem;line-height:1.65;max-width:44ch;margin:28px 0 0}
+.hx-l{color:#C9D8E6;font-size:1.1rem;line-height:1.65;max-width:42ch;margin:28px 0 0}
+.hx-ph{margin:0;aspect-ratio:5/4;border-radius:20px;overflow:hidden;background:#0B3757}
+.hx-ph img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;display:block}
 
 /* twee ingangen die over de onderrand van de foto vallen */
 .hx-dr{position:relative;z-index:3;margin-top:-104px}
@@ -47,15 +48,17 @@ body[data-page=home] .top.hx h1{color:#fff;font:400 clamp(3.6rem,8vw,7rem)/.9 va
 .x-dg svg{width:18px;height:18px;transition:transform .2s var(--ease)}
 .x-door:hover .x-dg svg{transform:translateX(4px)}
 
-/* tap charge return */
+/* tap charge return: kaarten met foto en een concreet feit */
 .h-tcr{padding-top:112px!important}
-.x-tcr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.x-tcr li{display:flex;flex-wrap:wrap;align-items:flex-end;align-content:flex-start;gap:0 12px;margin:0;padding:0}
-.x-tcr figure{flex:0 0 100%;margin:0 0 24px;aspect-ratio:4/3.4;border-radius:14px;overflow:hidden;background:var(--sd)}
+.x-tcr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:none}
+.x-tcr li{margin:0;padding:8px;background:var(--sd);border-radius:20px;display:flex;flex-direction:column}
+.x-tcr figure{margin:0;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#EAE3D9}
 .x-tcr figure img{width:100%;height:100%;object-fit:cover;display:block}
-.x-no{font:600 14px/1 var(--b);padding-bottom:7px;color:var(--ord);font-variant-numeric:tabular-nums}
-.x-tcr h3{font:400 clamp(2.4rem,3.6vw,3.2rem)/1 var(--h);color:var(--nv);margin:0}
-.x-tcr p{flex:0 0 100%;margin:12px 0 0;font-size:1rem;line-height:1.6;max-width:36ch}
+.x-sc{padding:24px 20px 16px;display:flex;flex-direction:column;flex:1}
+.x-tcr h3{font:400 clamp(2.2rem,3.2vw,2.8rem)/1 var(--h);color:var(--nv);margin:0}
+.x-tcr p{margin:12px 0 20px;font-size:1rem;line-height:1.6;flex:1}
+.x-sf{display:flex;align-items:center;gap:10px;padding-top:16px;border-top:1px solid var(--hl);font:600 14px var(--b);color:var(--nv)}
+.x-sf svg{width:18px;height:18px;flex:none;color:var(--ord)}
 
 /* prijzen naast elkaar, als een prijslijst */
 .h-pr{background:var(--sd)}
@@ -75,16 +78,23 @@ body[data-page=home] .top.hx h1{color:#fff;font:400 clamp(3.6rem,8vw,7rem)/.9 va
 .x-led-z dl>div:nth-child(3) dd{color:var(--or)}
 .x-pr-n{margin:20px 0 0;font-size:15px}
 
-/* formaten */
-.x-m-g{display:grid;grid-template-columns:repeat(4,1fr)}
-.x-m{display:block;text-decoration:none;color:inherit;padding:24px 20px 8px;border-right:1px solid var(--hl)}
-.x-m:first-child{padding-left:0}.x-m:last-child{border-right:0;padding-right:0}
-.x-mi{height:240px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:20px}
-.x-mi img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .4s var(--ease)}
-.x-m:hover .x-mi img{transform:translateY(-4px)}
-.x-m h3{font:400 1.5rem/1 var(--h);color:var(--nv);margin:0 0 6px}
-.x-ms{font-size:14px;margin:0 0 8px;font-variant-numeric:tabular-nums;color:var(--ord)!important;font-weight:600}.x-ms span{display:block;color:var(--mt);font-weight:500}
-.x-m p{font-size:15px;line-height:1.55;margin:0}
+/* formaten: op ware grootte naast elkaar, met maatlat */
+.x-stg{--px:1.75px;position:relative;display:grid;grid-template-columns:repeat(4,1fr);align-items:end;height:calc(180*var(--px) + 72px);padding:40px 0 0;background:var(--sd);border-radius:20px 20px 0 0;overflow:hidden}
+.x-stg::after{content:"";position:absolute;left:0;right:0;bottom:32px;height:1px;background:rgba(2,41,67,.25)}
+.x-gl{position:absolute;left:0;right:0;bottom:calc(32px + var(--h)*var(--px));border-top:1px dashed rgba(2,41,67,.16)}
+.x-gl i{position:absolute;left:16px;top:-9px;font:500 12px/1 var(--b);font-style:normal;color:var(--mt);background:var(--sd);padding:2px 4px;font-variant-numeric:tabular-nums}
+.x-sp{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.x-sp img{height:calc(var(--h)*var(--px));width:auto;display:block;filter:drop-shadow(0 6px 8px rgba(2,41,67,.12))}
+.x-sp::after{content:"";display:block;height:32px}
+.x-m-g{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hl);border:1px solid var(--hl);border-top:0;border-radius:0 0 20px 20px;overflow:hidden;padding-left:0}
+.x-m{display:flex;flex-direction:column;text-decoration:none;color:inherit;padding:24px;background:#fff;transition:background-color .2s var(--ease)}
+.x-m:hover{background:#FBF9F6}
+.x-m h3{font:400 1.5rem/1 var(--h);color:var(--nv);margin:0 0 8px}
+.x-ms{font-size:14px;margin:0 0 12px;font-variant-numeric:tabular-nums;color:var(--ord)!important;font-weight:600}.x-ms span{display:block;color:var(--mt);font-weight:500;margin-top:2px}
+.x-m p{font-size:15px;line-height:1.55;margin:0 0 20px;flex:1}
+.x-m p.x-ms{flex:none;margin:0 0 12px;font-size:14px}
+.x-ml{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--b);color:var(--nv)}
+.x-ml svg{width:16px;height:16px;transition:transform .2s var(--ease)}.x-m:hover .x-ml svg{transform:translateX(4px)}
 
 /* evenementen: foto over de volle breedte */
 .h-ev{position:relative;padding:0!important;min-height:560px;display:flex;align-items:flex-end;overflow:hidden;background:var(--nv)}
@@ -118,22 +128,20 @@ body[data-page=home] .top.hx h1{color:#fff;font:400 clamp(3.6rem,8vw,7rem)/.9 va
 @media(max-width:960px){
 .hm section{padding:72px 0}
 .x-hd{grid-template-columns:1fr;gap:12px}
-.x-tcr{grid-template-columns:1fr;gap:48px}
-.x-tcr figure{aspect-ratio:16/11}
+.x-tcr{grid-template-columns:1fr;gap:12px}
+.hx-g{grid-template-columns:1fr;gap:32px;padding:40px 0 136px}
 .x-pr-g,.x-fq-g,.x-a-g{grid-template-columns:1fr;gap:32px}
 .x-m-g{grid-template-columns:1fr 1fr}
-.x-m{padding:24px 16px 24px!important;border-bottom:1px solid var(--hl)}
-.x-m:nth-child(2n){border-right:0}
+.x-stg{--px:1.4px}
 }
 @media(max-width:700px){
-.top.hx{background-position:78% 50%!important}
-.top.hx::after{background:linear-gradient(180deg,rgba(2,41,67,.9) 0%,rgba(2,41,67,.78) 55%,rgba(2,41,67,.55) 100%)}
-.hx-in{padding:48px 0 136px}
+.hx-g{padding:24px 0 128px;gap:28px}
+.hx-ph{aspect-ratio:4/3;border-radius:16px}
 body[data-page=home] .top.hx h1{font-size:clamp(3.2rem,16vw,4.6rem)}
 .hx-dr{margin-top:-96px}
 .x-dr-g{grid-template-columns:1fr;gap:12px}
 .x-door{min-height:0;padding:24px}
-.x-mi{height:180px}
+.x-stg{--px:1.15px;padding:32px 0 0}.x-gl i{left:auto;right:6px;font-size:11px}.x-m{padding:20px 16px}
 .x-led{padding:24px}
 .x-led dd{font-size:1.6rem}
 .h-ev{min-height:520px}.h-ev::after{background:linear-gradient(0deg,rgba(2,41,67,.95) 0%,rgba(2,41,67,.7) 50%,rgba(2,41,67,.1) 85%)}
