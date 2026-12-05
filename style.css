@@ -1401,3 +1401,7 @@ footer .copy{display:flex;justify-content:space-between;align-items:center;gap:1
 footer .copy a.ftt{display:inline;padding:0;color:#B9CBDB}
 @media(max-width:700px){footer{padding:56px 0 calc(32px + env(safe-area-inset-bottom))}footer .ftop{padding-bottom:40px;margin-bottom:40px}footer .fact{width:100%}footer a.fb{flex:1;justify-content:center;padding:0 16px}}
 @media(max-width:520px){footer .fcols{grid-template-columns:1fr 1fr;gap:32px 16px}footer .fcols>div:first-child,footer .fcols>div:last-child{grid-column:1/-1}footer a.fb{font-size:15px;padding:0 12px;white-space:nowrap}}
+/* v109 footer: rustige slotregel, geen oranje vlak naast navy */
+footer .fsig{font:400 clamp(1.6rem,2.6vw,2.2rem)/1.1 var(--h)!important;max-width:22ch}
+footer a.fb-or{background:#fff!important;color:#022943!important}footer a.fb-or:hover{background:#F6F2EC!important}
+@media(max-width:420px){#sbar{padding-left:18px}.sb-t b{font:600 14px/1.25 var(--b)!important;text-transform:none!important;letter-spacing:0!important}}
