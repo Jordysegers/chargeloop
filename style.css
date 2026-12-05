@@ -1378,14 +1378,13 @@ nav.main a.btn.find{color:var(--navy)}
 .b-navy .label,.why .label,.top .label,footer .label{color:var(--or)}
 .head .label{justify-content:center}
 /* hero op de homepage: zand, tekst links, station rechts */
-body[data-page=home] .top{background:var(--bg);color:var(--navy)}
 .hero h1 em{background:none;-webkit-text-fill-color:currentColor;color:var(--or);animation:none}
 .hero.hsplit{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;text-align:left;max-width:none;padding:48px 0 80px}
-.hsplit h1{color:var(--navy);font-size:clamp(3.4rem,7vw,6rem)}
-.hsplit h1 em{display:block;color:var(--or-big)}
-.hsplit .lead{color:var(--muted);margin:24px 0 32px;max-width:44ch;font-size:1.12rem}
+.hsplit h1{color:#fff;font-size:clamp(3.4rem,7vw,6rem)}
+.hsplit h1 em{display:block;color:var(--or)}
+.hsplit .lead{margin:24px 0 32px;max-width:44ch;font-size:1.12rem}
 .hsplit .cta{justify-content:flex-start}
-.hv img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.hv img{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
 @media(max-width:860px){.hero.hsplit{grid-template-columns:1fr;gap:32px;padding:24px 0 56px}.hv img{max-width:400px}}
 @media(max-width:480px){.hsplit .cta .btn{flex:1 1 100%}}
 /* locaties: rustige rij, iconen gedempt */
@@ -1406,7 +1405,7 @@ body[data-page=home] .top{background:var(--bg);color:var(--navy)}
 .hlp{border-radius:var(--r-card)}
 footer .copy{border-top-color:rgba(255,255,255,.14)}
 footer .soc a{background:rgba(255,255,255,.1)}
-.hero.hsplit p.lead{color:var(--muted)}
+.hero.hsplit p.lead{color:#C9D8E6}
 .vs small{text-transform:none;letter-spacing:0;font-size:14px}
 .step h3::before{color:var(--navy)}
 .mdl .mst,.mdl.feat .mst{background:var(--navy)}
