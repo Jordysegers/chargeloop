@@ -1404,3 +1404,17 @@ footer .copy{border-top-color:rgba(255,255,255,.16)}
 .seo-id{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--navy)}
 .seo-in{flex-basis:100%;color:var(--muted);font-size:13px}
 .seo-f label.seo-ib{display:inline-flex;align-items:center;color:#fff;font-size:14px;gap:0}
+/* v107 twee ingangen onder de hero: gasten en ondernemers */
+.drs{position:relative;z-index:3;padding:24px 0 0!important;margin-top:0}
+.drs-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dr{display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:28px 32px;border-radius:20px;background:#fff;color:var(--navy);text-decoration:none;box-shadow:0 12px 32px rgba(2,41,67,.12);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.dr:hover{transform:translateY(-3px)}
+.dr:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.dr-l{font:600 14px var(--b);color:#B84308}
+.dr b{font:400 clamp(1.7rem,2.8vw,2.3rem)/1 var(--h);text-transform:uppercase;letter-spacing:.01em}
+.dr-t{font-size:15px;line-height:1.55;color:var(--muted);max-width:42ch}
+.dr-g{display:inline-flex;align-items:center;gap:8px;font:600 16px var(--b);margin-top:12px}
+.dr-g svg{width:18px;height:18px;color:var(--or);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.dr:hover .dr-g svg{transform:translateX(4px)}
+@media(max-width:700px){.drs{padding-top:16px!important}.drs-g{grid-template-columns:1fr;gap:12px}.dr{padding:24px}}
+@media(prefers-reduced-motion:reduce){.dr,.dr-g svg{transition:none}}
