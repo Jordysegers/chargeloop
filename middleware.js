@@ -95,6 +95,10 @@ export default async function middleware(request) {
       // Afbeelding die in Beheer > Media op "Niet in Google" staat: blijft werken op de site, maar Google toont hem niet
       const media = await loadMedia();
       const name = decodeURIComponent(url.pathname.slice(1));
+      if (media.del && media.del[name] === true) {
+        // In Beheer > Media verwijderd: voor iedereen weg, en Google haalt hem sneller uit de index
+        return new Response('Deze afbeelding is verwijderd.', { status: 410, headers: { 'content-type': 'text/plain; charset=utf-8', 'x-robots-tag': 'noindex, noimageindex', 'cache-control': 'no-store' } });
+      }
       if (media.hide && media.hide[name] === true) return next({ 'x-robots-tag': 'noindex, noimageindex' });
       return next();
     }
