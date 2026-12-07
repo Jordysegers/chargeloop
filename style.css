@@ -1511,3 +1511,13 @@ main>section:nth-of-type(even):not(.b-navy){background:#EDF1F6!important}
 main>section:nth-of-type(even) .mdl:not(.feat) .mst{background:#fff!important}
 main>section:nth-of-type(even) .card,main>section:nth-of-type(even) details,main>section:nth-of-type(even) .crow,main>section:nth-of-type(even) .vs-o{background:#fff}
 .b-navy::before,.b-navy::after{display:none!important}.b-navy{background:#022943!important}
+/* v-pro 5: sfeer met volle kleurvlakken */
+main>section#geen-app,main>section#hoe{background:var(--or)!important;color:var(--navy)}
+#geen-app h2,#hoe h2,#geen-app h2 em,#geen-app h3,#hoe h3{color:var(--navy)!important}
+#geen-app .label,#hoe .label{color:var(--navy)!important;opacity:.75}
+#geen-app p,#hoe p,#hoe .head p{color:var(--navy)!important;opacity:.9}
+#geen-app .vs-o,#hoe .card,#hoe .gsteps>*{background:#fff;border-color:transparent}
+#hoe .btn-or,#geen-app .btn-or{background:var(--navy)!important;color:#fff!important}
+#geen-app .vs-c{background:var(--navy)!important}
+#geen-app .vs-c p,#geen-app .vs-c span,#geen-app .vs-c small{color:#fff!important;opacity:1}
+.vs-o small,.vs-c small,.vs-o .lab,.vs-c .lab{text-transform:none!important;letter-spacing:0!important;font-size:14px}
