@@ -1458,7 +1458,6 @@ h2{letter-spacing:-.03em}
 .crow b,.fig b,.fq-intro b,.gprice .gu,.lu .n,.mcb h3,.mdl h3,.mdt h3,.nums .u,.nums b,.okp h3,.sb-t b,.tl3 .tc h3,.vs-c .big,.wi b,footer h4{text-transform:none!important;letter-spacing:-.02em;font-weight:700}
 footer h4{letter-spacing:0}
 #stations{background:#fff}
-.hero h1 em{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--or)!important;animation:none!important}
 /* v-pro 2: meer contrast, rustige header met foto, lichte footer, nette WhatsApp-link */
 h1,h2{font-weight:800!important;letter-spacing:-.035em}
 h3{font-weight:700!important}
@@ -2568,7 +2567,6 @@ h2{letter-spacing:-.03em}
 .crow b,.fig b,.fq-intro b,.gprice .gu,.lu .n,.mcb h3,.mdl h3,.mdt h3,.nums .u,.nums b,.okp h3,.sb-t b,.tl3 .tc h3,.vs-c .big,.wi b,footer h4{text-transform:none!important;letter-spacing:-.02em;font-weight:700}
 footer h4{letter-spacing:0}
 #stations{background:#fff}
-.hero h1 em{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--or)!important;animation:none!important}
 /* v-pro 2: meer contrast, rustige header met foto, lichte footer, nette WhatsApp-link */
 h1,h2{font-weight:800!important;letter-spacing:-.035em}
 h3{font-weight:700!important}
@@ -2621,14 +2619,6 @@ main>section:nth-of-type(even):not(.b-navy){background:#EDF1F6!important}
 main>section:nth-of-type(even) .mdl:not(.feat) .mst{background:#fff!important}
 main>section:nth-of-type(even) .card,main>section:nth-of-type(even) details,main>section:nth-of-type(even) .crow,main>section:nth-of-type(even) .vs-o{background:#fff}
 .b-navy::before,.b-navy::after{display:none!important}.b-navy{background:#022943!important}
-/* v-pro 5: sfeer met volle kleurvlakken */
-main>section#geen-app,main>section#hoe{background:var(--or)!important;color:var(--navy)}
-#geen-app h2,#hoe h2,#geen-app h2 em,#geen-app h3,#hoe h3{color:var(--navy)!important}
-#geen-app .label,#hoe .label{color:var(--navy)!important;opacity:.75}
-#geen-app p,#hoe p,#hoe .head p{color:var(--navy)!important;opacity:.9}
-#geen-app .vs-o,#hoe .card,#hoe .gsteps>*{background:#fff;border-color:transparent}
-#hoe .btn-or,#geen-app .btn-or{background:var(--navy)!important;color:#fff!important}
-#geen-app .vs-c{background:var(--navy)!important}
 #geen-app .vs-c p,#geen-app .vs-c span,#geen-app .vs-c small{color:#fff!important;opacity:1}
 .vs-o small,.vs-c small,.vs-o .lab,.vs-c .lab{text-transform:none!important;letter-spacing:0!important;font-size:14px}
 
@@ -2652,3 +2642,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy)!important;backg
 .hero-st img{width:min(400px,100%);margin-bottom:-4px}
 @media(max-width:860px){.hero-split .hero{padding-bottom:12px}.hero-st img{width:min(240px,64%)}}
 .ct small,.ct .lab,.cinfo small,.cinfo b:not(:first-child){text-transform:none!important;letter-spacing:0!important}
+
+/* footer duidelijk los van de content */
+main>section:nth-of-type(even):not(.b-navy){background:#F4F6F9!important}
+footer{background:#E3E8EE!important;border-top:1px solid #D5DCE4}
+footer .soc a{background:#fff}
+footer .copy{border-color:#D0D7E0!important}
+.hero h1 em{background:linear-gradient(95deg,#FE6615 0%,#FF9A5A 55%,#FE6615 100%)!important;background-size:100% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+footer .lg img{mix-blend-mode:multiply}
