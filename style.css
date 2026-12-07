@@ -2650,3 +2650,11 @@ footer .soc a{background:#fff}
 footer .copy{border-color:#D0D7E0!important}
 .hero h1 em{background:linear-gradient(95deg,#FE6615 0%,#FF9A5A 55%,#FE6615 100%)!important;background-size:100% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
 footer .lg img{mix-blend-mode:multiply}
+/* geen labeltjes boven de koppen */
+span.label{display:none!important}
+/* mobiel menu: los van de pagina met een donkere laag erachter */
+@media(max-width:1120px){
+ #nav.open{border:1px solid #DCE3EB;box-shadow:0 0 0 200vmax rgba(2,41,67,.55)!important}
+ #nav .megai,#nav .ddm{background:#F4F6F9!important;border-radius:16px}
+ #nav .mg-tile,#nav .mg-st{background:#fff!important}
+}
