@@ -1494,3 +1494,13 @@ footer .lg img,footer .lg.plain img{filter:none!important}
 footer .cl,footer .cl span,footer .addr,footer .addr span{color:#4A5868!important}
 footer a.cl:hover,footer a.cl:hover span{color:var(--or)!important}
 footer .cl svg,footer .addr svg{stroke:#6B7785}
+/* v-pro 3: geen schaduwen en geen bewegende hovers; vlakken scheiden met een dunne rand */
+*,*::before,*::after{box-shadow:none!important}
+.card,.step,.usp,.evc,.fcard,.crow,.hlp,details,.vs-o,.lcard,.br,.flat3>*,.what>*,.gx>*,.tl3 .tc,.faq details{border:1px solid var(--line)}
+a:hover,button:hover,.btn:hover,.card:hover,.step:hover,.usp:hover,.evc:hover,.mdl:hover,.crow:hover,.br:hover,.fcard:hover,.lcard:hover,.mg-tile:hover,.mdi:hover,.tl3 .tc:hover{transform:none!important}
+.card:hover img,.mdl:hover img,.mdi:hover img,.mg-tile:hover img,.bzi:hover img{transform:none!important}
+#hdr .pill{border:1px solid rgba(2,41,67,.08)}
+.hlp{background:var(--navy)!important}
+.cph img,.bzi img,.bzi-ph{filter:none!important}
+.vs-c{background:var(--navy)!important}
+.vs-c::before,.vs-c::after{display:none!important}
