@@ -1504,3 +1504,10 @@ a:hover,button:hover,.btn:hover,.card:hover,.step:hover,.usp:hover,.evc:hover,.m
 .cph img,.bzi img,.bzi-ph{filter:none!important}
 .vs-c{background:var(--navy)!important}
 .vs-c::before,.vs-c::after{display:none!important}
+/* v-pro 4: effen donkerblauwe header zonder foto; secties wisselen wit en lichtblauwgrijs af */
+.top{background:#022943!important}
+main>section:nth-of-type(odd):not(.b-navy){background:#fff!important}
+main>section:nth-of-type(even):not(.b-navy){background:#EDF1F6!important}
+main>section:nth-of-type(even) .mdl:not(.feat) .mst{background:#fff!important}
+main>section:nth-of-type(even) .card,main>section:nth-of-type(even) details,main>section:nth-of-type(even) .crow,main>section:nth-of-type(even) .vs-o{background:#fff}
+.b-navy::before,.b-navy::after{display:none!important}.b-navy{background:#022943!important}
