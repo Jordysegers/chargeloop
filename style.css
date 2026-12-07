@@ -1425,3 +1425,37 @@ footer .copy{border-top-color:rgba(255,255,255,.16)}
 .md-x{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
 .md-gn{font-size:13px;color:#C0392B}
 .md-g+.acts{margin-top:20px}
+/* ===== v-pro: rustiger en zakelijker (dec 2026). Vorige versie: git tag voor-pro-stijl ===== */
+:root{--h:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--b:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--bg:#FFFFFF;--line:#E6E9EE;--grey:#F3F4F6;--mst-bg:#F3F4F6;--mst-bg-feat:var(--or)}
+body{background:#fff}
+h1,h2,h3{font-weight:700;text-transform:none;letter-spacing:-.03em;line-height:1.05}
+h1{font-size:clamp(2.6rem,6.4vw,4.8rem)}
+h2{letter-spacing:-.03em}
+.label{text-transform:none;letter-spacing:0;font-weight:700;font-size:15px}
+.b-sand{background:var(--grey)}
+/* Terug naar boven alleen op grote schermen */
+@media(max-width:760px){#totop{display:none!important}}
+/* Modelkaarten: effen lichtgrijs, de populairste in oranje, geen ringen of gloed */
+.mdl,.mdl.feat{background:none;border:0!important;box-shadow:none!important;border-radius:0;overflow:visible}
+.mdl .mst,.mdl.feat .mst{background:var(--mst-bg)!important;border-radius:24px;overflow:hidden}
+.mdl.feat .mst{background:var(--mst-bg-feat)!important}
+.mdl .mst::before,.mdl .mst::after{display:none!important}
+.mdl:hover .mst{filter:none}
+.mdl .lvx img,.mdi .lvx img{filter:drop-shadow(0 10px 14px rgba(2,41,67,.16))}
+.mdl.feat .lvx img{filter:drop-shadow(0 12px 16px rgba(2,41,67,.28))}
+.mdl .mslots,.mdi .mslots{background:#fff;border:0;backdrop-filter:none;color:var(--ink);font-weight:600}
+.mdl .mslots b,.mdi .mslots b{font:700 1.1rem/1 var(--b);color:var(--ink)}
+.mdl .mst .mchip{background:var(--ink)!important;color:#fff;letter-spacing:0;text-transform:none;font:700 12.5px var(--b);box-shadow:none}
+.mdl .mb{background:none;padding:18px 4px 0}
+.mdl h3{font-size:1.5rem;letter-spacing:-.02em}
+.mdl .md{color:var(--muted);font-size:15px}
+.mdl .mid{display:inline-block!important;background:var(--grey);border:0;border-radius:999px;padding:9px 14px;font-size:14px;color:var(--ink)}
+.mdl .mmore{color:var(--ink)}
+.mdl .mmore i{background:var(--grey);color:var(--ink)}
+.marr button{background:var(--ink);color:#fff;border:0;box-shadow:none}
+.marr button:hover{background:#0A3E68}
+.marr button:disabled{background:#C9CED6;color:#fff;cursor:not-allowed;opacity:1}
+.crow b,.fig b,.fq-intro b,.gprice .gu,.lu .n,.mcb h3,.mdl h3,.mdt h3,.nums .u,.nums b,.okp h3,.sb-t b,.tl3 .tc h3,.vs-c .big,.wi b,footer h4{text-transform:none!important;letter-spacing:-.02em;font-weight:700}
+footer h4{letter-spacing:0}
+#stations{background:#fff}
+.hero h1 em{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--or)!important;animation:none!important}
