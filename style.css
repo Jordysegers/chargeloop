@@ -2650,8 +2650,6 @@ footer .soc a{background:#fff}
 footer .copy{border-color:#D0D7E0!important}
 .hero h1 em{background:linear-gradient(95deg,#FE6615 0%,#FF9A5A 55%,#FE6615 100%)!important;background-size:100% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
 footer .lg img{mix-blend-mode:multiply}
-/* geen labeltjes boven de koppen */
-span.label{display:none!important}
 /* mobiel menu: duidelijke scheiding tussen de items */
 @media(max-width:1120px){
  #nav>a:not(.btn),#nav>.dd>.ddb{display:flex;width:100%;padding-top:16px!important;padding-bottom:16px!important;border-bottom:1px solid #E3E8EE;font-weight:700}
@@ -2664,3 +2662,7 @@ span.label{display:none!important}
  #nav.open{border:1px solid #D5DCE4}
 }
 @media(max-width:1120px){#nav>.dd .megai,#nav>.dd .ddm{border-radius:0!important;border-bottom:0!important}}
+/* labels boven koppen als rustig pilletje */
+span.label{display:inline-block!important;background:#EAEFF5;color:var(--navy)!important;opacity:1!important;font:700 13px/1 var(--b)!important;letter-spacing:0!important;text-transform:none!important;padding:8px 13px;border-radius:999px;margin-bottom:16px!important}
+main>section:nth-of-type(even) span.label{background:#fff}
+.b-navy span.label,.top span.label{background:rgba(255,255,255,.12);color:#fff!important}
