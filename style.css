@@ -1459,3 +1459,38 @@ h2{letter-spacing:-.03em}
 footer h4{letter-spacing:0}
 #stations{background:#fff}
 .hero h1 em{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--or)!important;animation:none!important}
+/* v-pro 2: meer contrast, rustige header met foto, lichte footer, nette WhatsApp-link */
+h1,h2{font-weight:800!important;letter-spacing:-.035em}
+h3{font-weight:700!important}
+.b3 b,.br b,.eur b,.flat3 .no,.gprice b,.mdl .mnum,.mslots b,.pt-k b,.stc b.n,.tl b,.vl b,.fig b,.nums b,.vs-c .big,.crow b,.wi b,.lu .n{font-weight:800!important}
+.b-sand{background:#EEF1F5}
+/* Header: geen cirkels, bliksems of golf; een rustige foto onder een donkerblauwe laag */
+.top{background:linear-gradient(180deg,rgba(2,41,67,.93) 0%,rgba(2,41,67,.86) 100%),url(zaak-cafe.webp) center 40%/cover no-repeat!important}
+.top::before,.top::after{display:none!important}
+.wavebox{display:none!important}
+.nohero .hero{padding-bottom:72px}
+.hero .btn-or{box-shadow:none!important}
+.hero .hk{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+/* WhatsApp: een gewone, rustige link */
+.wai.wap{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);box-shadow:none!important;border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink)}
+.wai.wap>i{width:auto;height:auto;background:none!important;box-shadow:none!important;border-radius:0;color:#1fa855}
+.wai.wap>i svg{width:22px;height:22px;fill:#1fa855}
+.wai.wap b{font-weight:700;font-size:15px}
+.wai.wap small{color:var(--muted);font-size:13.5px}
+.wai.wap:hover{border-color:var(--ink)}
+.wai.wap:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* Footer: licht */
+footer{background:#F3F4F6!important;color:var(--ink)}
+footer::before,footer::after{display:none!important}
+footer a,footer p,footer span,footer li{color:#4A5868}
+footer a:hover{color:var(--or)}
+footer h4{color:var(--ink)}
+footer .soc a{background:#fff;border:1px solid var(--line)}
+footer .soc a svg{fill:var(--ink)}
+footer .soc a:hover{background:var(--ink)}
+footer .soc a:hover svg{fill:#fff}
+footer .copy{border-color:var(--line)!important;color:#6B7785}
+footer .lg img,footer .lg.plain img{filter:none!important}
+footer .cl,footer .cl span,footer .addr,footer .addr span{color:#4A5868!important}
+footer a.cl:hover,footer a.cl:hover span{color:var(--or)!important}
+footer .cl svg,footer .addr svg{stroke:#6B7785}
