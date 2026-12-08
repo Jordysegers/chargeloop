@@ -2747,3 +2747,4 @@ footer .soc a:hover svg{fill:#fff!important}
 .cav{width:40px;height:40px;font-size:14px}
 .cm{font-size:13px;padding:9px 12px}
 .cm small{font-size:10.5px}
+#nav .mg-card .mg-tile .mg-st,#nav .mg-card:hover .mg-tile .mg-st{transform:translate(-50%,-50%)!important}
