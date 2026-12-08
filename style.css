@@ -2738,3 +2738,12 @@ footer .soc a:hover svg{fill:#fff!important}
 .cm.r{background:var(--or);color:#fff;justify-self:end;border-bottom-right-radius:4px}
 .cm small{display:block;font-size:11px;font-weight:700;opacity:.7;margin-bottom:2px}
 @media(prefers-reduced-motion:reduce){.cm{transition:none}}
+/* telefoon iets kleiner en netjes uitgelijnd met de tekst */
+.cabs:has(.cphone){align-items:center}
+.cphone{width:min(290px,100%);border-radius:42px;padding:10px}
+.cphone::before{top:19px;width:76px;height:20px}
+.cscr{border-radius:33px;padding:46px 12px 16px;gap:8px;min-height:0}
+.chd{margin-bottom:4px}.chd b{font-size:14px}.chd small{font-size:11.5px}
+.cav{width:40px;height:40px;font-size:14px}
+.cm{font-size:13px;padding:9px 12px}
+.cm small{font-size:10.5px}
