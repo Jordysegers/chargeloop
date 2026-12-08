@@ -2707,3 +2707,10 @@ footer .copy{border-color:#DDE3EA!important}
  #nav>a:not(.btn),#nav>.dd>.ddb{border-radius:999px;transition:background-color .15s ease,color .15s ease}
  #nav>a:not(.btn):hover,#nav>.dd>.ddb:hover,#nav>.dd.open>.ddb{background:#F1F4F8!important;color:var(--or)!important}
 }
+/* navigatie blijft netjes bovenin staan tijdens het scrollen */
+#hdr{position:fixed!important;top:0;left:0;right:0;z-index:100;margin:0 auto;max-width:1160px;box-sizing:border-box;padding:22px 22px 0}
+.top>.wrap:has(>#hdr){padding-top:88px}
+#hdr .pill{border:1px solid #E3E8EE!important}
+@media(max-width:760px){#hdr{padding:22px 20px 0}}
+@media(max-width:1120px){#nav.open{max-height:calc(100vh - 120px);overflow-y:auto}}
+html{scroll-padding-top:110px}
