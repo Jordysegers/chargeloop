@@ -2696,3 +2696,10 @@ footer .lg img{content:url(logo-licht.png);mix-blend-mode:normal}
 /* footer: licht, in dezelfde grijstint als de site, met een haarlijn erboven */
 footer{background:#EEF1F5!important;border-top:1px solid #DDE3EA!important}
 footer .copy{border-color:#DDE3EA!important}
+/* mobiel menu: geen lijntjes, items als rustige grijze vlakken */
+@media(max-width:1120px){
+ #nav>a:not(.btn),#nav>.dd>.ddb{border-bottom:0!important;background:#F4F6F9!important;border-radius:14px!important;padding:15px 16px!important;margin-bottom:8px}
+ #nav>.dd.open>.ddb{margin-bottom:4px}
+ #nav .mg-card{border-bottom:0!important}
+ #nav>.dd .megai,#nav>.dd .ddm{border:0!important}
+}
