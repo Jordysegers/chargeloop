@@ -2717,3 +2717,7 @@ html{scroll-padding-top:110px}
 #aanvragen :is(input,textarea,select){background:#fff!important}
 .mq{background:#fff!important;border:1px solid #E3E8EE;backdrop-filter:none}
 footer .cl svg.wa-i{stroke:none!important;fill:#6B7785!important;width:16px;height:16px}
+/* footer: social-knoppen in de oranje huisstijlkleur */
+footer .soc a{background:#FE6615!important;border:0!important;color:#fff!important}
+footer .soc a svg{fill:#fff!important;color:#fff!important}
+footer .soc a:hover{background:#E5560B!important}
