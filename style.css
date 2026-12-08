@@ -1495,7 +1495,6 @@ footer a.cl:hover,footer a.cl:hover span{color:var(--or)!important}
 footer .cl svg,footer .addr svg{stroke:#6B7785}
 /* v-pro 3: geen schaduwen en geen bewegende hovers; vlakken scheiden met een dunne rand */
 *,*::before,*::after{box-shadow:none!important}
-.card,.step,.usp,.evc,.fcard,.crow,.hlp,details,.vs-o,.lcard,.br,.flat3>*,.what>*,.gx>*,.tl3 .tc,.faq details{border:1px solid var(--line)}
 a:hover,button:hover,.btn:hover,.card:hover,.step:hover,.usp:hover,.evc:hover,.mdl:hover,.crow:hover,.br:hover,.fcard:hover,.lcard:hover,.mg-tile:hover,.mdi:hover,.tl3 .tc:hover{transform:none!important}
 .card:hover img,.mdl:hover img,.mdi:hover img,.mg-tile:hover img,.bzi:hover img{transform:none!important}
 #hdr .pill{border:1px solid rgba(2,41,67,.08)}
@@ -2604,7 +2603,6 @@ footer a.cl:hover,footer a.cl:hover span{color:var(--or)!important}
 footer .cl svg,footer .addr svg{stroke:#6B7785}
 /* v-pro 3: geen schaduwen en geen bewegende hovers; vlakken scheiden met een dunne rand */
 *,*::before,*::after{box-shadow:none!important}
-.card,.step,.usp,.evc,.fcard,.crow,.hlp,details,.vs-o,.lcard,.br,.flat3>*,.what>*,.gx>*,.tl3 .tc,.faq details{border:1px solid var(--line)}
 a:hover,button:hover,.btn:hover,.card:hover,.step:hover,.usp:hover,.evc:hover,.mdl:hover,.crow:hover,.br:hover,.fcard:hover,.lcard:hover,.mg-tile:hover,.mdi:hover,.tl3 .tc:hover{transform:none!important}
 .card:hover img,.mdl:hover img,.mdi:hover img,.mg-tile:hover img,.bzi:hover img{transform:none!important}
 #hdr .pill{border:1px solid rgba(2,41,67,.08)}
@@ -2674,3 +2672,10 @@ span.label,main>section:nth-of-type(even) span.label{background:#FFE6D7!importan
 .top .hero{padding-bottom:88px!important}
 .top .hero .hk{margin-top:28px}
 @media(max-width:760px){.top .hero{padding-bottom:64px!important}.top .hero .hk{margin-top:20px}.top .hero .cta{gap:12px}}
+/* v-pro 8 */
+span.label{width:fit-content!important;max-width:100%;align-self:flex-start;justify-self:start;flex:none!important}
+.center span.label,.head.c span.label,.tc span.label{align-self:center;justify-self:center}
+.mdl .mid{display:block!important;background:none!important;padding:0!important;border-radius:0;font-size:14px;color:var(--muted)!important;line-height:1.45}
+.mdl .mid b{color:var(--ink)}
+.mdl .mb{padding:16px 2px 0}
+@media(max-width:560px){.mdl h3{font-size:1.2rem}}
