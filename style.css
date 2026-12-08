@@ -2699,3 +2699,7 @@ footer .copy{border-color:rgba(255,255,255,.14)!important;color:rgba(255,255,255
 /* niets beweegt bij hover in het menu */
 .mg-card:hover .mg-tile,.mg-card:hover .mg-arr,.mdi:hover,.mdi:hover *,#nav a:hover img,#nav a:hover span,#nav .megai a:hover *{transform:none!important;animation:none!important}
 #nav img,.mg-tile,.mg-tile img,.mdi img{transition:none!important;animation:none!important}
+/* v-pro: rustiger telefoonfoto (geen schaduw, compacter formaat) */
+.cabs .cph.cpz2{box-shadow:none!important;aspect-ratio:4/5;max-width:460px;border-radius:24px}
+.cabs .cpz2 .chg{top:34%}
+@media(max-width:860px){.cabs .cph.cpz2{max-width:380px}}
