@@ -2685,3 +2685,17 @@ span.label{width:fit-content!important;max-width:100%;align-self:flex-start;just
 .ct-form,.ct .frm,.ct form{background:#F1F4F8;border-radius:20px}
 .ct form :is(input,select,textarea){background:#fff!important}
 #contact :is(input,textarea,select){background:#fff!important}
+/* footer: donker met hetzelfde kleurverloop als de header, zonder vormen */
+footer{background:linear-gradient(165deg,#0A4570 0%,#022943 45%,#011A2C 100%)!important;border-top:0!important;color:#fff}
+footer h4{color:#fff!important}
+footer a,footer p,footer span,footer li,footer .cl,footer .cl span,footer .addr,footer .addr span{color:rgba(255,255,255,.72)!important}
+footer a:hover,footer a.cl:hover span{color:#FF8A45!important}
+footer .cl svg,footer .addr svg{stroke:rgba(255,255,255,.6)!important}
+footer .lg img{content:url(logo-footer.png);mix-blend-mode:normal!important}
+footer .soc a{background:rgba(255,255,255,.1)!important;border:0!important}
+footer .soc a svg{fill:#fff!important}
+footer .soc a:hover{background:#FE6615!important}
+footer .copy{border-color:rgba(255,255,255,.14)!important;color:rgba(255,255,255,.55)!important}
+/* niets beweegt bij hover in het menu */
+.mg-card:hover .mg-tile,.mg-card:hover .mg-arr,.mdi:hover,.mdi:hover *,#nav a:hover img,#nav a:hover span,#nav .megai a:hover *{transform:none!important;animation:none!important}
+#nav img,.mg-tile,.mg-tile img,.mdi img{transition:none!important;animation:none!important}
