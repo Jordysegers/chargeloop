@@ -115,7 +115,7 @@ if(hdr){hdr.innerHTML='<div class="pill"><a class="lg" href="/" aria-label="Char
  SIMPLE_B+
  '<a href="faq"'+(page==='faq'?' class="on"':'')+'>FAQ</a><a href="contact"'+(page==='contact'?' class="on"':'')+'>Contact</a>'+
  '<div class="lang"><button class="lb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Taal"><span class="fl">'+FLAG[LANG]+'</span><span class="lc">'+LANG.toUpperCase()+'</span>'+CHEV+'</button><div class="lm"><div class="ddi"><button type="button" data-l="nl"><span class="fl">'+FLAG.nl+'</span>Nederlands</button><button type="button" data-l="en"><span class="fl">'+FLAG.en+'</span>English</button></div></div></div>'+
- ((page==='bedrijven'||page==='festivals')?'<a class="btn btn-or find" href="#aanvragen">'+REQI+'Station aanvragen</a>':'<a class="btn btn-or find" href="vind-een-station">'+PINI+'Vind een station</a>')+'</nav></div>';
+ '<a class="btn btn-or find" href="'+((page==='bedrijven'||page==='festivals')?'#aanvragen':'voor-bedrijven#aanvragen')+'">'+REQI+'Station aanvragen</a></nav></div>';
  var bg=hdr.querySelector('.burger'),nv=document.getElementById('nav');
  function closeAll(){hdr.querySelectorAll('.dd,.lang').forEach(function(x){x.classList.remove('open');var b=x.querySelector('button');if(b)b.setAttribute('aria-expanded','false')})}
  bg.addEventListener('click',function(){var o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
