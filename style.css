@@ -2726,3 +2726,15 @@ footer .soc a:hover svg{fill:#fff!important}
 .faq h2.faq-cat{font:700 1.45rem/1.05 var(--b);letter-spacing:-.03em;margin:34px 0 14px;color:var(--navy);text-transform:none}
 @media(max-width:560px){body[data-page=home] .top .hero h1{font-size:clamp(2.2rem,10.5vw,3.2rem)!important}}
 @media(min-width:561px){body[data-page=home] .top .hero h1{font-size:clamp(2.8rem,5.8vw,5.1rem)!important}}
+/* homepage: appgesprek in een telefoon (vervangt de oplaadanimatie) */
+.cphone{width:min(330px,100%);justify-self:center;background:var(--navy);border-radius:46px;padding:12px;position:relative}
+.cphone::before{content:"";position:absolute;top:22px;left:50%;width:86px;height:22px;border-radius:12px;background:var(--navy);transform:translateX(-50%);z-index:2}
+.cscr{background:#F4F6F9;border-radius:36px;padding:56px 14px 20px;display:grid;gap:10px;min-height:520px;align-content:start;font-family:var(--b)}
+.chd{text-align:center;margin-bottom:6px;color:var(--navy)}.chd b{display:block;font-size:15px}.chd small{color:var(--muted);font-size:12px}
+.cav{width:46px;height:46px;border-radius:50%;margin:0 auto 6px;background:#FFE6D7;display:grid;place-items:center;font-weight:800;color:var(--or);font-size:15px}
+.cm{max-width:80%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.4;color:var(--navy);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.cm.in{opacity:1;transform:none}
+.cm.l{background:#fff;justify-self:start;border-bottom-left-radius:4px}
+.cm.r{background:var(--or);color:#fff;justify-self:end;border-bottom-right-radius:4px}
+.cm small{display:block;font-size:11px;font-weight:700;opacity:.7;margin-bottom:2px}
+@media(prefers-reduced-motion:reduce){.cm{transition:none}}
