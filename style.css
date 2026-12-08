@@ -2666,3 +2666,11 @@ footer .lg img{mix-blend-mode:multiply}
 span.label{display:inline-block!important;background:#EAEFF5;color:var(--navy)!important;opacity:1!important;font:700 13px/1 var(--b)!important;letter-spacing:0!important;text-transform:none!important;padding:8px 13px;border-radius:999px;margin-bottom:16px!important}
 main>section:nth-of-type(even) span.label{background:#fff}
 .b-navy span.label,.top span.label{background:rgba(255,255,255,.12);color:#fff!important}
+/* v-pro 7 */
+span.label,main>section:nth-of-type(even) span.label{background:#FFE6D7!important;color:#B4430A!important}
+.b-navy span.label,.top span.label{background:rgba(255,255,255,.12)!important;color:#fff!important}
+.top{background:radial-gradient(120% 70% at 85% 0%,rgba(254,102,21,.16) 0%,rgba(254,102,21,0) 55%),linear-gradient(165deg,#0A4570 0%,#022943 52%,#011A2C 100%)!important}
+.hero h1 em{display:inline-block;padding-bottom:.12em;margin-bottom:-.12em}
+.top .hero{padding-bottom:88px!important}
+.top .hero .hk{margin-top:28px}
+@media(max-width:760px){.top .hero{padding-bottom:64px!important}.top .hero .hk{margin-top:20px}.top .hero .cta{gap:12px}}
