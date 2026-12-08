@@ -89,7 +89,7 @@ var FLAG={nl:'<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" heigh
 var CHEV='<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var PINI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>';
 
-var hdr=document.getElementById('hdr');
+var REQI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'; var hdr=document.getElementById('hdr');
 var bpages={bedrijven:1,festivals:1,verwijs:1};
 var MODELS=[[6,'Ideaal voor kleine horeca, kappers en balies'],[12,'Ideaal voor drukkere horeca, winkels en lobby’s'],[24,'Ideaal voor hotels, winkels en sportscholen'],[48,'Ideaal voor evenementen, beurzen en centra']];
 var ARR='<svg class="mg-arr" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -115,7 +115,7 @@ if(hdr){hdr.innerHTML='<div class="pill"><a class="lg" href="/" aria-label="Char
  SIMPLE_B+
  '<a href="faq"'+(page==='faq'?' class="on"':'')+'>FAQ</a><a href="contact"'+(page==='contact'?' class="on"':'')+'>Contact</a>'+
  '<div class="lang"><button class="lb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Taal"><span class="fl">'+FLAG[LANG]+'</span><span class="lc">'+LANG.toUpperCase()+'</span>'+CHEV+'</button><div class="lm"><div class="ddi"><button type="button" data-l="nl"><span class="fl">'+FLAG.nl+'</span>Nederlands</button><button type="button" data-l="en"><span class="fl">'+FLAG.en+'</span>English</button></div></div></div>'+
- '<a class="btn btn-or find" href="vind-een-station">'+PINI+'Vind een station</a></nav></div>';
+ ((page==='bedrijven'||page==='festivals')?'<a class="btn btn-or find" href="#aanvragen">'+REQI+'Station aanvragen</a>':'<a class="btn btn-or find" href="vind-een-station">'+PINI+'Vind een station</a>')+'</nav></div>';
  var bg=hdr.querySelector('.burger'),nv=document.getElementById('nav');
  function closeAll(){hdr.querySelectorAll('.dd,.lang').forEach(function(x){x.classList.remove('open');var b=x.querySelector('button');if(b)b.setAttribute('aria-expanded','false')})}
  bg.addEventListener('click',function(){var o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
