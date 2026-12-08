@@ -2679,3 +2679,9 @@ span.label{width:fit-content!important;max-width:100%;align-self:flex-start;just
 .mdl .mid b{color:var(--ink)}
 .mdl .mb{padding:16px 2px 0}
 @media(max-width:560px){.mdl h3{font-size:1.2rem}}
+/* contactkaarten: lichtgrijs op wit */
+.ct-c{background:#F1F4F8!important;border:0!important;border-radius:20px;padding:28px!important}
+.ct-c:hover{background:#E9EEF4!important}
+.ct-form,.ct .frm,.ct form{background:#F1F4F8;border-radius:20px}
+.ct form :is(input,select,textarea){background:#fff!important}
+#contact :is(input,textarea,select){background:#fff!important}
