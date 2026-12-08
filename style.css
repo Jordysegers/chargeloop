@@ -2702,3 +2702,8 @@ footer .copy{border-color:#DDE3EA!important}
  #nav .mg-card{border-bottom-color:#F0F2F5!important}
  #nav>a:not(.btn):has(+ .lang),#nav>a:not(.btn):nth-last-of-type(2){border-bottom:0!important}
 }
+/* desktop menu: heel subtiele hover */
+@media(min-width:1121px){
+ #nav>a:not(.btn),#nav>.dd>.ddb{border-radius:999px;transition:background-color .15s ease,color .15s ease}
+ #nav>a:not(.btn):hover,#nav>.dd>.ddb:hover,#nav>.dd.open>.ddb{background:#F1F4F8!important;color:var(--or)!important}
+}
