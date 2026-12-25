@@ -2749,25 +2749,18 @@ footer .soc a:hover svg{fill:#fff!important}
 .cm small{font-size:10.5px}
 #nav .mg-card .mg-tile .mg-st,#nav .mg-card:hover .mg-tile .mg-st{transform:translate(-50%,-50%)!important}
 
-/* homepage: tweedelig blok voor huurders en bedrijven, valt over de onderrand van de hero */
-body[data-page=home] .top .hero{padding-bottom:128px!important}
-.duo-w{background:#fff}
-.duo{position:relative;z-index:3;margin-top:-72px;background:#fff;border-radius:28px;border:1px solid #DDE3EA;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.duo-d{padding:clamp(28px,3.6vw,44px) clamp(24px,4vw,48px);display:flex;flex-direction:column;align-items:flex-start}
-.duo-d+.duo-d{border-left:1px solid #DDE3EA}
-.duo h2{font-size:clamp(1.5rem,3vw,2.4rem)!important;line-height:1.1;margin:0 0 10px;text-align:left}
-.duo p{margin:0 0 24px;color:var(--muted);font-size:clamp(1rem,1.3vw,1.1rem);line-height:1.5;max-width:27em;text-wrap:pretty}
-.duo-a{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}
-.duo .btn{min-height:48px}
-.duo-m{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:4px}
-@media(max-width:1000px){.duo-a{flex-direction:column;align-items:flex-start}}
+/* homepage: keuze voor huurders en bedrijven, titel boven, beeld onder in de kaart */
+.kz{background:#fff;padding:72px 0 0}
+.kz-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.kz-c{background:#F1F4F8;border-radius:28px;padding:40px 40px 32px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.kz-c h3{font:700 clamp(1.5rem,2.6vw,2rem)/1.1 var(--b);letter-spacing:-.03em;color:var(--navy);margin:0 0 10px}
+.kz-c p{margin:0 0 22px;color:var(--muted);line-height:1.55;max-width:24em;text-wrap:balance}
+.kz-c .btn{min-height:48px;margin-top:auto}
+.kz-c img{display:block;width:auto;height:300px;max-width:100%;object-fit:contain;margin-top:32px}
 @media(max-width:640px){
- body[data-page=home] .top .hero{padding-bottom:88px!important}
- .duo{grid-template-columns:minmax(0,1fr);margin-top:-56px;border-radius:24px}
- .duo-d{padding:24px 22px}
- .duo-d+.duo-d{border-left:0;border-top:1px solid #DDE3EA}
- .duo p{margin-bottom:16px}
- .duo-a{width:100%;flex-direction:column;align-items:stretch}.duo .btn{width:100%;justify-content:center;text-align:center}.duo-m{justify-content:center}
- .duo-m[href="#hoe-het-werkt"]{display:none}.duo-d:last-child{padding-bottom:14px}
+ .kz{padding-top:52px}
+ .kz-g{grid-template-columns:minmax(0,1fr);gap:16px}
+ .kz-c{border-radius:24px;padding:28px 22px 24px}
+ .kz-c .btn{width:100%;justify-content:center;text-align:center}
+ .kz-c img{height:200px;margin-top:24px}
 }
-body[data-page=home] .hero .lead{text-wrap:balance}
