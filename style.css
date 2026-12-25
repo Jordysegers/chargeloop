@@ -2788,3 +2788,6 @@ body[data-page=home] #faq .hlp-i{background:rgba(255,255,255,.12)!important;colo
 .kbl{margin:22px 0 0}.kbl div{display:grid;grid-template-columns:7.2em 1fr;gap:16px;align-items:baseline;padding:15px 0;border-top:1px solid #DDE3EA}.kbl div:last-child{border-bottom:1px solid #DDE3EA}
 .kbl dt{font-weight:700;font-size:1.1rem;color:var(--navy)}.kbl dd{margin:0;color:var(--muted);line-height:1.45}
 #geen-app .vs-o li{color:#56677A!important}
+/* highlight in titels, in plaats van labels erboven */
+.titel-hl{position:relative;display:inline-block;z-index:0;white-space:nowrap}
+.titel-hl::before{content:"";position:absolute;z-index:-1;left:-.08em;right:-.08em;bottom:.04em;height:.32em;border-radius:.1em;background:#FFCBA8}
