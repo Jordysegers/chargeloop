@@ -2816,3 +2816,4 @@ body[data-page=home] .hero h1 .l1{display:block}
 body[data-page=home] #faq .hlp-i{background:rgba(255,255,255,.12)!important;color:#fff}
 .kbl{margin:22px 0 0}.kbl div{display:grid;grid-template-columns:7.2em 1fr;gap:16px;align-items:baseline;padding:15px 0;border-top:1px solid #DDE3EA}.kbl div:last-child{border-bottom:1px solid #DDE3EA}
 .kbl dt{font-weight:700;font-size:1.1rem;color:var(--navy)}.kbl dd{margin:0;color:var(--muted);line-height:1.45}
+@media(min-width:761px) and (max-width:1000px),(max-width:350px){.zs-m img{height:146px;right:16px;bottom:54px}}
