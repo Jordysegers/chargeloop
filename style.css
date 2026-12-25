@@ -2749,18 +2749,21 @@ footer .soc a:hover svg{fill:#fff!important}
 .cm small{font-size:10.5px}
 #nav .mg-card .mg-tile .mg-st,#nav .mg-card:hover .mg-tile .mg-st{transform:translate(-50%,-50%)!important}
 
-/* homepage: keuze voor huurders en bedrijven, titel boven, beeld onder in de kaart */
-.kz{background:#fff;padding:72px 0 0}
-.kz-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.kz-c{background:#F1F4F8;border-radius:28px;padding:40px 40px 32px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.kz-c h3{font:700 clamp(1.5rem,2.6vw,2rem)/1.1 var(--b);letter-spacing:-.03em;color:var(--navy);margin:0 0 10px}
-.kz-c p{margin:0 0 22px;color:var(--muted);line-height:1.55;max-width:24em;text-wrap:balance}
-.kz-c .btn{min-height:48px;margin-top:auto}
-.kz-c img{display:block;width:auto;height:300px;max-width:100%;object-fit:contain;margin-top:32px}
-@media(max-width:640px){
- .kz{padding-top:52px}
- .kz-g{grid-template-columns:minmax(0,1fr);gap:16px}
- .kz-c{border-radius:24px;padding:28px 22px 24px}
- .kz-c .btn{width:100%;justify-content:center;text-align:center}
- .kz-c img{height:200px;margin-top:24px}
+/* homepage: huurders en zaken als twee berichten, zelfde taal als het appgesprek */
+.kb{background:#fff;padding:76px 0 8px}
+.kb h2{text-align:center;margin:0 0 40px}
+.kb-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.kb-b{border-radius:36px;padding:40px 44px 44px;display:flex;flex-direction:column;align-items:flex-start;color:var(--navy)}
+.kb-l{background:#EDF1F6;border-bottom-left-radius:8px}
+.kb-r{background:var(--or);border-bottom-right-radius:8px;margin-top:56px}
+.kb-w{font-weight:700;font-size:15px;margin-bottom:14px}
+.kb h3{font:800 clamp(1.9rem,3.7vw,3.1rem)/1.04 var(--b);letter-spacing:-.045em;margin:0 0 16px;color:var(--navy);text-wrap:balance}
+.kb p{margin:0 0 28px;font-size:clamp(1.05rem,1.4vw,1.15rem);font-weight:500;line-height:1.5;max-width:27em;color:var(--navy);text-wrap:pretty}
+.kb .btn{min-height:50px;margin-top:auto}
+@media(max-width:700px){
+ .kb{padding-top:52px}.kb h2{margin-bottom:24px}
+ .kb-g{grid-template-columns:minmax(0,1fr);gap:12px}
+ .kb-b{border-radius:28px;padding:26px 24px 28px}
+ .kb-l{margin-right:20px}.kb-r{margin:0 0 0 20px}
+ .kb-w{margin-bottom:8px}.kb p{margin-bottom:20px}
 }
