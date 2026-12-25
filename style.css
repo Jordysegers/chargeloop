@@ -2791,3 +2791,12 @@ body[data-page=home] #faq .hlp-i{background:rgba(255,255,255,.12)!important;colo
 /* highlight in titels, in plaats van labels erboven */
 .titel-hl{position:relative;display:inline-block;z-index:0;white-space:nowrap}
 .titel-hl::before{content:"";position:absolute;z-index:-1;left:-.08em;right:-.08em;bottom:.04em;height:.32em;border-radius:.1em;background:#FFCBA8}
+/* filmpje bij de kabels */
+.film{position:relative;border-radius:28px;overflow:hidden;background:#F1F4F8;width:100%}
+.film video{display:block;width:100%;height:auto}
+#filmknop{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;cursor:pointer;padding:0}
+#filmknop::before{content:"";position:absolute;left:16px;top:15px;width:12px;height:14px;box-sizing:border-box;border:solid #022943;border-width:0 4px}
+#filmknop.uit::before{left:17px;width:13px;border:0;background:#022943;clip-path:polygon(0 0,100% 50%,0 100%)}
+#filmknop:focus-visible{outline:3px solid #FE6615;outline-offset:2px}
+body[data-page=home] .cabs:has(.film){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:center}
+@media(max-width:900px){body[data-page=home] .cabs:has(.film){grid-template-columns:minmax(0,1fr);gap:32px}}
