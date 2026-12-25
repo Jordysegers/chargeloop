@@ -2758,3 +2758,22 @@ body[data-page=home] .hero .lead-b{margin-top:14px}
 @media(max-width:640px){.meer-link{width:100%;justify-content:center}}
 body[data-page=home] .hero .lead-b{max-width:34em;margin-left:auto;margin-right:auto}
 @media(max-width:430px){body[data-page=home] .top .hero h1{font-size:10.1vw!important}}
+
+/* homepage: modellen los op wit, direct onder de belofte */
+.mr{background:#fff;padding:72px 0 24px}
+.mr-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 28px}
+.mr-i{display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--navy);text-decoration:none}
+.mr-p{height:300px;width:100%;display:flex;align-items:flex-end;justify-content:center;margin-bottom:22px}
+.mr-p img{width:auto;height:auto;max-width:100%;display:block}
+.mr-p .mr-6{height:168px}.mr-p .mr-12{height:224px}.mr-p .mr-24,.mr-p .mr-48{height:300px}
+.mr-i b{font-size:1.15rem;letter-spacing:-.02em}
+.mr-i small{font-size:.95rem;line-height:1.45;color:var(--muted);margin-top:4px;max-width:15em;text-wrap:balance}
+.mr-i:hover b,.mr-i:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){
+ .mr{padding:52px 0 8px}
+ .mr-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
+ .mr-p{height:210px;margin-bottom:14px}
+ .mr-i:nth-child(-n+2) .mr-p{height:180px}
+ .mr-p .mr-6{height:135px}.mr-p .mr-12{height:180px}.mr-p .mr-24,.mr-p .mr-48{height:210px}
+}
+.mr .head p{text-wrap:balance}
