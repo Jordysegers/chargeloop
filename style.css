@@ -2753,7 +2753,7 @@ footer .soc a:hover svg{fill:#fff!important}
 body[data-page=home] .hero .lead{text-wrap:balance}
 body[data-page=home] .hero .lead-b{margin-top:14px}
 .lead-b b{color:#fff}
-#voor-bedrijven-teaser .btnrow{align-items:center;gap:8px 22px}
+#geen-app .btnrow{align-items:center;gap:8px 22px}
 .meer-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:640px){.meer-link{width:100%;justify-content:center}}
 body[data-page=home] .hero .lead-b{max-width:34em;margin-left:auto;margin-right:auto}
@@ -2768,33 +2768,23 @@ body[data-page=home] .hero .lead-b{max-width:34em;margin-left:auto;margin-right:
 .mr-g b{display:block;font-size:1.1rem;letter-spacing:-.02em}.mr-g a:hover b,.mr-g a:focus-visible b{text-decoration:underline;text-underline-offset:4px}
 .mr-g small{display:block;font-size:.95rem;line-height:1.4;color:var(--muted);margin:3px auto 0;max-width:14em;text-wrap:balance}
 body[data-page=home] .hero h1 .l1{display:block}
-/* herkenbaar: vragen van gasten */
-.pb{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"t c" "o c";gap:28px 72px;align-items:start}
-.pb-t{grid-area:t}.pb-o{grid-area:o}.pb-c{grid-area:c;align-self:center}
-.pb h2{margin:0 0 16px}.pb p{color:var(--muted);line-height:1.6;margin:0;max-width:34em}
-.pb .pb-s{color:var(--navy);font-weight:700;font-size:1.25rem;line-height:1.35;margin-bottom:18px;text-wrap:balance}
-.pb .tick{margin-bottom:12px}
-.pb-c{display:flex;flex-direction:column;gap:14px;background:#FFF4ED;border-radius:32px;padding:36px 32px}
-.gv{background:#fff;color:var(--navy);border-radius:22px 22px 22px 6px;padding:14px 20px 16px;font-size:1.12rem;font-weight:500;line-height:1.35;max-width:84%;align-self:flex-start}
-.gv:nth-child(2){margin-left:36px}.gv:nth-child(3){margin-left:12px}
-.gv small{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:500;color:var(--muted);margin-bottom:4px}
-.bt{width:26px;height:13px;flex:none}
-.gv.jij{align-self:flex-end;background:var(--navy);color:#fff;border-radius:22px 22px 6px 22px;margin-top:8px}.gv.jij small{color:#C5D2DE}
-/* drie stappen, alleen tekst */
-.zs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px}
-.zs-n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--or);color:#fff;font-weight:700;font-size:1.15rem;margin-bottom:18px;flex:none}
-.zs h3{font-size:1.35rem;letter-spacing:-.025em;line-height:1.25;margin:0 0 8px;color:var(--navy);text-wrap:balance}
-.zs p{margin:0;color:var(--muted);line-height:1.6;max-width:24em}
+/* highlight in de kop: balk die oplaadt */
+.laad{position:relative;display:inline-block;z-index:0}
+.laad::before,.laad::after{content:"";position:absolute;z-index:-1;left:-.06em;right:-.06em;bottom:.02em;height:.3em;border-radius:.1em}
+.laad::before{background:rgba(255,255,255,.16)}
+.laad::after{background:#FE6615;animation:laad 1.3s .3s cubic-bezier(.3,.7,.2,1) both}
+@keyframes laad{from{clip-path:inset(0 94% 0 0 round .1em)}to{clip-path:inset(0 0 0 0 round .1em)}}
+@media(prefers-reduced-motion:reduce){.laad::after{animation:none}}
+#in-je-zaak .tl3 h3{text-wrap:balance}
+#geen-app .btnrow{margin-top:24px}
 @media(max-width:760px){
  .mr-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
  .mr-p{height:210px;margin-bottom:12px}.mr-g a:nth-child(-n+2) .mr-p{height:175px}
  .mr-p .r6{height:130px}.mr-p .r12{height:175px}.mr-p .r24,.mr-p .r48{height:210px}
- .zs{grid-template-columns:minmax(0,1fr);gap:0}.zs li{display:flex;gap:16px;padding:22px 0;border-top:1px solid #DDE3EA}.zs li:last-child{border-bottom:1px solid #DDE3EA}.zs-n{margin:0;width:36px;height:36px}.zs h3{margin-top:4px}
- .pb{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "c" "o";gap:26px}.pb-c{width:100%;padding:24px 18px;border-radius:26px;gap:11px;box-sizing:border-box}
- .gv{font-size:1.05rem;padding:12px 16px 13px}.gv:nth-child(2){margin-left:22px}
 }
 .slot .btnrow{justify-content:center;gap:12px}
 .slot .head{margin-bottom:28px}
 body[data-page=home] #faq .hlp-i{background:rgba(255,255,255,.12)!important;color:#fff}
 .kbl{margin:22px 0 0}.kbl div{display:grid;grid-template-columns:7.2em 1fr;gap:16px;align-items:baseline;padding:15px 0;border-top:1px solid #DDE3EA}.kbl div:last-child{border-bottom:1px solid #DDE3EA}
 .kbl dt{font-weight:700;font-size:1.1rem;color:var(--navy)}.kbl dd{margin:0;color:var(--muted);line-height:1.45}
+#geen-app .vs-o li{color:#56677A!important}
