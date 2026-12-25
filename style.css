@@ -2750,22 +2750,20 @@ footer .soc a:hover svg{fill:#fff!important}
 #nav .mg-card .mg-tile .mg-st,#nav .mg-card:hover .mg-tile .mg-st{transform:translate(-50%,-50%)!important}
 
 /* homepage: tweedelig blok voor huurders en bedrijven, valt over de onderrand van de hero */
-body[data-page=home] .top .hero{padding-bottom:150px!important}
+body[data-page=home] .top .hero{padding-bottom:128px!important}
 .duo-w{background:#fff}
 .duo{position:relative;z-index:3;margin-top:-72px;background:#fff;border-radius:28px;border:1px solid #DDE3EA;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.duo-d{padding:44px 48px 48px;display:flex;flex-direction:column;align-items:flex-start}
-.duo-d+.duo-d{border-left:1px solid #E3E8EE}
-.duo h2{font-size:clamp(1.8rem,3vw,2.5rem)!important;line-height:1.08;margin:0 0 10px;text-align:left}
-.duo p{margin:0 0 20px;color:var(--muted);line-height:1.55;text-wrap:pretty}
-.duo ul{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:10px}
-.duo li{position:relative;padding-left:28px;font-weight:600;color:var(--navy);line-height:1.45}
-.duo li::before{content:"";position:absolute;left:3px;top:.32em;width:12px;height:6px;border:solid var(--or);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
-.duo .btn{margin-top:auto}
-@media(max-width:1000px) and (min-width:701px){.duo-d{padding:34px 30px 36px}}
-@media(max-width:700px){
- body[data-page=home] .top .hero{padding-bottom:104px!important}
- .duo{grid-template-columns:minmax(0,1fr);margin-top:-52px;border-radius:24px}
- .duo-d{padding:30px 24px 32px}
- .duo-d+.duo-d{border-left:0;border-top:1px solid #E3E8EE}
+.duo-d{padding:clamp(28px,3.6vw,44px) clamp(24px,4vw,48px);display:flex;flex-direction:column;align-items:flex-start}
+.duo-d+.duo-d{border-left:1px solid #DDE3EA}
+.duo h2{font-size:clamp(1.5rem,3vw,2.4rem)!important;line-height:1.1;margin:0 0 10px;text-align:left}
+.duo p{margin:0 0 24px;color:var(--muted);font-size:clamp(1rem,1.3vw,1.1rem);line-height:1.5;max-width:27em;text-wrap:pretty}
+.duo .btn{margin-top:auto;min-height:48px}
+@media(max-width:640px){
+ body[data-page=home] .top .hero{padding-bottom:88px!important}
+ .duo{grid-template-columns:minmax(0,1fr);margin-top:-56px;border-radius:24px}
+ .duo-d{padding:24px 22px}
+ .duo-d+.duo-d{border-left:0;border-top:1px solid #DDE3EA}
+ .duo p{margin-bottom:16px}
  .duo .btn{width:100%;justify-content:center;text-align:center}
 }
+body[data-page=home] .hero .lead{text-wrap:balance}
