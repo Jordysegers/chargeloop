@@ -2749,21 +2749,10 @@ footer .soc a:hover svg{fill:#fff!important}
 .cm small{font-size:10.5px}
 #nav .mg-card .mg-tile .mg-st,#nav .mg-card:hover .mg-tile .mg-st{transform:translate(-50%,-50%)!important}
 
-/* homepage: huurders en zaken als twee berichten, zelfde taal als het appgesprek */
-.kb{background:#fff;padding:76px 0 8px}
-.kb h2{text-align:center;margin:0 0 40px}
-.kb-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
-.kb-b{border-radius:36px;padding:40px 44px 44px;display:flex;flex-direction:column;align-items:flex-start;color:var(--navy)}
-.kb-l{background:#EDF1F6;border-bottom-left-radius:8px}
-.kb-r{background:var(--or);border-bottom-right-radius:8px;margin-top:56px}
-.kb-w{font-weight:700;font-size:15px;margin-bottom:14px}
-.kb h3{font:800 clamp(1.9rem,3.7vw,3.1rem)/1.04 var(--b);letter-spacing:-.045em;margin:0 0 16px;color:var(--navy);text-wrap:balance}
-.kb p{margin:0 0 28px;font-size:clamp(1.05rem,1.4vw,1.15rem);font-weight:500;line-height:1.5;max-width:27em;color:var(--navy);text-wrap:pretty}
-.kb .btn{min-height:50px;margin-top:auto}
-@media(max-width:700px){
- .kb{padding-top:52px}.kb h2{margin-bottom:24px}
- .kb-g{grid-template-columns:minmax(0,1fr);gap:12px}
- .kb-b{border-radius:28px;padding:26px 24px 28px}
- .kb-l{margin-right:20px}.kb-r{margin:0 0 0 20px}
- .kb-w{margin-bottom:8px}.kb p{margin-bottom:20px}
-}
+/* homepage: probleem en oplossing voor huurders en zaken, alleen tekst */
+body[data-page=home] .hero .lead{text-wrap:balance}
+body[data-page=home] .hero .lead-b{margin-top:14px}
+.lead-b b{color:#fff}
+#voor-bedrijven-teaser .btnrow{align-items:center;gap:8px 22px}
+.meer-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){.meer-link{width:100%;justify-content:center}}
