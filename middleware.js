@@ -1,5 +1,5 @@
-// Vercel Routing Middleware: zet de SEO-titel en -beschrijving uit Beheer (Supabase: kv/settings/seo)
-// direct in de HTML van de openbare pagina's, zodat Google, WhatsApp en LinkedIn ze zonder JavaScript zien.
+// Vercel Routing Middleware: zet de afbeeldingskeuzes uit Beheer > SEO (Supabase: kv/settings/seo) in de HTML van de openbare pagina's.
+// Titels en beschrijvingen staan alleen in de site zelf (HTML en SEO in app.js), zodat Google altijd dezelfde versie ziet.
 // Veilig ontworpen: lukt iets niet (database traag of onbereikbaar, onverwachte data), dan krijgt de bezoeker
 // gewoon de normale statische pagina met de standaardteksten.
 
@@ -38,7 +38,7 @@ async function loadSeo() {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 800);
   try {
-    // SEO-teksten (settings/seo) en de Media-instellingen (settings/media) in één verzoek
+    // SEO-afbeeldingen (settings/seo) en de Media-instellingen (settings/media) in één verzoek
     const r = await fetch(SB_URL + '/rest/v1/kv?select=id,data&collection=eq.settings&id=in.(seo,media)', {
       headers: { apikey: SB_KEY }, // zoals sb.js: alleen de openbare sleutel
       signal: ctrl.signal,
@@ -61,20 +61,8 @@ async function loadMedia() {
   return cache.media || {};
 }
 
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const clean = (s, n) => (typeof s === 'string' ? s.replace(/\s+/g, ' ').trim().slice(0, n) : '');
 
 export function applySeo(html, o, key) {
-  const t = clean(o && o.t, 120);
-  const d = clean(o && o.d, 320);
-  if (t) {
-    html = html.replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(t) + '</title>');
-    html = html.replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(t) + '">');
-  }
-  if (d) {
-    html = html.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(d) + '">');
-    html = html.replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(d) + '">');
-  }
   if (o && key && typeof o.img === 'number' && o.img > 0) {
     // Eigen afbeelding uit Beheer voor Google en gedeelde links
     const img = 'https://chargeloop.nl/seo-afbeelding/' + key + '.jpg?v=' + Math.floor(o.img);
@@ -107,7 +95,7 @@ export default async function middleware(request) {
 
     const seo = await loadSeo();
     const o = seo && seo[key];
-    if (!o || (!clean(o.t, 120) && !clean(o.d, 320) && o.ni !== true && !(o.img > 0))) return next(); // niets ingesteld: standaardpagina
+    if (!o || (o.ni !== true && !(o.img > 0))) return next(); // niets ingesteld: standaardpagina
 
     const res = await fetch(url.toString(), { headers: { [SKIP]: '1', accept: 'text/html' } });
     const type = res.headers.get('content-type') || '';

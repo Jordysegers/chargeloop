@@ -72,14 +72,14 @@ async function vSeo(){
  function src(k){return NEW[k]===null?'og-image.jpg':NEW[k]||IMG[k]||'og-image.jpg'}
  var site='https://chargeloop.nl',host=site.replace(/^https?:\/\//,'');
  function cut(s,n){return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+' ...':s}
- body.innerHTML='<h2 style="font-size:2rem;margin-bottom:6px">SEO</h2><p class="note">Bepaal per pagina hoe hij in Google en in een gedeelde link verschijnt. Laat je een veld leeg, dan gebruiken we de standaardtekst die erin staat.</p><div class="seo-l">'+keys.map(function(k,i){var v=S[k],c=cur[k]||{};
+ body.innerHTML='<h2 style="font-size:2rem;margin-bottom:6px">SEO</h2><p class="note">Zo verschijnt elke pagina in Google en in een gedeelde link. De titel en beschrijving staan vast in de site zelf, zodat Google altijd dezelfde tekst ziet. De afbeelding kies je hier.</p><div class="seo-l">'+keys.map(function(k,i){var v=S[k],c=cur[k]||{};
   return '<details class="seo-p" data-k="'+k+'"'+(i?'':' open')+'><summary><span class="seo-dot"></span><b>'+esc(v.n)+'</b><i>'+esc(v.p)+'</i></summary><div class="seo-b"><div class="seo-f">'
-  +'<label>Titel <small class="seo-c" data-c="t"></small><input data-f="t" maxlength="120" value="'+esc(c.t||'')+'" placeholder="'+esc(v.t)+'"><span class="seo-bar"><u data-b="t"></u></span></label>'
-  +'<label>Beschrijving <small class="seo-c" data-c="d"></small><textarea data-f="d" rows="3" maxlength="320" placeholder="'+esc(v.d)+'">'+esc(c.d||'')+'</textarea><span class="seo-bar"><u data-b="d"></u></span></label>'
+  +'<label>Titel <small class="seo-c" data-c="t"></small><input data-f="t" readonly value="'+esc(v.t)+'"><span class="seo-bar"><u data-b="t"></u></span></label>'
+  +'<label>Beschrijving <small class="seo-c" data-c="d"></small><textarea data-f="d" rows="3" readonly>'+esc(v.d)+'</textarea><span class="seo-bar"><u data-b="d"></u></span></label>'
   +'<label>Zoekwoord (optioneel, alleen als controle)<input data-f="k" maxlength="60" value="'+esc(c.k||'')+'" placeholder="bijv. powerbank huren"></label>'
   +'<label class="seo-cb"><input type="checkbox" data-f="ni"'+(c.ni?' checked':'')+'><span>Geen afbeelding tonen in Google bij deze pagina</span></label>'
   +'<div class="seo-img"><span class="seo-il">Afbeelding voor Google en gedeelde links</span><div class="seo-ir"><img alt=""><div><label class="btn btn-navy seo-ib">Eigen afbeelding kiezen<input type="file" accept="image/*" hidden></label><button type="button" class="seo-id">Standaardafbeelding</button><small class="seo-in"></small></div></div></div>'
-  +'<ul class="seo-chk"></ul><button type="button" class="seo-rs">Standaardtekst terugzetten</button></div>'
+  +'<ul class="seo-chk"></ul></div>'
   +'<div class="seo-v"><small>Zo ziet het eruit in Google</small><div class="seo-g"><div class="seo-gs"><img src="favicon-32.png" alt=""><span><b>ChargeLoop</b><i>'+esc(host+(v.p==='/'?'':v.p.replace(/\//g,' › ')))+'</i></span></div><img class="seo-gi" alt=""><div class="seo-gt"></div><div class="seo-gd"></div></div>'
   +'<small>Zo ziet een gedeelde link eruit</small><div class="seo-s"><img alt=""><div><i>'+esc(host)+'</i><b></b><span></span></div></div></div></div></details>'}).join('')
   +'</div><div class="acts"><button id="sv" class="btn btn-or">Opslaan</button></div>';
@@ -104,9 +104,8 @@ async function vSeo(){
   p.querySelector('.seo-s b').textContent=cut(T,70);p.querySelector('.seo-s span').textContent=cut(D,110)}
  [].forEach.call(body.querySelectorAll('.seo-p'),function(p){upd(p);p.addEventListener('input',function(){upd(p)});
   var fi=p.querySelector('.seo-ib input');fi.onchange=async function(){var fl=fi.files[0];fi.value='';if(!fl)return;try{NEW[p.dataset.k]=await ogCrop(fl);upd(p)}catch(e){LE(e);toast('Deze afbeelding lukt niet. Probeer een andere.',1)}};
-  p.querySelector('.seo-id').onclick=function(){NEW[p.dataset.k]=null;upd(p)};
-  p.querySelector('.seo-rs').onclick=function(){p.querySelector('[data-f="t"]').value='';p.querySelector('[data-f="d"]').value='';upd(p)}});
- $('#sv').onclick=async function(){var out={};[].forEach.call(body.querySelectorAll('.seo-p'),function(p){var o={};['t','d','k'].forEach(function(f){var x=p.querySelector('[data-f="'+f+'"]').value.replace(/\s+/g,' ').trim();if(x)o[f]=x});if(p.querySelector('[data-f="ni"]').checked)o.ni=true;var k=p.dataset.k;if(NEW[k])o.img=Date.now();else if(NEW[k]!==null&&IMG[k]&&cur[k]&&cur[k].img)o.img=cur[k].img;out[k]=o});
+  p.querySelector('.seo-id').onclick=function(){NEW[p.dataset.k]=null;upd(p)};});
+ $('#sv').onclick=async function(){var out={};[].forEach.call(body.querySelectorAll('.seo-p'),function(p){var o={};['k'].forEach(function(f){var x=p.querySelector('[data-f="'+f+'"]').value.replace(/\s+/g,' ').trim();if(x)o[f]=x});if(p.querySelector('[data-f="ni"]').checked)o.ni=true;var k=p.dataset.k;if(NEW[k])o.img=Date.now();else if(NEW[k]!==null&&IMG[k]&&cur[k]&&cur[k].img)o.img=cur[k].img;out[k]=o});
   try{for(var k in NEW){if(NEW[k])await db.doc('settings/seoimg_'+k).set({src:NEW[k]});else if(IMG[k])await db.doc('settings/seoimg_'+k).delete()}
    await db.doc('settings/seo').set(out);for(var k2 in NEW){if(NEW[k2])IMG[k2]=NEW[k2];else delete IMG[k2]}NEW={};cur=out;[].forEach.call(body.querySelectorAll('.seo-p'),upd);toast('Opgeslagen.')}catch(e){LE(e);toast('Opslaan lukt niet. Probeer een kleinere afbeelding.',1)}}}
 // Snijdt een afbeelding bij tot 1200 x 630 (het formaat voor Google en deelvoorbeelden)
