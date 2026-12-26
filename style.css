@@ -2769,10 +2769,10 @@ body[data-page=home] .hero .lead-b{max-width:34em;margin-left:auto;margin-right:
 .mr-g small{display:block;font-size:.95rem;line-height:1.4;color:var(--muted);margin:3px auto 0;max-width:14em;text-wrap:balance}
 body[data-page=home] .hero h1 .l1{display:block}
 /* kop: het woord zit in een batterij die volloopt */
-.laad{position:relative;display:inline-block;z-index:0;padding:.02em .24em .17em;margin:.12em .2em 0 .06em;transform:rotate(-2deg);filter:drop-shadow(0 .05em .07em rgba(0,10,20,.35))}
-.laad::before{content:"";position:absolute;z-index:-1;inset:0;border:.045em solid #fff;border-radius:.24em}
-.laad::after{content:"";position:absolute;right:-.13em;top:50%;width:.09em;height:.4em;margin-top:-.2em;border-radius:0 .08em .08em 0;background:#fff}
-.laad i{position:absolute;z-index:-1;inset:.09em;border-radius:.16em;background:#FE6615;animation:laad 1.4s .3s cubic-bezier(.3,.7,.2,1) both}
+.laad{position:relative;display:inline-block;z-index:0;padding:.02em .24em .17em;margin:.12em .2em 0 .06em;transform:rotate(-1deg);filter:drop-shadow(0 .03em .05em rgba(0,10,20,.22))}
+.laad::before{content:"";position:absolute;z-index:-1;inset:0;border:.026em solid rgba(255,255,255,.6);border-radius:.22em}
+.laad::after{content:"";position:absolute;right:-.085em;top:50%;width:.055em;height:.3em;margin-top:-.15em;border-radius:0 .05em .05em 0;background:rgba(255,255,255,.6)}
+.laad i{position:absolute;z-index:-1;inset:.065em;border-radius:.16em;background:#FE6615;animation:laad 1.4s .3s cubic-bezier(.3,.7,.2,1) both}
 @keyframes laad{from{clip-path:inset(0 92% 0 0 round .16em)}to{clip-path:inset(0 0 0 0 round .16em)}}
 @media(prefers-reduced-motion:reduce){.laad i{animation:none}}
 /* merkje boven titels: de drie streepjes uit het logo */
@@ -2780,16 +2780,15 @@ body[data-page=home] .hero h1 .l1{display:block}
 .head .mrk{justify-content:center;max-width:none}
 .mrk i{width:16px;height:16px;flex:none;background:linear-gradient(90deg,#FE6615 4px,transparent 4px 6px,#FE6615 6px 10px,transparent 10px 12px,#FE6615 12px)}
 .b-navy .mrk{color:#fff!important}
-/* oplader: het station op de bar */
-.bar{position:relative;border-radius:28px;overflow:hidden;background:#130B08;min-height:540px;display:flex;align-items:center}
-.bar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 62%}
-.bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,11,8,.9) 0%,rgba(19,11,8,.78) 38%,rgba(19,11,8,0) 68%)}
-.bar-t{position:relative;z-index:1;padding:56px;max-width:560px;color:#fff}
-.bar-t .mrk{color:#fff!important}.bar-t h2{color:#fff;margin:0}.bar-t>p:not(.mrk){color:#EADFD8;margin:20px 0 28px;max-width:38ch}
-.bar-k{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}.bar-k .meer-link{color:#fff;border-color:#fff;width:auto}
+/* oplader: titel links, uitleg rechts, voordelen eronder */
+.op{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:end}
+.op h2{margin:0;font-size:clamp(2.4rem,5vw,4rem)}
+.op-t>p{margin:0 0 24px;color:var(--muted);font-size:19px;line-height:1.6;max-width:42ch}
+.bar-k{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}.bar-k .meer-link{width:auto}
+#oplader .blf{border-top:1px solid rgba(2,41,67,.12);padding-top:32px}
 /* van bar tot beursvloer */
 .vb{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:center}
-.vb figure{margin:0;height:420px;border-radius:20px;overflow:hidden}.vb img{width:100%;height:100%;object-fit:cover;object-position:22% 50%;display:block}
+.vb figure{margin:0;height:420px;border-radius:20px;overflow:hidden}.vb img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
 .vb h2{margin:0;text-align:left}.vb p:not(.mrk){color:var(--muted);margin:16px 0 0;max-width:44ch}.vb .meer-link{display:inline-block;width:auto;margin-top:24px}
 .blf{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .blf b{display:block;font-size:20px;color:#022943}.blf span{color:var(--muted)}
@@ -2811,11 +2810,9 @@ section.kab{padding:0!important;display:grid;grid-template-columns:minmax(0,1fr)
 .leadw-t li::before{content:"";position:absolute;left:2px;top:.35em;width:12px;height:6px;border:solid #FE6615;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
 .leadw-w{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 body[data-page=home] .leadw .fcard{background:#fff!important;color:#022943}
-@media(max-width:1000px){.leadw,.vb{grid-template-columns:minmax(0,1fr);gap:40px}.vb figure{order:2;height:340px}
+@media(max-width:1000px){.leadw,.vb,.op{grid-template-columns:minmax(0,1fr);gap:40px}.vb figure{order:2;height:340px}
  section.kab{grid-template-columns:minmax(0,1fr)}.kab-t{justify-self:start;max-width:none;padding:68px 28px 36px}.kab>img{min-height:0;height:auto;max-height:480px}}
-@media(max-width:700px){.bar{display:block;min-height:0}.bar-t{padding:32px 24px 0;max-width:none}.bar img{position:relative;height:320px;object-position:50% 60%;display:block}
- .bar{display:flex;flex-direction:column;align-items:stretch}.bar picture{order:2}
- .bar::after{inset:auto 0 0;height:322px;z-index:1;background:linear-gradient(#130B08,rgba(19,11,8,0) 42%)}
+@media(max-width:700px){.op{gap:24px}.op-t>p{font-size:17px}
  .vb figure{height:260px}.blf{grid-template-columns:1fr;gap:20px;margin-top:36px}
  .kab-t{padding:56px 20px 28px}.kab li{gap:16px}}
 body[data-page=home] #faq .hlp .hlp-i{background:rgba(255,255,255,.12)!important;color:#fff!important}
