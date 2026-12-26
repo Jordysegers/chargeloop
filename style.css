@@ -2863,3 +2863,7 @@ body[data-page=home] #faq .faq.fq1.fq1{max-width:820px!important;width:100%;marg
 .krt{margin:24px 0 0;text-align:center}
 @media(max-width:1000px){.wm-g{grid-template-columns:minmax(0,1fr)}.wm figure{min-height:380px}}
 @media(max-width:700px){.wm{padding:64px 0}.wm figure{min-height:480px}.wm figure img{height:66%}.wm figure::after{inset:26% 0 0;background:linear-gradient(transparent,#022943 54%)}.wm figcaption{left:20px;right:20px;bottom:20px}.wm ul{grid-template-columns:minmax(0,1fr);gap:12px}.wm-g{gap:12px}.wm li{padding:22px 20px;gap:8px}.wm h3{font-size:20px;max-width:none}}
+/* merkje boven titels: het hele logo-icoon in plaats van losse streepjes */
+.mrk{gap:10px!important}
+.mrk i{width:28px!important;height:28px!important;background:url(merk.png) center/contain no-repeat!important}
+.b-navy .mrk i{background-image:url(merk-licht.png)!important}
