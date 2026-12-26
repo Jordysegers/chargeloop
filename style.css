@@ -2866,9 +2866,6 @@ body[data-page=home] #faq .faq.fq1.fq1{max-width:820px!important;width:100%;marg
 .wm-e{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:28px}.wm .plk-n{margin:0}
 .wm h3{margin:0;font-size:24px;line-height:1.2;letter-spacing:-.03em;color:#022943;max-width:11em}
 .wm li p{margin:0;color:var(--muted);font-size:16px;line-height:1.55}
-/* geen app, snelladen en de kaart */
-.fct{display:grid;grid-template-columns:1fr 1fr auto;gap:16px 40px;align-items:center;margin-top:20px;padding:24px 28px;border-radius:20px;background:#F1F4F8}
-.fct p{margin:0}
-.fct b{display:block;font-size:19px;color:#022943}.fct span{color:var(--muted);font-size:16px}
-@media(max-width:1000px){.wm-g{grid-template-columns:minmax(0,1fr)}.wm figure{min-height:380px}.fct{grid-template-columns:1fr 1fr}.fct .btn{grid-column:1/-1;justify-self:start}}
-@media(max-width:700px){.wm{padding:64px 0}.wm figure{min-height:400px}.wm figure img{height:74%}.wm figure::after{inset:30% 0 0;background:linear-gradient(transparent,#022943 62%)}.wm figcaption{left:20px;right:20px;bottom:20px}.wm ul{grid-template-columns:minmax(0,1fr);gap:12px}.wm-g{gap:12px}.wm li{padding:22px 20px;gap:8px}.wm h3{font-size:20px;max-width:none}.fct{grid-template-columns:minmax(0,1fr);padding:20px}.fct .btn{justify-self:stretch;text-align:center;justify-content:center}}
+.krt{margin:24px 0 0;text-align:center}
+@media(max-width:1000px){.wm-g{grid-template-columns:minmax(0,1fr)}.wm figure{min-height:380px}}
+@media(max-width:700px){.wm{padding:64px 0}.wm figure{min-height:400px}.wm figure img{height:74%}.wm figure::after{inset:30% 0 0;background:linear-gradient(transparent,#022943 62%)}.wm figcaption{left:20px;right:20px;bottom:20px}.wm ul{grid-template-columns:minmax(0,1fr);gap:12px}.wm-g{gap:12px}.wm li{padding:22px 20px;gap:8px}.wm h3{font-size:20px;max-width:none}}
