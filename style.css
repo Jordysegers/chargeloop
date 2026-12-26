@@ -2890,3 +2890,5 @@ main>section:nth-of-type(even) :is(.usp,.evc,.fcard){border:1px solid rgba(2,41,
 body main>section:nth-of-type(n) .hlp .hlp-i.hlp-i.hlp-i,body[data-page] main .hlp .hlp-i.hlp-i.hlp-i{background:rgba(255,255,255,.12)!important;color:#fff!important}
 main>section:first-child:has(.pr-k){padding-top:96px!important}
 @media(max-width:700px){main>section:first-child:has(.pr-k){padding-top:64px!important}.band .cta{justify-content:flex-start!important;align-items:flex-start!important;flex-direction:column}.band .cta .meer-link{justify-content:flex-start}}
+/* paginatitels in een kleur, zoals de titels eronder */
+body:not([data-page=home]) .top .hero h1 em{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-fill-color:#fff!important;animation:none!important}
