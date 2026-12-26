@@ -67,7 +67,9 @@ async function vMedia(){
   if(!confirm(msg))return;del[m.f]=true;if(await save('Verwijderd. Binnen een minuut is hij offline.'))vMedia()});
  $('#sv').onclick=function(){save()}}
 async function vSeo(){
- var S=CL.SEO,keys=Object.keys(S),cur={};try{var d=await db.doc('settings/seo').get();if(d.exists)cur=d.data()||{}}catch(e){LE(e)}
+ var S=CL.SEO,keys=Object.keys(S),cur={};try{var d=await db.doc('settings/seo').get();if(d.exists)cur=d.data()||{};
+  /* oude titels en beschrijvingen wissen: die staan alleen nog in de site zelf */
+  var old=false;Object.keys(cur).forEach(function(k){var o=cur[k];if(o&&typeof o==='object'&&('t' in o||'d' in o)){delete o.t;delete o.d;old=true}});if(old){await db.doc('settings/seo').set(cur);toast('Oude titels zijn gewist.')}}catch(e){LE(e)}
  var IMG={},NEW={};await Promise.all(keys.map(async function(k){try{var x=await db.doc('settings/seoimg_'+k).get();if(x.exists&&x.data()&&x.data().src)IMG[k]=x.data().src}catch(e){}}));
  function src(k){return NEW[k]===null?'og-image.jpg':NEW[k]||IMG[k]||'og-image.jpg'}
  var site='https://chargeloop.nl',host=site.replace(/^https?:\/\//,'');
