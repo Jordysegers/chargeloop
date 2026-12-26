@@ -2768,24 +2768,43 @@ body[data-page=home] .hero .lead-b{max-width:34em;margin-left:auto;margin-right:
 .mr-g b{display:block;font-size:1.1rem;letter-spacing:-.02em}.mr-g a:hover b,.mr-g a:focus-visible b{text-decoration:underline;text-underline-offset:4px}
 .mr-g small{display:block;font-size:.95rem;line-height:1.4;color:var(--muted);margin:3px auto 0;max-width:14em;text-wrap:balance}
 body[data-page=home] .hero h1 .l1{display:block}
-/* kop: het woord zit in een batterij die volloopt */
-.laad{position:relative;display:inline-block;z-index:0;padding:.02em .24em .17em;margin:.12em .2em 0 .06em;transform:rotate(-1deg);filter:drop-shadow(0 .03em .05em rgba(0,10,20,.22))}
-.laad::before{content:"";position:absolute;z-index:-1;inset:0;border:.026em solid rgba(255,255,255,.6);border-radius:.22em}
-.laad::after{content:"";position:absolute;right:-.085em;top:50%;width:.055em;height:.3em;margin-top:-.15em;border-radius:0 .05em .05em 0;background:rgba(255,255,255,.6)}
-.laad i{position:absolute;z-index:-1;inset:.065em;border-radius:.16em;background:#FE6615;animation:laad 1.4s .3s cubic-bezier(.3,.7,.2,1) both}
-@keyframes laad{from{clip-path:inset(0 92% 0 0 round .16em)}to{clip-path:inset(0 0 0 0 round .16em)}}
+/* kop: het woord loopt vol, met een pooltje */
+.laad{position:relative;display:inline-block;z-index:0;padding:0 .17em .1em;margin:.08em .1em 0 .04em;transform:rotate(-1deg);filter:drop-shadow(0 .03em .05em rgba(0,10,20,.22))}
+.laad::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:.2em;background:rgba(255,255,255,.14)}
+.laad i{position:absolute;z-index:-1;inset:0;border-radius:.2em;background:#FE6615;animation:laad 1.4s .3s cubic-bezier(.3,.7,.2,1) both}
+.laad::after{content:"";position:absolute;left:100%;top:50%;width:.07em;height:.32em;margin-top:-.16em;border-radius:0 .06em .06em 0;background:#FE6615}
+@keyframes laad{from{clip-path:inset(0 92% 0 0 round .2em)}to{clip-path:inset(0 0 0 0 round .2em)}}
 @media(prefers-reduced-motion:reduce){.laad i{animation:none}}
 /* merkje boven titels: de drie streepjes uit het logo */
 .mrk{display:flex;align-items:center;gap:10px;margin:0 0 16px!important;font-size:16px!important;font-weight:600;line-height:1.4;color:#022943!important}
 .head .mrk{justify-content:center;max-width:none}
 .mrk i{width:16px;height:16px;flex:none;background:linear-gradient(90deg,#FE6615 4px,transparent 4px 6px,#FE6615 6px 10px,transparent 10px 12px,#FE6615 12px)}
 .b-navy .mrk{color:#fff!important}
-/* oplader: titel links, uitleg rechts, voordelen eronder */
-.op{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:end}
-.op h2{margin:0;font-size:clamp(2.4rem,5vw,4rem)}
-.op-t>p{margin:0 0 24px;color:var(--muted);font-size:19px;line-height:1.6;max-width:42ch}
-.bar-k{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}.bar-k .meer-link{width:auto}
-#oplader .blf{border-top:1px solid rgba(2,41,67,.12);padding-top:32px}
+/* oplader: tekst links, kassabon rechts die uit de header komt */
+#oplader{padding-top:0!important}
+.op{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px}
+.op-t{align-self:center;padding-top:88px}
+.op-t h2{margin:0;font-size:clamp(2.4rem,5vw,4rem)}
+.op-t>p:not(.mrk){margin:20px 0 0;color:var(--muted);font-size:19px;line-height:1.6;max-width:40ch}
+.op-t>p.op-r{color:#022943!important;font-weight:600;margin-top:12px!important}
+.bar-k{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:28px}.bar-k .meer-link{width:auto}
+.bon{justify-self:center;width:100%;max-width:400px;padding:0 16px}
+.bon-g{height:14px;margin:0 -16px;border-radius:0 0 14px 14px;background:#011A2C}
+.bon-s{overflow:hidden;padding:0 16px 28px;margin:0 -16px}
+.bon-p{background:#fff;color:#022943;padding:36px 28px 44px;filter:drop-shadow(0 2px 5px rgba(2,41,67,.2));clip-path:none;position:relative;font-variant-numeric:tabular-nums}
+.bon-p::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Cpath d='M0 0h16v1L8 9 0 1z' fill='%23fff'/%3E%3C/svg%3E") 0 0/16px 9px round}
+.bon-p img{display:block;margin:0 auto;width:150px;height:auto}
+.bon-p>p{text-align:center;margin:8px 0 24px;font-size:15px;color:#56677A}
+.bon ul{list-style:none;margin:0;padding:16px 0;border:dashed rgba(2,41,67,.28);border-width:1.5px 0;display:grid;gap:10px}
+.bon li{display:grid;grid-template-columns:24px 1fr auto;font-size:16px}.bon li i{font-style:normal;color:#56677A}.bon li b{font-weight:500}
+.bon-t{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;font-size:20px;font-weight:700}
+.bon-v{background:#022943;color:#fff;border-radius:12px;padding:16px 20px;display:grid;grid-template-columns:1fr auto;align-items:baseline;font-size:18px;font-weight:600}
+.bon-v b{font-size:28px;letter-spacing:-.03em}.bon-v small{grid-column:1/-1;font-size:14px;font-weight:400;color:#C9D4DE;margin-top:4px}
+@media(prefers-reduced-motion:no-preference){.bon-p{animation:bon 1.5s .5s steps(14,end) both}@keyframes bon{from{transform:translateY(-104%)}to{transform:none}}}
+/* faq in twee groepen */
+.fq{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;max-width:none}
+.fq h3{font-size:22px;margin:0 0 16px}
+body[data-page=home] #faq .hlp{max-width:none}
 /* van bar tot beursvloer */
 .vb{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:center}
 .vb figure{margin:0;height:420px;border-radius:20px;overflow:hidden}.vb img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
@@ -2800,8 +2819,9 @@ section.kab{padding:0!important;display:grid;grid-template-columns:minmax(0,1fr)
 .kab-t h2{margin:0}.kab-t>p:not(.mrk){color:var(--muted);margin:20px 0 28px}
 .kab>img{width:100%;height:100%;min-height:560px;object-fit:cover;display:block}
 .kab ul{list-style:none;margin:0;padding:0}
-.kab li{display:flex;justify-content:space-between;gap:24px;padding:12px 0;color:var(--muted)}
-.kab li b{color:#022943;white-space:nowrap}
+.kab li{display:flex;align-items:center;gap:20px;padding:12px 0}
+.kab li svg{width:42px;height:64px;flex:none}
+.kab li b{display:block;color:#022943;font-size:18px}.kab li span{color:var(--muted)}
 /* aanvraag onderaan */
 .leadw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
 .leadw h2{color:#fff;margin:0;text-align:left}.leadw-t>p:not(.mrk){color:#C9D4DE;margin:20px 0 24px;max-width:42ch}
@@ -2810,9 +2830,11 @@ section.kab{padding:0!important;display:grid;grid-template-columns:minmax(0,1fr)
 .leadw-t li::before{content:"";position:absolute;left:2px;top:.35em;width:12px;height:6px;border:solid #FE6615;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
 .leadw-w{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 body[data-page=home] .leadw .fcard{background:#fff!important;color:#022943}
-@media(max-width:1000px){.leadw,.vb,.op{grid-template-columns:minmax(0,1fr);gap:40px}.vb figure{order:2;height:340px}
+@media(max-width:1000px){.leadw,.vb,.op,.fq{grid-template-columns:minmax(0,1fr);gap:40px}.vb figure{order:2;height:340px}
  section.kab{grid-template-columns:minmax(0,1fr)}.kab-t{justify-self:start;max-width:none;padding:68px 28px 36px}.kab>img{min-height:0;height:auto;max-height:480px}}
-@media(max-width:700px){.op{gap:24px}.op-t>p{font-size:17px}
+@media(max-width:700px){.op-t>p:not(.mrk){font-size:17px}.op-t{padding-top:56px}.bon-p{padding:28px 20px 36px}
  .vb figure{height:260px}.blf{grid-template-columns:1fr;gap:20px;margin-top:36px}
  .kab-t{padding:56px 20px 28px}.kab li{gap:16px}}
 body[data-page=home] #faq .hlp .hlp-i{background:rgba(255,255,255,.12)!important;color:#fff!important}
+/* bon op smal scherm: onder de tekst, met eigen gleuf */
+@media(max-width:1000px){.op{gap:36px}.bon-g{border-radius:7px}}
