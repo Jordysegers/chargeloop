@@ -2768,27 +2768,67 @@ body[data-page=home] .hero .lead-b{max-width:34em;margin-left:auto;margin-right:
 .mr-g b{display:block;font-size:1.1rem;letter-spacing:-.02em}.mr-g a:hover b,.mr-g a:focus-visible b{text-decoration:underline;text-underline-offset:4px}
 .mr-g small{display:block;font-size:.95rem;line-height:1.4;color:var(--muted);margin:3px auto 0;max-width:14em;text-wrap:balance}
 body[data-page=home] .hero h1 .l1{display:block}
-/* highlight in de kop: balk die oplaadt */
-.laad{position:relative;display:inline-block;z-index:0}
-.laad::before,.laad::after{content:"";position:absolute;z-index:-1;left:-.06em;right:-.06em;bottom:.02em;height:.3em;border-radius:.1em}
-.laad::before{background:rgba(255,255,255,.16)}
-.laad::after{background:#FE6615;animation:laad 1.3s .3s cubic-bezier(.3,.7,.2,1) both}
-@keyframes laad{from{clip-path:inset(0 94% 0 0 round .1em)}to{clip-path:inset(0 0 0 0 round .1em)}}
-@media(prefers-reduced-motion:reduce){.laad::after{animation:none}}
-#in-je-zaak .tl3 h3{text-wrap:balance}
-#geen-app .btnrow{margin-top:24px}
-@media(max-width:760px){
- .mr-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
- .mr-p{height:210px;margin-bottom:12px}.mr-g a:nth-child(-n+2) .mr-p{height:175px}
- .mr-p .r6{height:130px}.mr-p .r12{height:175px}.mr-p .r24,.mr-p .r48{height:210px}
-}
-.slot .btnrow{justify-content:center;gap:12px}
-.slot .head{margin-bottom:28px}
-body[data-page=home] #faq .hlp-i{background:rgba(255,255,255,.12)!important;color:#fff}
-.kbl{margin:22px 0 0}.kbl div{display:grid;grid-template-columns:7.2em 1fr;gap:16px;align-items:baseline;padding:15px 0;border-top:1px solid #DDE3EA}.kbl div:last-child{border-bottom:1px solid #DDE3EA}
-.kbl dt{font-weight:700;font-size:1.1rem;color:var(--navy)}.kbl dd{margin:0;color:var(--muted);line-height:1.45}
-#geen-app .vs-o li{color:#56677A!important}
-/* kabels: titel links, lijst rechts */
-body[data-page=home] .kabels{grid-template-columns:1fr 1fr;gap:72px;align-items:center}
-.kabels .cp{margin-bottom:0;max-width:42ch}
-@media(max-width:860px){body[data-page=home] .kabels{grid-template-columns:minmax(0,1fr);gap:28px}}
+/* kop: het woord zit in een batterij die volloopt */
+.laad{position:relative;display:inline-block;z-index:0;padding:0 .16em .06em;margin:.06em .12em 0 .04em}
+.laad::before{content:"";position:absolute;z-index:-1;inset:.02em 0 -.04em;border-radius:.2em;background:linear-gradient(#FE6615,#FE6615) no-repeat 0 0/100% 100%,rgba(255,255,255,.14);animation:laad 1.4s .3s cubic-bezier(.3,.7,.2,1) both}
+.laad::after{content:"";position:absolute;right:-.085em;top:50%;width:.09em;height:.34em;margin-top:-.16em;border-radius:0 .06em .06em 0;background:#FE6615}
+@keyframes laad{from{background-size:8% 100%,auto}to{background-size:100% 100%,auto}}
+@media(prefers-reduced-motion:reduce){.laad::before{animation:none}}
+/* merkje boven titels: de drie streepjes uit het logo */
+.mrk{display:flex;align-items:center;gap:10px;margin:0 0 16px!important;font-size:16px!important;font-weight:600;line-height:1.4;color:#022943!important}
+.head .mrk{justify-content:center;max-width:none}
+.mrk i{width:16px;height:16px;flex:none;background:linear-gradient(90deg,#FE6615 4px,transparent 4px 6px,#FE6615 6px 10px,transparent 10px 12px,#FE6615 12px)}
+.b-navy .mrk{color:#fff!important}
+/* oplader + keuzehulp */
+.op{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}
+.op-t h2{margin:0}.op-t p:not(.mrk){color:var(--muted);margin:20px 0 24px;max-width:38ch}
+.kz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#022943;color:#fff;border-radius:28px;overflow:hidden;min-height:440px}
+.kz-l{padding:36px 0 36px 36px;display:flex;flex-direction:column;align-items:flex-start}
+.kz h3{color:#fff;margin:0 0 20px;font-size:24px}
+.kz-c{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.kz-c button{font:600 15px/1 var(--b);color:#fff;background:none;border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:0 14px;min-height:44px;cursor:pointer;transition:background-color .15s,color .15s}
+.kz-c button:hover{border-color:#fff}
+.kz-c button[aria-pressed=true]{background:#fff;color:#022943;border-color:#fff}
+.kz-c button:focus-visible{outline:3px solid #FE6615;outline-offset:2px}
+.kz-l .btn{margin-top:auto}.kz-l small{margin-top:12px;font-size:14px;color:#C9D4DE}
+.kz-b{display:flex}
+.kz-r{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:32px 24px 36px;text-align:center}
+.kz-r[hidden]{display:none}
+.kz-r img{height:264px;width:auto;max-width:100%;object-fit:contain;margin:auto 0}
+.kz-r[data-r="6"] img{height:224px}
+.kz-i{display:grid;gap:2px;margin-top:20px;font-size:15px;color:#C9D4DE}.kz-i b{font-size:18px;color:#fff}
+/* plekken */
+.plk{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:16px}
+.plk figure{margin:0;position:relative;height:400px;border-radius:20px;overflow:hidden}
+.plk img{width:100%;height:100%;object-fit:cover;display:block}
+.plk figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 16px;color:#fff;font-weight:600;font-size:18px;background:linear-gradient(transparent,rgba(2,25,41,.72))}
+.blf{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:16px}
+.blf b{display:block;font-size:20px;color:#022943}.blf span{color:var(--muted)}
+.plk-n{margin:28px 0 0;font-size:15px;color:var(--muted)}.plk-n a{color:#022943;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#hoe-het-werkt .ph-t img{object-position:50% 78%}
+/* kabels: foto tot aan de rand */
+section.kab{padding:0!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.kab-t{align-self:center;justify-self:end;width:100%;max-width:586px;padding:80px 64px 80px 28px}
+.kab-t h2{margin:0}.kab-t>p:not(.mrk){color:var(--muted);margin:20px 0 28px}
+.kab>img{width:100%;height:100%;min-height:560px;object-fit:cover;display:block}
+.kab ul{list-style:none;margin:0;padding:0}
+.kab li{display:flex;justify-content:space-between;gap:24px;padding:12px 0;color:var(--muted)}
+.kab li b{color:#022943;white-space:nowrap}
+/* aanvraag onderaan */
+.leadw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.leadw h2{color:#fff;margin:0;text-align:left}.leadw-t>p:not(.mrk){color:#C9D4DE;margin:20px 0 24px;max-width:42ch}
+.leadw-t ul{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px;color:#fff;font-weight:500}
+.leadw-t li{padding-left:28px;position:relative}
+.leadw-t li::before{content:"";position:absolute;left:2px;top:.35em;width:12px;height:6px;border:solid #FE6615;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.leadw-w{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+body[data-page=home] .leadw .fcard{background:#fff!important;color:#022943}
+@media(max-width:1000px){.op,.leadw{grid-template-columns:minmax(0,1fr);gap:40px}
+ .plk{grid-template-columns:1fr 1fr}.plk figure{height:280px}.plk figure:nth-child(2){grid-column:1/-1;grid-row:1}.blf{grid-template-columns:1fr 1fr 1fr}
+ section.kab{grid-template-columns:minmax(0,1fr)}.kab-t{justify-self:start;max-width:none;padding:68px 28px 36px}.kab>img{min-height:0;height:auto;max-height:480px}}
+@media(max-width:600px){.kz{grid-template-columns:minmax(0,1fr)}.kz-l{padding:28px 20px 0;align-items:stretch}.kz-l .btn{order:3;margin-top:0}.kz-l small{order:4;text-align:center}
+ .kz{display:flex;flex-direction:column}.kz-l{display:contents}.kz h3{margin:28px 20px 16px}.kz-c{margin:0 20px;order:0}.kz-b{order:1}.kz-l .btn{order:2;margin:0 20px}.kz-l small{order:3;margin:12px 20px 28px}
+ .kz-r{padding:24px 20px}.kz-r img,.kz-r[data-r="6"] img{height:200px}
+ .plk{gap:10px}.plk figure{height:200px}.plk figcaption{font-size:16px;padding:40px 14px 12px}.blf{grid-template-columns:1fr;gap:20px}
+ .kab-t{padding:56px 20px 28px}.kab li{gap:16px}}
+body[data-page=home] #faq .hlp .hlp-i{background:rgba(255,255,255,.12)!important;color:#fff!important}
+.op-t .meer-link{display:inline-block;width:auto;text-align:left;margin-left:0}
