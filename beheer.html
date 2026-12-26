@@ -67,14 +67,16 @@ async function vMedia(){
   if(!confirm(msg))return;del[m.f]=true;if(await save('Verwijderd. Binnen een minuut is hij offline.'))vMedia()});
  $('#sv').onclick=function(){save()}}
 async function vSeo(){
- var S=CL.SEO,keys=Object.keys(S),cur={};try{var d=await db.doc('settings/seo').get();if(d.exists)cur=d.data()||{};
+ var S=CL.SEO,keys=Object.keys(S),cur={},oudOk=false;try{var d=await db.doc('settings/seo').get();if(d.exists)cur=d.data()||{};
   /* oude titels en beschrijvingen wissen: die staan alleen nog in de site zelf */
-  var old=false;Object.keys(cur).forEach(function(k){var o=cur[k];if(o&&typeof o==='object'&&('t' in o||'d' in o)){delete o.t;delete o.d;old=true}});if(old){await db.doc('settings/seo').set(cur);toast('Oude titels zijn gewist.')}}catch(e){LE(e)}
+  var isOud=function(o){return o&&typeof o==='object'&&('t' in o||'d' in o)},heeftOud=function(x){return Object.keys(x||{}).some(function(k){return isOud(x[k])})};
+  if(heeftOud(cur)){Object.keys(cur).forEach(function(k){if(isOud(cur[k])){delete cur[k].t;delete cur[k].d}});await db.doc('settings/seo').set(cur)}
+  var na=await db.doc('settings/seo').get();oudOk=!heeftOud(na.exists?na.data():{})}catch(e){LE(e)}
  var IMG={},NEW={};await Promise.all(keys.map(async function(k){try{var x=await db.doc('settings/seoimg_'+k).get();if(x.exists&&x.data()&&x.data().src)IMG[k]=x.data().src}catch(e){}}));
  function src(k){return NEW[k]===null?'og-image.jpg':NEW[k]||IMG[k]||'og-image.jpg'}
  var site='https://chargeloop.nl',host=site.replace(/^https?:\/\//,'');
  function cut(s,n){return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+' ...':s}
- body.innerHTML='<h2 style="font-size:2rem;margin-bottom:6px">SEO</h2><p class="note">Zo verschijnt elke pagina in Google en in een gedeelde link. De titel en beschrijving staan vast in de site zelf, zodat Google altijd dezelfde tekst ziet. De afbeelding kies je hier.</p><div class="seo-l">'+keys.map(function(k,i){var v=S[k],c=cur[k]||{};
+ body.innerHTML='<h2 style="font-size:2rem;margin-bottom:6px">SEO</h2><p class="note">Zo verschijnt elke pagina in Google en in een gedeelde link. De titel en beschrijving staan vast in de site zelf, zodat Google altijd dezelfde tekst ziet. De afbeelding kies je hier.</p><p id="oudst" role="status" style="margin:0 0 18px;padding:14px 18px;border-radius:14px;font-weight:600;'+(oudOk?'background:#E7F6EC;color:#1B6B3A">Gecontroleerd: er staan geen oude titels of beschrijvingen meer in de database.':'background:#FDECEA;color:#A5281B">Controleren of wissen van oude titels lukt niet. Log uit, log opnieuw in en open SEO nog een keer. '+esc(lastErr))+'</p><div class="seo-l">'+keys.map(function(k,i){var v=S[k],c=cur[k]||{};
   return '<details class="seo-p" data-k="'+k+'"'+(i?'':' open')+'><summary><span class="seo-dot"></span><b>'+esc(v.n)+'</b><i>'+esc(v.p)+'</i></summary><div class="seo-b"><div class="seo-f">'
   +'<label>Titel <small class="seo-c" data-c="t"></small><input data-f="t" readonly value="'+esc(v.t)+'"><span class="seo-bar"><u data-b="t"></u></span></label>'
   +'<label>Beschrijving <small class="seo-c" data-c="d"></small><textarea data-f="d" rows="3" readonly>'+esc(v.d)+'</textarea><span class="seo-bar"><u data-b="d"></u></span></label>'
