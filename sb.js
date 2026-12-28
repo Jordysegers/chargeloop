@@ -25,6 +25,7 @@ function colRef(c){return {
 window.SBDB={collection:colRef,doc:function(p){var i=String(p).indexOf('/');return docRef(String(p).slice(0,i),String(p).slice(i+1))}};
 window.SBAUTH={
  session:function(){return rd()},
+ token:token,
  login:async function(email,pw){var j=await post('/token?grant_type=password',{email:email,password:pw});var s=keep(j);if(!s.email)s.email=email;wr(s);return s},
  logout:function(){wr(null)}};
 })();

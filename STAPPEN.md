@@ -22,3 +22,14 @@ Wijzigingen staan meteen op de site. Nieuwe berichten uit de formulieren zie je 
 
 ## Later aanpassen
 Een bestand wijzigen in GitHub (of mij een nieuwe versie laten maken) en opnieuw committen: Vercel zet de nieuwe versie zelf online.
+
+## Foto's echt verwijderen vanuit Beheer
+Met **Media** > **Verwijderen** wordt het bestand zelf uit het project gehaald. Daarvoor heeft de website eenmalig een sleutel nodig:
+1. GitHub: klik op je profielfoto, **Settings**, **Developer settings**, **Personal access tokens**, **Fine-grained tokens**, **Generate new token**.
+2. Kies bij **Repository access** voor **Only select repositories** en dan alleen `chargeloop`.
+3. Zet bij **Permissions** alleen **Contents** op **Read and write**. Kies een einddatum en maak de sleutel aan.
+4. Vercel: open het project, **Settings**, **Environment Variables**. Naam `GITHUB_TOKEN`, plak de sleutel als waarde en sla op. Daarna **Deployments**, laatste versie, **Redeploy**.
+
+Zonder sleutel wordt een foto alleen geblokkeerd. Beheer meldt dat dan.
+
+Zet het project ook op privé (GitHub, project, **Settings**, onderaan **Change visibility**). In een openbaar project blijven oude versies van verwijderde foto's voor iedereen terug te vinden.
