@@ -2947,3 +2947,4 @@ body.pt-in main>section:first-child{padding-top:28px!important}body.pt-in .pt-ba
 .pt.adm.adm details.pt-pd.pt-pd,.pt.adm.adm :is(.pt-pof,.pt-next) details{background:none!important;border-radius:0!important;padding:0!important}
 .pt.adm .pt-sf .acts button.btn{background:#FE6615;color:#fff;min-height:48px;padding:0 26px;border-radius:999px}.pt.adm .pt-sf .acts button.pt-link{background:none;color:#022943;border-radius:0;padding:6px 2px}
 .pt.adm .pt-sf input:not([type=radio]){background:#fff!important;border:1px solid rgba(2,41,67,.24)!important}
+.pt .pt-login .pt-sf label{display:grid;gap:8px}.pt .pt-login .pt-fq label{display:block}.pt .pt-login .pt-sf .acts{margin-top:4px}

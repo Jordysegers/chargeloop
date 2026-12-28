@@ -57,7 +57,7 @@ Log in als beheerder en ga naar Partners. Zie je daar geen terminals in de lijst
 2. Stripe: geef de bestaande beperkte sleutel ook **Lezen** op **Balance** (Saldo). Zonder dat recht zet het portaal geen bedragen vast en zie je daar een melding van.
 
 ### Hoe het werkt
-- De partner kiest in het portaal onder **Uitbetalingen** elke maand, elk kwartaal, elk halfjaar of elk jaar, en vult naam en IBAN in.
+- Bij de eerste keer inloggen vult de partner verplicht het rekeningnummer en de rekeninghouder in en kiest hoe vaak er wordt uitbetaald (maand, kwartaal, halfjaar of jaar). Wijzigen kan later onder **Uitbetalingen**. Dit geldt ook voor bestaande partners die dit nog niet hebben ingevuld.
 - Vijf dagen na het einde van een periode staat het bedrag vast, omdat borg en huur soms pas later worden afgeschreven of terugbetaald. Het vastzetten gebeurt zodra jij inlogt in het portaal.
 - Jij ziet het bedrag bij **Te betalen**, maakt het zelf over en klikt op **Zet op betaald**. De partner ziet dat meteen. Vergissing? Klik op **Ongedaan maken** of bij Betaald op **Terugzetten**.
 - Wisselt een partner van ritme, dan sluit de nieuwe periode aan op de laatste afgesloten periode.

@@ -3,7 +3,7 @@
 var root=document.getElementById('pt');if(!root)return;
 var C=window.SB_CONFIG||null,DEMO=!C,KEY='cl_session',ADMIN_MAIL='jordysegers@hotmail.com';
 var RANGES=[['today','Vandaag'],['week','7 dagen'],['month','Deze maand'],['lastmonth','Vorige maand'],['year','Dit jaar']];
-var st={range:'week',view:'overview',partnerId:null,data:null,tab:'cijfers',timer:null,first:true,readers:null,partners:null,demoAdmin:false,email:'',loading:false,pay:null,payTab:'open',payBusy:false};
+var st={range:'week',view:'overview',partnerId:null,data:null,tab:'cijfers',timer:null,first:true,readers:null,partners:null,demoAdmin:false,email:'',loading:false,pay:null,payTab:'open',payBusy:false,setup:false};
 function $(s,r){return (r||document).querySelector(s)}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var EUR=new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'});
@@ -94,6 +94,7 @@ function demoLayer(){
   list:function(){return wait(P)},
   savePartner:function(p){if(!p.id){p.id='d'+(P.length+1+Math.floor(Math.random()*999));P.push({id:p.id,name:p.name,email:p.email,share_pct:p.share_pct,active:p.active,partner_readers:p.readers.map(function(r){return {reader_id:r.reader_id,label:r.label}})})}else{var x=P.filter(function(q){return q.id===p.id})[0];x.name=p.name;x.email=p.email;x.share_pct=p.share_pct;x.active=p.active;x.partner_readers=p.readers.map(function(r){return {reader_id:r.reader_id,label:r.label}})}return wait(p.id)},
   deletePartner:function(id){P=P.filter(function(x){return x.id!==id});return wait(1)},
+  first:function(on){SET.d1=on?{freq:'month',account_name:'',iban:'',iban_changed_at:null}:{freq:'month',account_name:'Café De Haven B.V.',iban:'NL91ABNA0417164300',iban_changed_at:null}},
   payouts:function(pid){if(st.demoAdmin&&!pid)return wait({ok:true,partners:P.map(pview),payouts:PO.slice().sort(function(a,b){return a.period_end<b.period_end?1:-1})});var p=P.filter(function(x){return x.id===(pid||'d1')})[0],v=pview(p);v.payouts=PO.filter(function(q){return q.partner_id===p.id});return wait({ok:true,partner:v})},
   saveSettings:function(pid,b){var o=SET[pid]||{};SET[pid]={freq:b.freq,account_name:b.account_name,iban:b.iban,iban_changed_at:o.iban&&o.iban!==b.iban?new Date().toISOString():o.iban_changed_at||null};return wait(1)},
   setPaid:function(id,paid,iban){PO.forEach(function(q){if(q.id===id){q.status=paid?'paid':'open';q.paid_at=paid?new Date().toISOString():null;q.paid_iban=paid?iban:null}});return wait(1)},
@@ -124,7 +125,7 @@ function pwChangeView(){
   try{await N.changePassword(a,b);toast('Wachtwoord gewijzigd.');load(true)}
   catch(x){m.textContent=x.code==='huidig'?'Het huidige wachtwoord klopt niet.':'Wijzigen mislukt: '+(x.message||'probeer het opnieuw')}}}
 function msgView(title,text,logout){stop();shell('<div class="pt-login"><div class="pt-card"><h2>'+esc(title)+'</h2><p class="pt-sub">'+text+'</p>'+(logout?'<div class="acts"><button class="btn btn-navy" id="pt-lo2">Uitloggen</button></div>':'')+'</div></div>');if(logout)$('#pt-lo2').onclick=logoutNow}
-function logoutNow(){wr(null);st.data=null;st.pay=null;st.partnerId=null;st.view='overview';st.first=true;DEMO?demoStart():loginView()}
+function logoutNow(){wr(null);st.data=null;st.pay=null;st.setup=false;st.partnerId=null;st.view='overview';st.first=true;DEMO?demoStart():loginView()}
 
 function bar(who,extra){return '<div class="pt-bar"><div><span class="label">'+(isAdmin()?'Beheerder':'Partner')+'</span><h2>'+esc(who)+'</h2></div><div class="pt-bar-r">'+(extra||'')+(st.tab==='cijfers'||st.tab==='terminals'?'<span class="pt-live" id="pt-live"><i></i><span>Live</span></span>':'')+'<button class="pt-link" id="pt-pw">Wachtwoord wijzigen</button><button class="pt-link" id="pt-lo">Uitloggen</button></div></div>'}
 function rangeTabs(){return '<div class="tabs pt-tabs" role="group" aria-label="Periode">'+RANGES.map(function(r){return '<button data-r="'+r[0]+'" class="'+(st.range===r[0]?'on':'')+'" aria-pressed="'+(st.range===r[0])+'">'+r[1]+'</button>'}).join('')+'</div>'}
@@ -189,7 +190,9 @@ async function load(spin){
  if(st.loading)return;st.loading=true;
  if(spin&&st.data){root.classList.add('busy')}
  try{
-  var d=await N.portal(st.range,st.partnerId);st.data=d;st.stamp=d.generated_at||Date.now();root.classList.remove('busy');
+  var need=!isAdmin()&&!st.setup,rs=await Promise.all([N.portal(st.range,st.partnerId),need?N.payouts(null).catch(function(){return null}):null]),d=rs[0],pp=rs[1]&&rs[1].partner;
+  if(pp){st.pay=rs[1];if(!pp.settings.iban||!pp.settings.account_name){root.classList.remove('busy');setupView(pp);return}st.setup=true}
+  st.data=d;st.stamp=d.generated_at||Date.now();root.classList.remove('busy');
   if(st.first&&!DEMO){st.first=false}
   if(st.tab==='uit'&&$('#pt-pay')&&!spin||isAdmin()&&d.partners&&st.tab==='beheer'&&$('#pt-manage'))stamp();else if(isAdmin()&&d.partners&&st.tab==='terminals'&&$('#pt-term')){drawTerminals();stamp()}else render();
   if(isAdmin()&&d.partners&&!st.pay&&st.tab!=='uit')payouts(true,true);
@@ -285,6 +288,27 @@ function drawAdminPay(h,d){
 function todayD(){return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
 function soonText(x){return x.state==='pending'&&x.final_on<=todayD()?'Wordt klaargezet':'Definitief op '+esc(dl(x.final_on,true))}
 
+function payForm(box,p,o){
+  var s=p.settings;
+  box.innerHTML=(o.head||'<h3>'+esc(o.title)+'</h3>')+'<form class="pt-sf" novalidate><fieldset><legend>Hoe vaak</legend><div class="pt-fq">'+FREQ.map(function(f){return '<label><input type="radio" name="freq" value="'+f[0]+'"'+(s.freq===f[0]?' checked':'')+'><span>'+f[1]+'</span></label>'}).join('')+'</div><p class="pt-sub" id="pt-fp" aria-live="polite"></p></fieldset><label>Op naam van (rekeninghouder)<input name="an" autocomplete="name" maxlength="100" value="'+esc(s.account_name)+'" placeholder="Zoals op je bankrekening"></label><label>Rekeningnummer (IBAN)<input name="ib" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(ibanF(s.iban))+'" placeholder="NL00 BANK 0000 0000 00"></label><p class="pt-m" role="alert"></p><div class="acts"><button type="submit" class="btn btn-or pt-sm">'+o.btn+'</button>'+(o.cancel?'<button type="button" class="pt-link" id="pt-sc">'+(o.cancelT||'Annuleren')+'</button>':'')+'</div></form>';
+  var f=$('.pt-sf',box),m=$('.pt-m',f),first=p.next[0];
+  function prev(){var v=f.freq.value,t=$('#pt-fp');if(!first){t.textContent='';return}var e=perEnd(first.start,v);t.textContent='Je eerstvolgende uitbetaling gaat dan over '+perLabel(first.start,e)+' en staat vast op '+dl(addD(e,6))+'.'}
+  f.querySelectorAll('[name=freq]').forEach(function(x){x.onchange=prev});prev();
+  f.ib.onblur=function(){f.ib.value=ibanF(f.ib.value.replace(/\s/g,'').toUpperCase())};
+  var c=$('#pt-sc');if(c)c.onclick=o.cancel;
+  f.onsubmit=async function(e){e.preventDefault();var ib=f.ib.value.replace(/\s/g,'').toUpperCase(),an=f.an.value.trim(),b=f.querySelector('[type=submit]');m.className='pt-m';
+   f.an.removeAttribute('aria-invalid');f.ib.removeAttribute('aria-invalid');
+   if(!an){m.textContent='Vul in op wiens naam de rekening staat.';f.an.setAttribute('aria-invalid','true');f.an.focus();return}
+   if(!ibanOk(ib)){m.textContent='Dit rekeningnummer klopt niet. Controleer de cijfers en letters.';f.ib.setAttribute('aria-invalid','true');f.ib.focus();return}
+   m.textContent='';b.disabled=true;b.textContent='Opslaan...';
+   try{await N.saveSettings(p.id,{freq:f.freq.value,account_name:an,iban:ib});await o.done()}
+   catch(x){b.disabled=false;b.textContent=o.btn;m.textContent='Opslaan mislukt: '+(x.message||'probeer het opnieuw')+'.'}}}
+/* eerste keer inloggen: eerst rekeningnummer en tenaamstelling, daarna opent het portaal */
+function setupView(p){
+ stop();shell('<div class="pt-login"><div class="pt-card" id="pt-first"></div></div>');
+ payForm($('#pt-first'),p,{head:'<span class="label">Eerste keer inloggen</span><h2>Welkom, '+esc(p.name)+'</h2><p class="pt-sub pt-intro">Waar mogen we jouw deel naartoe overmaken? Vul dit een keer in, daarna zie je je cijfers. Je kunt het later altijd wijzigen.</p>',btn:'Opslaan en verder',cancel:logoutNow,cancelT:'Uitloggen',done:async function(){st.setup=true;st.pay=null;await load(false);toast('Opgeslagen. Welkom in je portaal.')}});
+ document.body.classList.add('pt-in');var f=$('#pt-first .pt-sf');f.insertBefore($('fieldset',f),$('.pt-m',f));$('legend',f).textContent='Hoe vaak wil je uitbetaald worden?'}
+
 function drawPartnerPay(h,p){
  var cur=p.next.filter(function(n){return n.state==='current'})[0],pend=p.next.filter(function(n){return n.state!=='current'}).reverse(),s=p.settings,ready=!!(s.iban&&s.account_name),adm=isAdmin();
  var hist=p.payouts.filter(function(x){return x.status!=='none'});
@@ -294,20 +318,7 @@ function drawPartnerPay(h,p){
  '<section class="pt-card"><h3>Uitbetalingen</h3>'+(pend.length||hist.length?'<ul class="pt-rows">'+pend.map(function(x){return '<li><div><b>'+esc(cap(perLabel(x.start,x.end)))+'</b><small>'+(x.rentals==null?'':x.rentals+' '+(x.rentals===1?'verhuur':'verhuren'))+'</small></div><span class="pt-chip w">'+soonText(x)+'</span><strong>'+(x.amount_cents==null?'-':eur(x.amount_cents))+'</strong></li>'}).join('')+hist.map(function(x){return '<li><div><b>'+esc(cap(perLabel(x.period_start,x.period_end)))+'</b><small>'+x.rentals+' '+(x.rentals===1?'verhuur':'verhuren')+' · netto '+eur(x.net_cents)+'</small></div><span class="pt-chip'+(x.status==='paid'?' ok':'')+'">'+(x.status==='paid'?'Betaald op '+esc(day(x.paid_at)):s.iban?'Wordt overgemaakt':'Wacht op je rekeningnummer')+'</span><strong>'+eur(x.amount_cents)+'</strong></li>'}).join('')+'</ul>':'<p class="pt-empty">Nog geen uitbetalingen. Na je eerste periode staan ze hier.</p>')+'</section>';
  var box=$('#pt-set');
  function view(){box.innerHTML='<div class="pt-ch"><h3>Jouw uitbetaling</h3><button type="button" class="pt-link" id="pt-ed">Wijzigen</button></div><dl class="pt-calc"><div><dt>Hoe vaak</dt><dd>'+fl+'</dd></div><div><dt>Op naam van</dt><dd>'+esc(s.account_name)+'</dd></div><div><dt>Rekeningnummer</dt><dd>'+esc(ibanF(s.iban))+'</dd></div></dl>';$('#pt-ed').onclick=form}
- function form(){
-  box.innerHTML='<h3>'+(ready?'Uitbetaling wijzigen':'Hoe wil je uitbetaald worden?')+'</h3><form class="pt-sf" novalidate><fieldset><legend>Hoe vaak</legend><div class="pt-fq">'+FREQ.map(function(f){return '<label><input type="radio" name="freq" value="'+f[0]+'"'+(s.freq===f[0]?' checked':'')+'><span>'+f[1]+'</span></label>'}).join('')+'</div><p class="pt-sub" id="pt-fp" aria-live="polite"></p></fieldset><label>Op naam van<input name="an" autocomplete="name" maxlength="100" value="'+esc(s.account_name)+'" placeholder="Zoals op je bankrekening"></label><label>Rekeningnummer (IBAN)<input name="ib" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(ibanF(s.iban))+'" placeholder="NL00 BANK 0000 0000 00"></label><p class="pt-m" role="alert"></p><div class="acts"><button type="submit" class="btn btn-or pt-sm">Opslaan</button>'+(ready?'<button type="button" class="pt-link" id="pt-sc">Annuleren</button>':'')+'</div></form>';
-  var f=$('.pt-sf',box),m=$('.pt-m',f),first=p.next[0];
-  function prev(){var v=f.freq.value,t=$('#pt-fp');if(!first){t.textContent='';return}var e=perEnd(first.start,v);t.textContent='Je eerstvolgende uitbetaling gaat dan over '+perLabel(first.start,e)+' en staat vast op '+dl(addD(e,6))+'.'}
-  f.querySelectorAll('[name=freq]').forEach(function(x){x.onchange=prev});prev();
-  f.ib.onblur=function(){f.ib.value=ibanF(f.ib.value.replace(/\s/g,'').toUpperCase())};
-  var c=$('#pt-sc');if(c)c.onclick=view;
-  f.onsubmit=async function(e){e.preventDefault();var ib=f.ib.value.replace(/\s/g,'').toUpperCase(),an=f.an.value.trim(),b=f.querySelector('[type=submit]');m.className='pt-m';
-   f.an.removeAttribute('aria-invalid');f.ib.removeAttribute('aria-invalid');
-   if(!an){m.textContent='Vul in op wiens naam de rekening staat.';f.an.setAttribute('aria-invalid','true');f.an.focus();return}
-   if(!ibanOk(ib)){m.textContent='Dit rekeningnummer klopt niet. Controleer de cijfers en letters.';f.ib.setAttribute('aria-invalid','true');f.ib.focus();return}
-   m.textContent='';b.disabled=true;b.textContent='Opslaan...';
-   try{await N.saveSettings(p.id,{freq:f.freq.value,account_name:an,iban:ib});await payouts(true);toast('Opgeslagen.')}
-   catch(x){b.disabled=false;b.textContent='Opslaan';m.textContent='Opslaan mislukt: '+(x.message||'probeer het opnieuw')+'.'}}}
+ function form(){payForm(box,p,{title:ready?'Uitbetaling wijzigen':'Hoe wil je uitbetaald worden?',btn:'Opslaan',cancel:ready?view:null,done:async function(){await payouts(true);toast('Opgeslagen.')}})}
  ready?view():form()}
 
 /* ---------- beheer van partners (alleen beheerder) ---------- */
@@ -379,17 +390,17 @@ function hashSession(){
  return p.type||'';
 }
 async function start(){
- st.first=true;st.view='overview';st.tab='cijfers';st.partnerId=null;st.data=null;st.pay=null;
+ st.first=true;st.view='overview';st.tab='cijfers';st.partnerId=null;st.data=null;st.pay=null;st.setup=false;
  shell('<div class="pt-card"><p class="pt-sub">Even laden...</p></div>');
  // e-mailadres uit de sessie halen als dat ontbreekt (na uitnodiging of herstellink)
  var s=rd();if(s&&!s.email){try{var t=await token();var u=await (await fetch(C.url+'/auth/v1/user',{headers:{apikey:C.key,Authorization:'Bearer '+t}})).json();s=rd();s.email=u.email||'';wr(s)}catch(e){}}
  load(false)}
 function demoStart(){
- st.first=true;st.tab='cijfers';st.partnerId=null;st.data=null;st.pay=null;
+ st.first=true;st.tab='cijfers';st.partnerId=null;st.data=null;st.pay=null;st.setup=false;
  var b=document.getElementById('pt-demo');
  if(!b){b=document.createElement('div');b.id='pt-demo';b.className='pt-demo';root.parentNode.insertBefore(b,root)}
- b.innerHTML='<b>Voorbeeld met nepgegevens.</b> Zo ziet het portaal eruit. <span class="pt-demos"><button class="'+(!st.demoAdmin?'on':'')+'" data-d="p">Als partner</button><button class="'+(st.demoAdmin?'on':'')+'" data-d="a">Als beheerder</button></span>';
- b.querySelectorAll('[data-d]').forEach(function(x){x.onclick=function(){st.demoAdmin=x.getAttribute('data-d')==='a';st.partnerId=null;st.tab='cijfers';demoStart()}});
+ b.innerHTML='<b>Voorbeeld met nepgegevens.</b> Zo ziet het portaal eruit. <span class="pt-demos"><button class="'+(st.demoNew?'on':'')+'" data-d="n">Eerste login</button><button class="'+(!st.demoAdmin&&!st.demoNew?'on':'')+'" data-d="p">Als partner</button><button class="'+(st.demoAdmin?'on':'')+'" data-d="a">Als beheerder</button></span>';
+ b.querySelectorAll('[data-d]').forEach(function(x){x.onclick=function(){var w=x.getAttribute('data-d');st.demoAdmin=w==='a';st.demoNew=w==='n';N.first(st.demoNew);st.partnerId=null;st.tab='cijfers';demoStart()}});
  load(false)}
 var ty=DEMO?null:hashSession();
 if(DEMO)demoStart();
