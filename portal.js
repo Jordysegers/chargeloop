@@ -3,7 +3,7 @@
 var root=document.getElementById('pt');if(!root)return;
 var C=window.SB_CONFIG||null,DEMO=!C,KEY='cl_session',ADMIN_MAIL='jordysegers@hotmail.com';
 var RANGES=[['today','Vandaag'],['week','7 dagen'],['month','Deze maand'],['lastmonth','Vorige maand'],['year','Dit jaar']];
-var st={range:'week',view:'overview',partnerId:null,data:null,tab:'cijfers',timer:null,first:true,readers:null,partners:null,demoAdmin:false,email:'',loading:false};
+var st={range:'week',view:'overview',partnerId:null,data:null,tab:'cijfers',timer:null,first:true,readers:null,partners:null,demoAdmin:false,email:'',loading:false,pay:null,payTab:'open',payBusy:false};
 function $(s,r){return (r||document).querySelector(s)}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var EUR=new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'});
@@ -13,7 +13,7 @@ var TZ='Europe/Amsterdam';
 function fmtTime(ms){return new Date(ms).toLocaleTimeString('nl-NL',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit'})}
 function fmtDT(ms){return new Date(ms).toLocaleString('nl-NL',{timeZone:TZ,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
 function ago(ms){if(!ms)return 'nog niet';var s=Math.max(0,(Date.now()-ms)/1000);if(s<60)return 'zojuist';if(s<3600)return Math.floor(s/60)+' min geleden';if(s<86400)return Math.floor(s/3600)+' uur geleden';return fmtDT(ms)}
-function toast(t,err){var n=$('#pt-toast');if(!n){n=document.createElement('p');n.id='pt-toast';n.setAttribute('role','status');document.body.appendChild(n)}n.className='pt-toast on'+(err?' err':'');n.textContent=t;clearTimeout(n._t);n._t=setTimeout(function(){n.className='pt-toast'},6000)}
+function toast(t,err,act){var n=$('#pt-toast');if(!n){n=document.createElement('p');n.id='pt-toast';n.setAttribute('role','status');document.body.appendChild(n)}n.className='pt-toast on'+(err?' err':'');n.textContent=t;if(act){var b=document.createElement('button');b.type='button';b.textContent=act.t;b.onclick=function(){n.className='pt-toast';act.f()};n.appendChild(b)}clearTimeout(n._t);n._t=setTimeout(function(){n.className='pt-toast'},act?10000:6000)}
 
 /* ---------- sessie (zelfde opslag als de beheeromgeving) ---------- */
 function rd(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
@@ -22,6 +22,25 @@ async function aj(path,body,method,tok,q){var h={'apikey':C.key,'Content-Type':'
 function keep(j,email){var s={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+(j.expires_in||3600)*1000-60000,email:(j.user&&j.user.email)||email||''};wr(s);return s}
 async function token(){var s=rd();if(!s)return null;if(Date.now()<s.expires_at)return s.access_token;try{var j=await aj('/token?grant_type=refresh_token',{refresh_token:s.refresh_token});var n=keep(j,s.email);if(!n.email)n.email=s.email;wr(n);return n.access_token}catch(e){wr(null);return null}}
 function isAdmin(){if(DEMO)return st.demoAdmin;var s=rd();return !!(s&&String(s.email||'').toLowerCase()===ADMIN_MAIL)}
+
+/* ---------- periodes (zelfde regels als lib/payouts.js) ---------- */
+var FM={month:1,quarter:3,halfyear:6,year:12},FREQ=[['month','Elke maand'],['quarter','Elk kwartaal'],['halfyear','Elk halfjaar'],['year','Elk jaar']];
+var MONL=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+function sp(d){return d.split('-').map(Number)}
+function dt(d){var p=sp(d);return Date.UTC(p[0],p[1]-1,p[2],12)}
+function addD(d,n){return new Date(dt(d)+n*864e5).toISOString().slice(0,10)}
+function perEnd(s,f){var p=sp(s),n=FM[f]||1,m=Math.ceil(p[1]/n)*n;return new Date(Date.UTC(p[0],m,0,12)).toISOString().slice(0,10)}
+function curStart(d,f){var p=sp(d),n=FM[f]||1,m=Math.floor((p[1]-1)/n)*n+1;return p[0]+'-'+('0'+m).slice(-2)+'-01'}
+function dl(d,noY){var p=sp(d);return p[2]+' '+MONL[p[1]-1]+(noY?'':' '+p[0])}
+function perLabel(s,e){var a=sp(s),b=sp(e);if(a[2]===1&&a[0]===b[0]&&perEnd(s,'month')===e)return MONL[a[1]-1]+' '+a[0];
+ if(curStart(e,'quarter')===s&&perEnd(s,'quarter')===e)return Math.ceil(b[1]/3)+'e kwartaal '+b[0];
+ if(curStart(e,'halfyear')===s&&perEnd(s,'halfyear')===e)return (b[1]>6?'2e':'1e')+' halfjaar '+b[0];
+ if(curStart(e,'year')===s&&perEnd(s,'year')===e)return 'heel '+b[0];
+ return dl(s,a[0]===b[0])+' t/m '+dl(e)}
+function day(iso){return new Date(iso).toLocaleDateString('nl-NL',{timeZone:TZ,day:'numeric',month:'long',year:'numeric'})}
+function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}
+function ibanF(t){return String(t||'').replace(/(.{4})(?=.)/g,'$1 ')}
+function ibanOk(t){if(!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(t)||(/^NL/.test(t)&&!/^NL\d{2}[A-Z]{4}\d{10}$/.test(t)))return false;var n=(t.slice(4)+t.slice(0,4)).replace(/[A-Z]/g,function(c){return c.charCodeAt(0)-55}),m=0;for(var i=0;i<n.length;i++)m=(m*10+ +n[i])%97;return m===1}
 
 /* ---------- gegevenslaag: echt of demo ---------- */
 var N=DEMO?demoLayer():realLayer();
@@ -40,6 +59,9 @@ function realLayer(){
    for(var i=0;i<p.readers.length;i++){var x=p.readers[i];if(have[x.reader_id])await rest('partner_readers?reader_id=eq.'+encodeURIComponent(x.reader_id),'PATCH',{label:x.label});else await rest('partner_readers','POST',{reader_id:x.reader_id,partner_id:id,label:x.label})}
    return id},
   deletePartner:function(id){return rest('partners?id=eq.'+id,'DELETE')},
+  payouts:function(pid){return pid?call('/api/payouts?partner='+encodeURIComponent(pid)):isAdmin()?call('/api/payouts',{method:'POST'}):call('/api/payouts')},
+  saveSettings:function(pid,b){return rest('partner_payout_settings?on_conflict=partner_id','POST',{partner_id:pid,freq:b.freq,account_name:b.account_name,iban:b.iban},'resolution=merge-duplicates,return=minimal')},
+  setPaid:async function(id,paid,iban){var r=await rest('payouts?id=eq.'+id+'&status=eq.'+(paid?'open':'paid'),'PATCH',paid?{status:'paid',paid_at:new Date().toISOString(),paid_iban:iban||null}:{status:'open',paid_at:null,paid_iban:null},'return=representation');if(!r||!r.length)throw new Error('de status was al aangepast. Ververs de pagina')},
   setPassword:function(email,pw){return call('/api/partner-account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pw})})},
   changePassword:async function(cur,nw){var s=rd(),em=s&&s.email;if(!em){var e0=new Error('Niet ingelogd');e0.code='geen_sessie';throw e0}
    var j;try{j=await aj('/token?grant_type=password',{email:em,password:cur})}catch(x){var e=new Error('Huidig wachtwoord klopt niet');e.code='huidig';throw e}
@@ -54,12 +76,16 @@ function demoLayer(){
  function span(range){var n=new Date(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),from,to=n;
   if(range==='today')from=d0;else if(range==='week')from=new Date(d0.getTime()-6*864e5);else if(range==='month')from=new Date(n.getFullYear(),n.getMonth(),1);else if(range==='lastmonth'){from=new Date(n.getFullYear(),n.getMonth()-1,1);to=new Date(n.getFullYear(),n.getMonth(),0,23,59,59)}else from=new Date(n.getFullYear(),0,1);return {from:from,to:to}}
  function build(p,range){var s=span(range),share=p.share_pct/100,days=[],map={};seed=p.id.length*13+p.share_pct;
-  for(var t=new Date(s.from);t<=s.to;t=new Date(t.getTime()+864e5)){var k=dkey(t),w=t.getDay()===5||t.getDay()===6?1.7:1,n=Math.round((2+rnd()*5)*w*p.partner_readers.length);var g=0;for(var i=0;i<n;i++)g+=[300,300,450,600,750][Math.floor(rnd()*5)];if(range==='today'){n=Math.round(n*.5);g=Math.round(g*.5)}var o={d:k,rentals:n,gross_cents:g,partner_cents:Math.round(g*share)};days.push(o);map[k]=o}
+  for(var t=new Date(s.from);t<=s.to;t=new Date(t.getTime()+864e5)){var k=dkey(t),w=t.getDay()===5||t.getDay()===6?1.7:1,n=Math.round((2+rnd()*5)*w*p.partner_readers.length);var g=0;for(var i=0;i<n;i++)g+=[300,300,450,600,750][Math.floor(rnd()*5)];if(range==='today'){n=Math.round(n*.5);g=Math.round(g*.5)}var o={d:k,rentals:n,gross_cents:g,net_cents:g-n*28,partner_cents:Math.round((g-n*28)*share)};days.push(o);map[k]=o}
   var rentals=0,gross=0;days.forEach(function(x){rentals+=x.rentals;gross+=x.gross_cents});
-  var tot=0,readers=p.partner_readers.map(function(r,i){var f=(i===0?.55:.45/Math.max(1,p.partner_readers.length-1)),g=Math.round(gross*(p.partner_readers.length===1?1:f)),n=Math.round(rentals*(p.partner_readers.length===1?1:f));tot+=Math.round(g*share);return {id:r.reader_id,label:r.label,rentals:n,gross_cents:g,partner_cents:Math.round(g*share),last_at:Date.now()-Math.round(rnd()*50)*60000}});
-  var recent=[],tt=Date.now()-3*60000;for(var j=0;j<12;j++){var a=[300,450,600,750,300][Math.floor(rnd()*5)];tt-=(6+Math.round(rnd()*30))*60000;recent.push({at:tt,amount_cents:a,partner_cents:Math.round(a*share),reader:p.partner_readers[j%p.partner_readers.length].label})}
-  return {id:p.id,name:p.name,email:p.email,share_pct:p.share_pct,active:p.active,totals:{gross_cents:gross,partner_cents:tot,rentals:rentals,avg_cents:rentals?Math.round(gross/rentals):0},readers:readers,days:days,recent:recent}}
+  var tot=0,nets=gross-rentals*28,readers=p.partner_readers.map(function(r,i){var f=(i===0?.55:.45/Math.max(1,p.partner_readers.length-1)),g=Math.round(gross*(p.partner_readers.length===1?1:f)),n=Math.round(rentals*(p.partner_readers.length===1?1:f));var nt=g-n*28;return {id:r.reader_id,label:r.label,rentals:n,gross_cents:g,net_cents:nt,partner_cents:Math.round(nt*share),last_at:Date.now()-Math.round(rnd()*50)*60000}});
+  var recent=[],tt=Date.now()-3*60000;for(var j=0;j<12;j++){var a=[300,450,600,750,300][Math.floor(rnd()*5)];tt-=(6+Math.round(rnd()*30))*60000;recent.push({at:tt,amount_cents:a,partner_cents:Math.round((a-28)*share),reader:p.partner_readers[j%p.partner_readers.length].label})}
+  return {id:p.id,name:p.name,email:p.email,share_pct:p.share_pct,active:p.active,totals:{gross_cents:gross,fee_cents:rentals*28,net_cents:nets,partner_cents:Math.round(nets*share),rentals:rentals,avg_cents:rentals?Math.round(gross/rentals):0},readers:readers,days:days,recent:recent}}
  function wait(v){return new Promise(function(r){setTimeout(function(){r(JSON.parse(JSON.stringify(v)))},250)})}
+ var today=dkey(new Date()),SET={d1:{freq:'month',account_name:'Café De Haven B.V.',iban:'NL91ABNA0417164300',iban_changed_at:null},d2:{freq:'quarter',account_name:'',iban:'',iban_changed_at:null},d3:{freq:'month',account_name:'Stichting Festival Zeeland',iban:'NL02ABNA0123456789',iban_changed_at:new Date(Date.now()-3*864e5).toISOString()}},PO=[];
+ function fig(p,k){seed=p.id.length*31+p.share_pct*7+k*17;var n=Math.round((70+rnd()*60)*p.partner_readers.length*(FM[SET[p.id].freq]||1)*(k===0?.9:1)),g=n*420,f=n*28;return {rentals:n,gross_cents:g,fee_cents:f,net_cents:g-f,amount_cents:Math.round((g-f)*p.share_pct/100),share_pct:p.share_pct}}
+ P.forEach(function(p){var f=SET[p.id].freq,s=curStart(today,f);for(var k=1;k<=(f==='month'?4:2);k++){var e=addD(s,-1);s=curStart(e,f);if(k===1&&addD(e,6)>today)continue;var x=fig(p,k),open=!PO.some(function(q){return q.partner_id===p.id});PO.push(Object.assign(x,{id:p.id+'-'+k,partner_id:p.id,partner_name:p.name,freq:f,period_start:s,period_end:e,status:open?'open':'paid',paid_at:open?null:new Date(dt(addD(e,8))).toISOString(),paid_iban:open?null:'NL91ABNA0417164300',readers:[]}))}});
+ function pview(p){var st0=SET[p.id]||(SET[p.id]={freq:'month',account_name:'',iban:'',iban_changed_at:null}),mine=PO.filter(function(q){return q.partner_id===p.id}).map(function(q){return q.period_end}).sort(),s=mine.length?addD(mine[mine.length-1],1):curStart(today,st0.freq),nx=[];for(var i=0;i<9;i++){var e=perEnd(s,st0.freq);nx.push(Object.assign(fig(p,0),{start:s,end:e,final_on:addD(e,6),state:today>e?'pending':'current',freq:st0.freq}));if(today<=e)break;s=addD(e,1)}return {id:p.id,name:p.name,active:p.active,share_pct:p.share_pct,terminals:p.partner_readers.length,settings:st0,next:nx}}
  var LABEL={today:'Vandaag',week:'Laatste 7 dagen',month:'Deze maand',lastmonth:'Vorige maand',year:'Dit jaar'};
  return {
   portal:function(range,pid){var rg={key:range,label:LABEL[range]};if(st.demoAdmin&&!pid)return wait({ok:true,admin:true,range:rg,generated_at:Date.now(),partners:P.map(function(p){return build(p,range)})});
@@ -68,11 +94,14 @@ function demoLayer(){
   list:function(){return wait(P)},
   savePartner:function(p){if(!p.id){p.id='d'+(P.length+1+Math.floor(Math.random()*999));P.push({id:p.id,name:p.name,email:p.email,share_pct:p.share_pct,active:p.active,partner_readers:p.readers.map(function(r){return {reader_id:r.reader_id,label:r.label}})})}else{var x=P.filter(function(q){return q.id===p.id})[0];x.name=p.name;x.email=p.email;x.share_pct=p.share_pct;x.active=p.active;x.partner_readers=p.readers.map(function(r){return {reader_id:r.reader_id,label:r.label}})}return wait(p.id)},
   deletePartner:function(id){P=P.filter(function(x){return x.id!==id});return wait(1)},
+  payouts:function(pid){if(st.demoAdmin&&!pid)return wait({ok:true,partners:P.map(pview),payouts:PO.slice().sort(function(a,b){return a.period_end<b.period_end?1:-1})});var p=P.filter(function(x){return x.id===(pid||'d1')})[0],v=pview(p);v.payouts=PO.filter(function(q){return q.partner_id===p.id});return wait({ok:true,partner:v})},
+  saveSettings:function(pid,b){var o=SET[pid]||{};SET[pid]={freq:b.freq,account_name:b.account_name,iban:b.iban,iban_changed_at:o.iban&&o.iban!==b.iban?new Date().toISOString():o.iban_changed_at||null};return wait(1)},
+  setPaid:function(id,paid,iban){PO.forEach(function(q){if(q.id===id){q.status=paid?'paid':'open';q.paid_at=paid?new Date().toISOString():null;q.paid_iban=paid?iban:null}});return wait(1)},
   setPassword:function(){return wait({ok:true,created:true})},
   changePassword:function(){return wait(1)}}}
 
 /* ---------- schermen ---------- */
-function shell(inner){root.innerHTML=inner}
+function shell(inner){document.body.classList.remove('pt-in');root.innerHTML=inner}
 function loginView(msg,mode){
  stop();var forgot=mode==='forgot';
  shell('<div class="pt-login"><div class="pt-card"><span class="label">Partnerportaal</span><h2>'+(forgot?'Wachtwoord vergeten':'Inloggen')+'</h2><p class="pt-sub">'+(forgot?'Vul je e-mailadres in. Je krijgt een link om een nieuw wachtwoord te kiezen.':'Bekijk realtime hoe vaak jouw ChargeLoop-station is gebruikt en wat jouw deel is.')+'</p><form id="pt-lf" class="it"><label>E-mailadres<input id="pt-e" type="email" autocomplete="username" required></label>'+(forgot?'':'<label>Wachtwoord<input id="pt-p" type="password" autocomplete="current-password" required></label>')+'<p id="pt-m" class="pt-m'+(msg&&msg.ok?' ok':'')+'" role="alert">'+esc(msg&&msg.t||'')+'</p><div class="acts"><button type="submit" class="btn btn-or">'+(forgot?'Stuur link':'Inloggen')+'</button></div></form><p class="pt-alt"><a href="#" id="pt-sw">'+(forgot?'Terug naar inloggen':'Wachtwoord vergeten?')+'</a></p>'+(DEMO?'':'<p class="pt-hint">Nog geen account? Je krijgt je inloggegevens van ChargeLoop zodra je partner bent.</p>')+'</div></div>');
@@ -95,9 +124,9 @@ function pwChangeView(){
   try{await N.changePassword(a,b);toast('Wachtwoord gewijzigd.');load(true)}
   catch(x){m.textContent=x.code==='huidig'?'Het huidige wachtwoord klopt niet.':'Wijzigen mislukt: '+(x.message||'probeer het opnieuw')}}}
 function msgView(title,text,logout){stop();shell('<div class="pt-login"><div class="pt-card"><h2>'+esc(title)+'</h2><p class="pt-sub">'+text+'</p>'+(logout?'<div class="acts"><button class="btn btn-navy" id="pt-lo2">Uitloggen</button></div>':'')+'</div></div>');if(logout)$('#pt-lo2').onclick=logoutNow}
-function logoutNow(){wr(null);st.data=null;st.partnerId=null;st.view='overview';st.first=true;DEMO?demoStart():loginView()}
+function logoutNow(){wr(null);st.data=null;st.pay=null;st.partnerId=null;st.view='overview';st.first=true;DEMO?demoStart():loginView()}
 
-function bar(who,extra){return '<div class="pt-bar"><div><span class="label">'+(isAdmin()?'Beheerder':'Partner')+'</span><h2>'+esc(who)+'</h2></div><div class="pt-bar-r"><span class="pt-live" id="pt-live"><i></i><span>Live</span></span>'+(extra||'')+'<button class="pt-link" id="pt-pw">Wachtwoord wijzigen</button><button class="pt-link" id="pt-lo">Uitloggen</button></div></div>'}
+function bar(who,extra){return '<div class="pt-bar"><div><span class="label">'+(isAdmin()?'Beheerder':'Partner')+'</span><h2>'+esc(who)+'</h2></div><div class="pt-bar-r">'+(extra||'')+(st.tab==='cijfers'||st.tab==='terminals'?'<span class="pt-live" id="pt-live"><i></i><span>Live</span></span>':'')+'<button class="pt-link" id="pt-pw">Wachtwoord wijzigen</button><button class="pt-link" id="pt-lo">Uitloggen</button></div></div>'}
 function rangeTabs(){return '<div class="tabs pt-tabs" role="group" aria-label="Periode">'+RANGES.map(function(r){return '<button data-r="'+r[0]+'" class="'+(st.range===r[0]?'on':'')+'" aria-pressed="'+(st.range===r[0])+'">'+r[1]+'</button>'}).join('')+'</div>'}
 function bind(){var lo=$('#pt-lo');if(lo)lo.onclick=logoutNow;var pw=$('#pt-pw');if(pw)pw.onclick=pwChangeView;root.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){st.range=b.getAttribute('data-r');load(true)}})}
 
@@ -117,36 +146,41 @@ function chart(days){
 /* ---------- dashboard van één partner ---------- */
 function dash(d,rangeLabel,backBtn){
  var t=d.totals;
- return '<div class="pt-kpis"><div class="pt-k main"><small>Jouw deel</small><b>'+eur(t.partner_cents)+'</b><span>'+pct(d.share_pct)+' van de totale omzet · '+esc(rangeLabel)+'</span></div>'+
+ return '<div class="pt-kpis"><div class="pt-k main"><small>Jouw deel</small><b>'+eur(t.partner_cents)+'</b><span>'+pct(d.share_pct)+' van de netto opbrengst · '+esc(rangeLabel)+'</span></div>'+
  '<div class="pt-k"><small>Verhuren</small><b>'+t.rentals+'</b><span>'+(t.rentals===1?'keer gebruikt':'keer gebruikt')+'</span></div>'+
- '<div class="pt-k"><small>Totale omzet</small><b>'+eur(t.gross_cents)+'</b><span>via jouw terminals</span></div>'+
- '<div class="pt-k"><small>Gemiddeld</small><b>'+eur(t.avg_cents)+'</b><span>per verhuur</span></div></div>'+
+ '<div class="pt-k"><small>Omzet</small><b>'+eur(t.gross_cents)+'</b><span>gemiddeld '+eur(t.avg_cents)+' per verhuur</span></div>'+
+ '<div class="pt-k"><small>Netto opbrengst</small><b>'+eur(t.net_cents)+'</b><span>na '+eur(t.fee_cents)+' transactiekosten</span></div></div>'+
  '<div class="pt-card"><div class="pt-ch"><h3>Verloop</h3><span class="pt-sub">Jouw deel per '+(d.days.length>62?'maand':'dag')+'</span></div>'+chart(d.days)+'</div>'+
  '<div class="pt-card"><h3>Terminals</h3>'+(d.readers.length?'<div class="pt-t"><div class="pt-th"><span>Terminal</span><span>Verhuren</span><span>Omzet</span><span>Jouw deel</span><span>Laatste verhuur</span></div>'+d.readers.map(function(r){return '<div class="pt-tr"><span data-l="Terminal"><b>'+esc(r.label)+'</b></span><span data-l="Verhuren">'+r.rentals+'</span><span data-l="Omzet">'+eur(r.gross_cents)+'</span><span data-l="Jouw deel"><b>'+eur(r.partner_cents)+'</b></span><span data-l="Laatste verhuur">'+(r.last_at?ago(r.last_at):'-')+'</span></div>'}).join('')+'</div>':'<p class="pt-empty">Er zijn nog geen terminals aan dit account gekoppeld.</p>')+'</div>'+
  '<div class="pt-card"><h3>Laatste verhuren</h3>'+(d.recent.length?'<ul class="pt-rec">'+d.recent.map(function(r){return '<li><span class="pt-dot"></span><div><b>'+esc(r.reader)+'</b><small>'+esc(fmtDT(r.at))+'</small></div><div class="pt-amt"><b>'+eur(r.partner_cents)+'</b><small>van '+eur(r.amount_cents)+'</small></div></li>'}).join('')+'</ul>':'<p class="pt-empty">Nog geen verhuren in deze periode.</p>')+'</div>'+
- '<p class="pt-note">Omzet is wat klanten via de terminal betaald hebben voor het huren, zonder borg en na terugbetalingen. Dit scherm ververst zichzelf elke 30 seconden.</p>'}
+ '<p class="pt-note">Omzet is wat klanten betaald hebben voor het huren, zonder borg en na terugbetalingen. Trek je daar de transactiekosten vanaf, dan heb je de netto opbrengst. Dit scherm ververst zichzelf elke 30 seconden.</p>'}
 
 function render(){
  var d=st.data;if(!d)return;var admin=isAdmin(),html='',who;
  if(admin&&d.partners){ // overzicht van alle partners
-  html=bar('Alle partners','')+tabsAdmin()+(st.tab==='beheer'?'<div id="pt-manage"></div>':st.tab==='terminals'?rangeTabs()+'<div id="pt-term"></div>':rangeTabs()+overview(d));
+  html=bar('Alle partners','')+nav()+(st.tab==='beheer'?'<div id="pt-manage"></div>':st.tab==='uit'?'<div id="pt-pay"></div>':st.tab==='terminals'?rangeTabs()+'<div id="pt-term"></div>':rangeTabs()+feeWarn(d)+overview(d));
  }else{
   var p=d.partner;who=p.name;
   var back=admin?'<button class="pt-link" id="pt-back">← Alle partners</button>':'';
-  html=bar(who,back)+rangeTabs()+(d.truncated?'<p class="pt-warn">Er zijn heel veel betalingen in deze periode. De cijfers zijn mogelijk niet volledig. Kies een kortere periode.</p>':'')+dash(p,d.range.label);
+  if(st.tab!=='uit')st.tab='cijfers';
+  html=bar(who,back)+nav()+(st.tab==='uit'?'<div id="pt-pay"></div>':rangeTabs()+feeWarn(d)+(d.truncated?'<p class="pt-warn">Er zijn heel veel betalingen in deze periode. De cijfers zijn mogelijk niet volledig. Kies een kortere periode.</p>':'')+dash(p,d.range.label));
  }
- root.innerHTML=html;bind();stamp();
- var b=$('#pt-back');if(b)b.onclick=function(){st.partnerId=null;st.view='overview';load(true)};
- root.querySelectorAll('[data-open]').forEach(function(r){r.onclick=function(){st.partnerId=r.getAttribute('data-open');load(true)}});
- root.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){st.tab=b.getAttribute('data-tab');render();if(st.tab==='beheer')manage();if(st.tab==='terminals')terminals(true)}});
+ document.body.classList.add('pt-in');root.innerHTML=html;bind();stamp();
+ var b=$('#pt-back');if(b)b.onclick=function(){st.partnerId=null;st.view='overview';st.pay=null;load(true)};
+ root.querySelectorAll('[data-open]').forEach(function(r){r.onclick=function(){st.partnerId=r.getAttribute('data-open');st.pay=null;load(true)};r.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();r.onclick()}}});
+ root.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){st.tab=b.getAttribute('data-tab');st.tr=st.tab==='terminals'?null:st.tr;render();window.scrollTo({top:0});if(st.tab==='cijfers')load(false);else schedule()}});
+ if(st.tab==='uit')payouts(!st.pay);
  if(admin&&d.partners&&st.tab==='beheer')manage();
  if(admin&&d.partners&&st.tab==='terminals')terminals(!st.tr);
 }
-function tabsAdmin(){return '<div class="tabs pt-tabs"><button data-tab="cijfers" class="'+(st.tab==='cijfers'?'on':'')+'">Cijfers</button><button data-tab="terminals" class="'+(st.tab==='terminals'?'on':'')+'">Terminals</button><button data-tab="beheer" class="'+(st.tab==='beheer'?'on':'')+'">Partners beheren</button></div>'}
+function feeWarn(d){return d.fees===false?'<p class="pt-warn">'+(isAdmin()?'De transactiekosten zijn niet te lezen, dus deze bedragen zijn te hoog. Geef de Stripe-sleutel ook leesrecht op saldotransacties (Balance).':'De transactiekosten zijn nog niet verwerkt. Deze bedragen zijn daarom een schatting.')+'</p>':''}
+function nav(){var a=isAdmin()&&!st.partnerId,T=[['cijfers','Cijfers'],['uit','Uitbetalingen']];if(a)T.push(['terminals','Terminals'],['beheer','Partners']);
+ var n=a&&st.pay&&st.pay.payouts?st.pay.payouts.filter(function(x){return x.status==='open'}).length:0;
+ return '<nav class="pt-nav" aria-label="Portaal">'+T.map(function(t){return '<button data-tab="'+t[0]+'"'+(st.tab===t[0]?' class="on" aria-current="page"':'')+'>'+t[1]+(t[0]==='uit'?'<i id="pt-badge"'+(n?'':' hidden')+'>'+n+'</i>':'')+'</button>'}).join('')+'</nav>'}
 function overview(d){
- var gt=0,pt=0,rn=0;d.partners.forEach(function(p){gt+=p.totals.gross_cents;pt+=p.totals.partner_cents;rn+=p.totals.rentals});
- return '<div class="pt-kpis"><div class="pt-k main"><small>Totale omzet</small><b>'+eur(gt)+'</b><span>'+esc(d.range.label)+' · alle partners</span></div><div class="pt-k"><small>Verhuren</small><b>'+rn+'</b><span>keer gebruikt</span></div><div class="pt-k"><small>Naar partners</small><b>'+eur(pt)+'</b><span>afgesproken percentage</span></div><div class="pt-k"><small>Voor ChargeLoop</small><b>'+eur(gt-pt)+'</b><span>na partnerdeel</span></div></div>'+
- '<div class="pt-card"><h3>Partners</h3>'+(d.partners.length?'<div class="pt-t pt-t6"><div class="pt-th"><span>Partner</span><span>%</span><span>Verhuren</span><span>Omzet</span><span>Aan partner</span><span>Voor jou</span></div>'+d.partners.map(function(p){return '<div class="pt-tr click" tabindex="0" role="button" data-open="'+esc(p.id)+'"><span data-l="Partner"><b>'+esc(p.name)+'</b>'+(p.active?'':' <em class="pt-off">inactief</em>')+'<small>'+p.readers.length+' '+(p.readers.length===1?'terminal':'terminals')+'</small></span><span data-l="%">'+pct(p.share_pct)+'</span><span data-l="Verhuren">'+p.totals.rentals+'</span><span data-l="Omzet">'+eur(p.totals.gross_cents)+'</span><span data-l="Aan partner">'+eur(p.totals.partner_cents)+'</span><span data-l="Voor jou"><b>'+eur(p.totals.gross_cents-p.totals.partner_cents)+'</b></span></div>'}).join('')+'</div><p class="pt-sub" style="margin-top:12px">Klik op een partner om te zien wat die partner ziet.</p>':'<p class="pt-empty">Nog geen partners. Maak er een aan onder "Partners beheren".</p>')+'</div>'+
+ var gt=0,pt=0,rn=0,nt=0;d.partners.forEach(function(p){nt+=p.totals.net_cents;gt+=p.totals.gross_cents;pt+=p.totals.partner_cents;rn+=p.totals.rentals});
+ return '<div class="pt-kpis"><div class="pt-k main"><small>Totale omzet</small><b>'+eur(gt)+'</b><span>'+esc(d.range.label)+' · alle partners</span></div><div class="pt-k"><small>Verhuren</small><b>'+rn+'</b><span>keer gebruikt</span></div><div class="pt-k"><small>Naar partners</small><b>'+eur(pt)+'</b><span>afgesproken percentage</span></div><div class="pt-k"><small>Voor ChargeLoop</small><b>'+eur(nt-pt)+'</b><span>na kosten en partnerdeel</span></div></div>'+
+ '<div class="pt-card"><h3>Partners</h3>'+(d.partners.length?'<div class="pt-t pt-t6"><div class="pt-th"><span>Partner</span><span>%</span><span>Verhuren</span><span>Omzet</span><span>Aan partner</span><span>Voor jou</span></div>'+d.partners.map(function(p){return '<div class="pt-tr click" tabindex="0" role="button" data-open="'+esc(p.id)+'"><span data-l="Partner"><b>'+esc(p.name)+'</b>'+(p.active?'':' <em class="pt-off">inactief</em>')+'<small>'+p.readers.length+' '+(p.readers.length===1?'terminal':'terminals')+'</small></span><span data-l="%">'+pct(p.share_pct)+'</span><span data-l="Verhuren">'+p.totals.rentals+'</span><span data-l="Omzet">'+eur(p.totals.gross_cents)+'</span><span data-l="Aan partner">'+eur(p.totals.partner_cents)+'</span><span data-l="Voor jou"><b>'+eur(p.totals.net_cents-p.totals.partner_cents)+'</b></span></div>'}).join('')+'</div><p class="pt-sub" style="margin-top:12px">Klik op een partner om te zien wat die partner ziet.</p>':'<p class="pt-empty">Nog geen partners. Maak er een aan onder "Partners".</p>')+'</div>'+
  (d.truncated?'<p class="pt-warn">Er zijn heel veel betalingen in deze periode. De cijfers zijn mogelijk niet volledig. Kies een kortere periode.</p>':'')}
 function stamp(){var n=$('#pt-live span');if(n&&st.stamp)n.textContent='Live · '+fmtTime(st.stamp)}
 
@@ -157,7 +191,8 @@ async function load(spin){
  try{
   var d=await N.portal(st.range,st.partnerId);st.data=d;st.stamp=d.generated_at||Date.now();root.classList.remove('busy');
   if(st.first&&!DEMO){st.first=false}
-  if(isAdmin()&&d.partners&&st.tab==='beheer'&&$('#pt-manage'))stamp();else if(isAdmin()&&d.partners&&st.tab==='terminals'&&$('#pt-term')){drawTerminals();stamp()}else render();
+  if(st.tab==='uit'&&$('#pt-pay')&&!spin||isAdmin()&&d.partners&&st.tab==='beheer'&&$('#pt-manage'))stamp();else if(isAdmin()&&d.partners&&st.tab==='terminals'&&$('#pt-term')){drawTerminals();stamp()}else render();
+  if(isAdmin()&&d.partners&&!st.pay&&st.tab!=='uit')payouts(true,true);
   schedule();
  }catch(e){
   root.classList.remove('busy');
@@ -169,7 +204,7 @@ async function load(spin){
   else{if(st.data){toast('Verversen mislukt, ik probeer het zo opnieuw.',true);schedule()}else msgView('Er ging iets mis',esc(e.message||'Probeer het zo opnieuw.'),true)}
  }finally{st.loading=false}
 }
-function schedule(){stop();if(st.tab==='beheer'&&isAdmin()&&!st.partnerId)return;st.timer=setTimeout(function(){if(document.hidden){schedule();return}load(false)},30000)}
+function schedule(){stop();if(st.tab==='uit'||st.tab==='beheer')return;st.timer=setTimeout(function(){if(document.hidden){schedule();return}load(false)},30000)}
 function stop(){clearTimeout(st.timer);st.timer=null}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&st.data&&!st.loading&&st.timer!==null&&Date.now()-(st.stamp||0)>20000)load(false)});
 
@@ -195,11 +230,85 @@ function drawTerminals(){
   h+='<div class="pt-t pt-t6 pt-tt"><div class="pt-th"><span>Terminal</span><span>Status</span><span>Partner</span><span>Verhuren</span><span>Omzet</span><span>Laatste verhuur</span></div>'+rows.map(function(r){
    var l=r.l;
    return '<div class="pt-tr"><span data-l="Terminal"><b>'+esc(r.label||'Zonder naam')+'</b><small>'+esc(r.id)+(r.device?' · '+esc(r.device):'')+'</small></span><span data-l="Status">'+(r.unknown?'<span class="pt-st off"><i></i>Niet in Stripe-lijst</span>':statusPill(r.status))+'</span><span data-l="Partner">'+(l?esc(l.partner):'<em class="pt-free">Niet gekoppeld</em>')+'</span><span data-l="Verhuren">'+(l?l.rentals:'-')+'</span><span data-l="Omzet">'+(l?eur(l.gross):'-')+'</span><span data-l="Laatste verhuur">'+(l&&l.last?ago(l.last):'-')+'</span></div>'}).join('')+'</div>';
-  if(free)h+='<p class="pt-sub" style="margin-top:12px">'+free+' '+(free===1?'terminal is':'terminals zijn')+' nog niet aan een partner gekoppeld. Doe dat onder "Partners beheren".</p>'}
+  if(free)h+='<p class="pt-sub" style="margin-top:12px">'+free+' '+(free===1?'terminal is':'terminals zijn')+' nog niet aan een partner gekoppeld. Doe dat onder "Partners".</p>'}
  else if(!t.err)h+='<p class="pt-empty">Stripe geeft geen terminals terug. Staan ze in een ander Stripe-account of in testmodus?</p>';
  if(t.recent&&t.recent.total)h+='<p class="pt-sub" style="margin-top:12px">Controle: van de laatste '+t.recent.total+' betalingen in Stripe zijn er '+(t.recent.total-t.recent.without_reader)+' op een terminal gedaan en '+t.recent.without_reader+' zonder terminal (bijvoorbeeld online).</p>';
  host.innerHTML=h+'</div>';
  var rf=$('#pt-rf');if(rf)rf.onclick=function(){terminals(true)}}
+
+/* ---------- uitbetalingen ---------- */
+async function payouts(fetchNow,quiet){
+ if(!fetchNow){drawPay();return}
+ var host=$('#pt-pay'),pid=st.partnerId;if(host&&!st.pay)host.innerHTML='<div class="pt-card"><p class="pt-sub">Uitbetalingen laden...</p></div>';
+ if(st.payBusy)return;st.payBusy=true;
+ try{var r=await N.payouts(pid);if(pid===st.partnerId)st.pay=r}
+ catch(e){if(!quiet||$('#pt-pay')){host=$('#pt-pay');
+   if(e.code==='geen_sessie'||e.code==='ongeldige_sessie'||e.status===401){wr(null);loginView({t:'Je sessie is verlopen. Log opnieuw in.'})}
+   else if(host){host.innerHTML='<div class="pt-card"><h3>Uitbetalingen zijn er nog niet</h3><p class="pt-sub">'+esc(isAdmin()||e.code!=='uitbetalingen_niet_ingesteld'?e.message||'Laden is mislukt.':'We zetten dit onderdeel binnenkort voor je klaar.')+'</p><div class="acts"><button class="btn btn-out pt-sm" id="pt-again">Opnieuw proberen</button></div></div>';$('#pt-again').onclick=function(){payouts(true)}}}return}
+ finally{st.payBusy=false;if(pid!==st.partnerId&&$('#pt-pay')){st.pay=null;payouts(true)}}
+ var b=$('#pt-badge');if(b&&st.pay&&st.pay.payouts){var n=st.pay.payouts.filter(function(x){return x.status==='open'}).length;b.textContent=n;b.hidden=!n}
+ drawPay()}
+function drawPay(){var h=$('#pt-pay');if(!h||!st.pay)return;st.pay.partner?drawPartnerPay(h,st.pay.partner):drawAdminPay(h,st.pay)}
+function noticeBar(){var n=st.pay.notice;return n?'<p class="pt-warn">'+esc(n.message)+'</p>':''}
+function calcList(x){return '<dl class="pt-calc"><div><dt>Omzet uit '+x.rentals+' '+(x.rentals===1?'verhuur':'verhuren')+'</dt><dd>'+eur(x.gross_cents)+'</dd></div><div><dt>Transactiekosten</dt><dd>− '+eur(x.fee_cents)+'</dd></div><div><dt>Netto opbrengst</dt><dd>'+eur(x.net_cents)+'</dd></div><div class="t"><dt>'+pct(x.share_pct)+' voor de partner</dt><dd>'+eur(x.amount_cents)+'</dd></div></dl>'}
+function sum(l){return l.reduce(function(a,x){return a+(x.amount_cents||0)},0)}
+function copyRow(l,show,val){return '<div class="pt-cp"><small>'+l+'</small><b>'+esc(show)+'</b><button type="button" data-copy="'+esc(val)+'" aria-label="'+l+' kopiëren">Kopieer</button></div>'}
+function bindCopy(h){h.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=async function(){var t=b.getAttribute('data-copy');try{await navigator.clipboard.writeText(t)}catch(e){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(x){}i.remove()}b.textContent='Gekopieerd';b.classList.add('ok');setTimeout(function(){b.textContent='Kopieer';b.classList.remove('ok')},1600)}})}
+
+function drawAdminPay(h,d){
+ var by={};d.partners.forEach(function(p){by[p.id]=p});
+ var open=d.payouts.filter(function(x){return x.status==='open'}).sort(function(a,b){return a.period_end<b.period_end?-1:a.period_end>b.period_end?1:0}),paid=d.payouts.filter(function(x){return x.status==='paid'}).sort(function(a,b){return a.paid_at<b.paid_at?1:-1}),soon=[];
+ d.partners.forEach(function(p){(p.next||[]).forEach(function(n){soon.push(Object.assign({name:p.name},n))})});soon.sort(function(a,b){return a.final_on<b.final_on?-1:a.final_on>b.final_on?1:0});
+ var yr=String(new Date().getFullYear()),paidY=paid.filter(function(x){return String(x.paid_at).slice(0,4)===yr});
+ var T=[['open','Te betalen',open.length],['soon','Komt eraan',soon.length],['paid','Betaald',paid.length]];
+ var body='';
+ if(st.payTab==='open')body=open.length?open.map(function(x){
+   var p=by[x.partner_id],s=p?p.settings:{iban:'',account_name:''},lab=perLabel(x.period_start,x.period_end),lastPaid=paid.filter(function(q){return q.partner_id===x.partner_id})[0];
+   var changed=s.iban_changed_at&&(!lastPaid||s.iban_changed_at>lastPaid.paid_at);
+   return '<article class="pt-po" data-po="'+esc(x.id)+'"><div class="pt-poh"><div><h3>'+esc(x.partner_name)+'</h3><p class="pt-sub">'+esc(cap(lab))+'</p></div><strong>'+eur(x.amount_cents)+'</strong></div>'+
+   (s.iban?(changed?'<p class="pt-warn">Dit rekeningnummer is gewijzigd op '+esc(day(s.iban_changed_at))+'. Check het even bij de partner voordat je overmaakt.</p>':'')+'<div class="pt-cps">'+copyRow('Bedrag',eur(x.amount_cents),(x.amount_cents/100).toFixed(2).replace('.',','))+copyRow('IBAN',ibanF(s.iban),s.iban)+copyRow('Op naam van',s.account_name||x.partner_name,s.account_name||x.partner_name)+copyRow('Omschrijving','ChargeLoop '+lab,'ChargeLoop '+lab)+'</div>'
+    :'<p class="pt-warn">'+(p?'Deze partner heeft nog geen rekeningnummer ingevuld.':'Deze partner is verwijderd, dus er is geen rekeningnummer meer.')+(p?' <button type="button" class="pt-link" data-topartner="'+esc(p.id)+'">Zelf invullen</button>':'')+'</p>')+
+   '<div class="pt-pof"><details><summary>Zo is dit berekend</summary>'+calcList(x)+'</details><button type="button" class="btn btn-or pt-sm" data-pay="'+esc(x.id)+'">Zet op betaald</button></div></article>'}).join('')
+  :'<div class="pt-card pt-klaar"><h3>Je bent helemaal bij</h3><p class="pt-sub">'+(soon.length?'De volgende bedragen staan klaar vanaf '+esc(dl(soon[0].final_on))+'.':'Zodra een periode voorbij is, staat het bedrag hier klaar.')+'</p></div>';
+ else if(st.payTab==='soon')body='<div class="pt-card">'+(soon.length?'<p class="pt-sub pt-intro">Deze bedragen lopen nog. Vijf dagen na het einde van een periode staat het bedrag vast en verschijnt het bij Te betalen.</p><ul class="pt-rows">'+soon.map(function(x){return '<li><div><b>'+esc(x.name)+'</b><small>'+esc(cap(perLabel(x.start,x.end)))+'</small></div><span class="pt-chip'+(x.state==='pending'?' w':'')+'">'+soonText(x)+'</span><strong>'+(x.amount_cents==null?'-':eur(x.amount_cents))+'</strong></li>'}).join('')+'</ul>':'<p class="pt-empty">Nog geen partners met een terminal.</p>')+'</div>';
+ else body='<div class="pt-card">'+(paid.length?'<ul class="pt-rows">'+paid.map(function(x){return '<li><div><b>'+esc(x.partner_name)+'</b><small>'+esc(cap(perLabel(x.period_start,x.period_end)))+(x.paid_iban?' · '+esc(ibanF(x.paid_iban)):'')+'</small></div><span class="pt-chip ok">Betaald op '+esc(day(x.paid_at))+'</span><strong>'+eur(x.amount_cents)+'</strong><button type="button" class="pt-link" data-unpay="'+esc(x.id)+'" aria-label="Uitbetaling aan '+esc(x.partner_name)+' terugzetten">Terugzetten</button></li>'}).join('')+'</ul>':'<p class="pt-empty">Nog niks betaald.</p>')+'</div>';
+ h.innerHTML=noticeBar()+'<div class="pt-kpis pt-k3"><div class="pt-k main"><small>Nu over te maken</small><b>'+eur(sum(open))+'</b><span>'+(open.length?open.length+' '+(open.length===1?'uitbetaling':'uitbetalingen'):'niets open')+'</span></div><div class="pt-k"><small>Komt eraan</small><b>'+eur(sum(soon))+'</b><span>nog niet definitief</span></div><div class="pt-k"><small>Betaald in '+yr+'</small><b>'+eur(sum(paidY))+'</b><span>'+paidY.length+' '+(paidY.length===1?'uitbetaling':'uitbetalingen')+'</span></div></div>'+
+  '<div class="tabs pt-tabs" role="group" aria-label="Uitbetalingen">'+T.map(function(t){return '<button data-pt="'+t[0]+'" class="'+(st.payTab===t[0]?'on':'')+'" aria-pressed="'+(st.payTab===t[0])+'">'+t[1]+' <small>'+t[2]+'</small></button>'}).join('')+'</div><div class="pt-pos">'+body+'</div>';
+ bindCopy(h);
+ h.querySelectorAll('[data-pt]').forEach(function(b){b.onclick=function(){st.payTab=b.getAttribute('data-pt');drawPay()}});
+ h.querySelectorAll('[data-topartner]').forEach(function(b){b.onclick=function(){st.partnerId=b.getAttribute('data-topartner');st.pay=null;load(true)}});
+ async function set(id,on,btn){var x=d.payouts.filter(function(q){return q.id===id})[0],p=by[x.partner_id];if(btn){btn.disabled=true;btn.textContent='Bezig...'}
+  try{await N.setPaid(id,on,p&&p.settings.iban);await payouts(true);if(on)toast(x.partner_name+' staat op betaald.',false,{t:'Ongedaan maken',f:function(){set(id,false)}});else toast(x.partner_name+' staat weer bij Te betalen.')}
+  catch(e){toast('Niet gelukt: '+(e.message||'probeer het opnieuw')+'.',true);await payouts(true)}}
+ h.querySelectorAll('[data-pay]').forEach(function(b){b.onclick=function(){set(b.getAttribute('data-pay'),true,b)}});
+ h.querySelectorAll('[data-unpay]').forEach(function(b){b.onclick=function(){set(b.getAttribute('data-unpay'),false,b)}})}
+function todayD(){return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function soonText(x){return x.state==='pending'&&x.final_on<=todayD()?'Wordt klaargezet':'Definitief op '+esc(dl(x.final_on,true))}
+
+function drawPartnerPay(h,p){
+ var cur=p.next.filter(function(n){return n.state==='current'})[0],pend=p.next.filter(function(n){return n.state!=='current'}).reverse(),s=p.settings,ready=!!(s.iban&&s.account_name),adm=isAdmin();
+ var hist=p.payouts.filter(function(x){return x.status!=='none'});
+ var fl=FREQ.filter(function(f){return f[0]===s.freq})[0][1];
+ h.innerHTML=noticeBar()+'<div class="pt-two"><section class="pt-card pt-next"><small>Lopende periode</small>'+(cur?'<b>'+(cur.amount_cents==null?'-':eur(cur.amount_cents))+'</b><p>'+esc(cap(perLabel(cur.start,cur.end)))+', tot nu toe</p>'+(cur.amount_cents==null?'':'<details><summary>Zo is dit berekend</summary>'+calcList(cur).replace('voor de partner',adm?'voor de partner':'voor jou')+'</details>')+'<p class="pt-when">Op '+esc(dl(cur.final_on))+' staat het bedrag vast. Daarna maken we het over.</p>':'<p>Zodra er een station bij je staat, zie je hier wat je verdient.</p>')+'</section>'+
+ '<section class="pt-card" id="pt-set"></section></div>'+
+ '<section class="pt-card"><h3>Uitbetalingen</h3>'+(pend.length||hist.length?'<ul class="pt-rows">'+pend.map(function(x){return '<li><div><b>'+esc(cap(perLabel(x.start,x.end)))+'</b><small>'+(x.rentals==null?'':x.rentals+' '+(x.rentals===1?'verhuur':'verhuren'))+'</small></div><span class="pt-chip w">'+soonText(x)+'</span><strong>'+(x.amount_cents==null?'-':eur(x.amount_cents))+'</strong></li>'}).join('')+hist.map(function(x){return '<li><div><b>'+esc(cap(perLabel(x.period_start,x.period_end)))+'</b><small>'+x.rentals+' '+(x.rentals===1?'verhuur':'verhuren')+' · netto '+eur(x.net_cents)+'</small></div><span class="pt-chip'+(x.status==='paid'?' ok':'')+'">'+(x.status==='paid'?'Betaald op '+esc(day(x.paid_at)):s.iban?'Wordt overgemaakt':'Wacht op je rekeningnummer')+'</span><strong>'+eur(x.amount_cents)+'</strong></li>'}).join('')+'</ul>':'<p class="pt-empty">Nog geen uitbetalingen. Na je eerste periode staan ze hier.</p>')+'</section>';
+ var box=$('#pt-set');
+ function view(){box.innerHTML='<div class="pt-ch"><h3>Jouw uitbetaling</h3><button type="button" class="pt-link" id="pt-ed">Wijzigen</button></div><dl class="pt-calc"><div><dt>Hoe vaak</dt><dd>'+fl+'</dd></div><div><dt>Op naam van</dt><dd>'+esc(s.account_name)+'</dd></div><div><dt>Rekeningnummer</dt><dd>'+esc(ibanF(s.iban))+'</dd></div></dl>';$('#pt-ed').onclick=form}
+ function form(){
+  box.innerHTML='<h3>'+(ready?'Uitbetaling wijzigen':'Hoe wil je uitbetaald worden?')+'</h3><form class="pt-sf" novalidate><fieldset><legend>Hoe vaak</legend><div class="pt-fq">'+FREQ.map(function(f){return '<label><input type="radio" name="freq" value="'+f[0]+'"'+(s.freq===f[0]?' checked':'')+'><span>'+f[1]+'</span></label>'}).join('')+'</div><p class="pt-sub" id="pt-fp" aria-live="polite"></p></fieldset><label>Op naam van<input name="an" autocomplete="name" maxlength="100" value="'+esc(s.account_name)+'" placeholder="Zoals op je bankrekening"></label><label>Rekeningnummer (IBAN)<input name="ib" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(ibanF(s.iban))+'" placeholder="NL00 BANK 0000 0000 00"></label><p class="pt-m" role="alert"></p><div class="acts"><button type="submit" class="btn btn-or pt-sm">Opslaan</button>'+(ready?'<button type="button" class="pt-link" id="pt-sc">Annuleren</button>':'')+'</div></form>';
+  var f=$('.pt-sf',box),m=$('.pt-m',f),first=p.next[0];
+  function prev(){var v=f.freq.value,t=$('#pt-fp');if(!first){t.textContent='';return}var e=perEnd(first.start,v);t.textContent='Je eerstvolgende uitbetaling gaat dan over '+perLabel(first.start,e)+' en staat vast op '+dl(addD(e,6))+'.'}
+  f.querySelectorAll('[name=freq]').forEach(function(x){x.onchange=prev});prev();
+  f.ib.onblur=function(){f.ib.value=ibanF(f.ib.value.replace(/\s/g,'').toUpperCase())};
+  var c=$('#pt-sc');if(c)c.onclick=view;
+  f.onsubmit=async function(e){e.preventDefault();var ib=f.ib.value.replace(/\s/g,'').toUpperCase(),an=f.an.value.trim(),b=f.querySelector('[type=submit]');m.className='pt-m';
+   f.an.removeAttribute('aria-invalid');f.ib.removeAttribute('aria-invalid');
+   if(!an){m.textContent='Vul in op wiens naam de rekening staat.';f.an.setAttribute('aria-invalid','true');f.an.focus();return}
+   if(!ibanOk(ib)){m.textContent='Dit rekeningnummer klopt niet. Controleer de cijfers en letters.';f.ib.setAttribute('aria-invalid','true');f.ib.focus();return}
+   m.textContent='';b.disabled=true;b.textContent='Opslaan...';
+   try{await N.saveSettings(p.id,{freq:f.freq.value,account_name:an,iban:ib});await payouts(true);toast('Opgeslagen.')}
+   catch(x){b.disabled=false;b.textContent='Opslaan';m.textContent='Opslaan mislukt: '+(x.message||'probeer het opnieuw')+'.'}}}
+ ready?view():form()}
 
 /* ---------- beheer van partners (alleen beheerder) ---------- */
 var M={list:[],readers:[],linked:{}};
@@ -218,17 +327,17 @@ function readerOpts(sel,partnerId){
  return o}
 function partnerCard(p){
  var id=p.id||'nieuw';
- return '<form class="it pt-pf" data-id="'+esc(id)+'"><div class="pt-pfh"><b>'+esc(p.name||'Nieuwe partner')+'</b>'+(p.id?'<small>'+esc(p.email)+'</small>':'')+'</div>'+
+ return '<form class="it pt-pf" data-id="'+esc(id)+'">'+(p.id?'':'<div class="pt-pfh"><b>Nieuwe partner</b></div>')+
  '<div class="pt-row"><label>Naam<input name="name" value="'+esc(p.name||'')+'" required placeholder="Bijvoorbeeld Café De Haven"></label><label>E-mailadres (voor inloggen)<input name="email" type="email" value="'+esc(p.email||'')+'" required></label></div>'+
- '<div class="pt-row"><label>Percentage van de totale omzet<span class="pt-pct"><input name="share" type="number" min="0" max="100" step="0.5" value="'+esc(p.share_pct!=null?p.share_pct:20)+'" required><i>%</i></span></label><label class="pt-chk"><input name="active" type="checkbox"'+(p.active===false?'':' checked')+'> Actief (mag inloggen)</label></div>'+
- '<div class="pt-rd"><b>Gekoppelde terminals</b><div class="pt-rdl">'+((p.partner_readers||[]).map(function(r){return rdRow(r.reader_id,r.label,p.id)}).join(''))+'</div><button type="button" class="pt-link" data-add>+ Terminal toevoegen</button>'+(M.err?'<small class="pt-warnt">Terminals ophalen uit Stripe lukt nog niet ('+esc(M.err)+').</small>':'')+'</div>'+
+ '<div class="pt-row"><label>Percentage van de netto opbrengst<span class="pt-pct"><input name="share" type="number" min="0" max="100" step="0.5" value="'+esc(p.share_pct!=null?p.share_pct:20)+'" required><i>%</i></span></label><label class="pt-chk"><input name="active" type="checkbox"'+(p.active===false?'':' checked')+'> Actief (mag inloggen)</label></div>'+
+ '<div class="pt-rd"><b>Gekoppelde terminals</b>'+(p.id?'<small class="pt-sub">Koppel een terminal pas los als de lopende periode is afgesloten, anders tellen die verhuren niet meer mee.</small>':'')+'<div class="pt-rdl">'+((p.partner_readers||[]).map(function(r){return rdRow(r.reader_id,r.label,p.id)}).join(''))+'</div><button type="button" class="pt-link" data-add>+ Terminal toevoegen</button>'+(M.err?'<small class="pt-warnt">Terminals ophalen uit Stripe lukt nog niet ('+esc(M.err)+').</small>':'')+'</div>'+
  (p.id?'<div class="pt-acc"><b>Inloggen</b><small>De partner logt in met het e-mailadres hierboven. Stel hier een wachtwoord in (minimaal 8 tekens). De partner kan het daarna zelf wijzigen.</small><div class="pt-accr"><input type="password" name="pw" autocomplete="new-password" placeholder="Nieuw wachtwoord" aria-label="Nieuw wachtwoord voor deze partner"><button type="button" class="pt-mini" data-show>Toon</button><button type="button" class="pt-mini" data-gen>Genereer</button><button type="button" class="pt-mini main" data-setpw>Wachtwoord instellen</button></div><p class="pt-m" data-pm role="status"></p></div>':'<p class="pt-sub">Sla de partner eerst op. Daarna kun je een wachtwoord instellen, zodat de partner kan inloggen.</p>')+'<p class="pt-m" role="alert"></p><div class="acts"><button type="submit">Opslaan</button>'+(p.id?'<button type="button" class="del" data-del>Verwijderen</button>':'<button type="button" class="del" data-cancel>Annuleren</button>')+'</div></form>'}
 function rdRow(rid,label,pid){return '<div class="pt-rdr"><select name="rid">'+readerOpts(rid,pid)+'</select><input name="rlabel" value="'+esc(label||'')+'" placeholder="Naam, bijv. Bar"><button type="button" class="pt-x" data-rm aria-label="Terminal loskoppelen">×</button></div>'}
 function drawManage(){
  var host=$('#pt-manage');if(!host)return;
  host.innerHTML='<div class="pt-card"><div class="pt-ch"><h3>Partners beheren</h3><button class="btn btn-or pt-sm" id="pt-new">+ Nieuwe partner</button></div>'+
  '<details class="pt-how"><summary>Hoe geef ik een partner toegang?</summary><ol><li>Maak hier de partner aan: naam, e-mailadres, percentage en de terminal(s).</li><li>Klik op Opslaan. Onder de partner verschijnt het vak <b>Inloggen</b>. Kies een wachtwoord (of klik op Genereer) en klik op <b>Wachtwoord instellen</b>. Daarmee wordt ook het inlogaccount aangemaakt.</li><li>Stuur de partner de link naar dit portaal, het e-mailadres en het wachtwoord. De partner kan het wachtwoord daarna zelf wijzigen via "Wachtwoord wijzigen".</li></ol></details>'+
- '<div id="pt-forms">'+(M.list.length?M.list.map(partnerCard).join(''):'<p class="pt-empty">Nog geen partners.</p>')+'</div></div>';
+ '<div id="pt-forms">'+(M.list.length?M.list.map(function(p){var n=(p.partner_readers||[]).length;return '<details class="pt-pd"'+(M.list.length===1?' open':'')+'><summary><span><b>'+esc(p.name)+'</b><small>'+esc(p.email)+'</small></span><span class="pt-pdm">'+pct(p.share_pct)+' · '+n+' '+(n===1?'terminal':'terminals')+(p.active===false?' · <em class="pt-off">inactief</em>':'')+'</span></summary>'+partnerCard(p)+'</details>'}).join(''):'<p class="pt-empty">Nog geen partners.</p>')+'</div></div>';
  $('#pt-new').onclick=function(){var f=$('#pt-forms');if($('.pt-pf[data-id="nieuw"]',f))return;var w=document.createElement('div');w.innerHTML=partnerCard({active:true,partner_readers:[{reader_id:'',label:''}]});f.insertBefore(w.firstChild,f.firstChild);wire(f.firstChild);f.firstChild.querySelector('input[name=name]').focus()};
  host.querySelectorAll('.pt-pf').forEach(wire)}
 function genPw(){var a='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',o='',b=new Uint32Array(14);(window.crypto||window.msCrypto).getRandomValues(b);for(var i=0;i<b.length;i++)o+=a[b[i]%a.length];return o}
@@ -247,7 +356,7 @@ function wire(f){
  f.querySelector('[data-add]').onclick=function(){var w=document.createElement('div');w.innerHTML=rdRow('','',id==='nieuw'?null:id);f.querySelector('.pt-rdl').appendChild(w.firstChild);bindRm(f)};
  bindRm(f);
  f.querySelectorAll('select[name=rid]').forEach(function(s){s.onchange=autoLabel});
- var del=f.querySelector('[data-del]');if(del)del.onclick=async function(){if(!confirm('Deze partner en de koppelingen met de terminals verwijderen? Het inlogaccount in Supabase blijft bestaan.'))return;try{await N.deletePartner(id);toast('Partner verwijderd.');manage()}catch(e){m.textContent='Verwijderen mislukt: '+(e.message||'')}};
+ var del=f.querySelector('[data-del]');if(del)del.onclick=async function(){if(!confirm('Deze partner verwijderen? De lopende periode die nog niet is afgesloten vervalt dan. Eerdere uitbetalingen blijven bewaard. Het inlogaccount in Supabase blijft bestaan.'))return;try{await N.deletePartner(id);toast('Partner verwijderd.');manage()}catch(e){m.textContent='Verwijderen mislukt: '+(e.message||'')}};
  var can=f.querySelector('[data-cancel]');if(can)can.onclick=function(){f.remove()};
  f.onsubmit=async function(e){e.preventDefault();m.className='pt-m';m.textContent='Bezig...';
   var base=M.list.filter(function(x){return x.id===id})[0];
@@ -270,13 +379,13 @@ function hashSession(){
  return p.type||'';
 }
 async function start(){
- st.first=true;st.view='overview';st.tab='cijfers';st.partnerId=null;st.data=null;
+ st.first=true;st.view='overview';st.tab='cijfers';st.partnerId=null;st.data=null;st.pay=null;
  shell('<div class="pt-card"><p class="pt-sub">Even laden...</p></div>');
  // e-mailadres uit de sessie halen als dat ontbreekt (na uitnodiging of herstellink)
  var s=rd();if(s&&!s.email){try{var t=await token();var u=await (await fetch(C.url+'/auth/v1/user',{headers:{apikey:C.key,Authorization:'Bearer '+t}})).json();s=rd();s.email=u.email||'';wr(s)}catch(e){}}
  load(false)}
 function demoStart(){
- st.first=true;st.tab='cijfers';st.partnerId=null;st.data=null;
+ st.first=true;st.tab='cijfers';st.partnerId=null;st.data=null;st.pay=null;
  var b=document.getElementById('pt-demo');
  if(!b){b=document.createElement('div');b.id='pt-demo';b.className='pt-demo';root.parentNode.insertBefore(b,root)}
  b.innerHTML='<b>Voorbeeld met nepgegevens.</b> Zo ziet het portaal eruit. <span class="pt-demos"><button class="'+(!st.demoAdmin?'on':'')+'" data-d="p">Als partner</button><button class="'+(st.demoAdmin?'on':'')+'" data-d="a">Als beheerder</button></span>';

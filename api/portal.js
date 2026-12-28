@@ -30,8 +30,8 @@ module.exports = async (req, res) => {
     }
 
     const wantsStripe = partners.some(p => (p.partner_readers || []).length);
-    let charges = [], truncated = false;
-    if (wantsStripe) ({ charges, truncated } = await L.listChargesCached(range));
+    let charges = [], truncated = false, fees = true;
+    if (wantsStripe) ({ charges, truncated, fees } = await L.listChargesCached(range));
 
     const out = partners.map(p => {
       const s = L.summarize(charges, p, range);
@@ -39,8 +39,8 @@ module.exports = async (req, res) => {
     });
 
     if (user.admin && !q.partner) {
-      return L.send(res, 200, { ok: true, admin: true, range: rangeOut, truncated, generated_at: now, partners: out });
+      return L.send(res, 200, { ok: true, admin: true, range: rangeOut, truncated, fees, generated_at: now, partners: out });
     }
-    return L.send(res, 200, { ok: true, admin: user.admin, range: rangeOut, truncated, generated_at: now, partner: out[0] });
+    return L.send(res, 200, { ok: true, admin: user.admin, range: rangeOut, truncated, fees, generated_at: now, partner: out[0] });
   } catch (e) { return L.fail(res, e); }
 };

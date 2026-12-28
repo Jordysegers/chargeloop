@@ -14,6 +14,7 @@ Er zijn drie stappen. Samen kost dit ongeveer 10 minuten. Je plakt nergens een g
 2. Geef de sleutel een naam, bijvoorbeeld "ChargeLoop portaal".
 3. Zet alleen deze rechten op **Lezen** (Read) en laat al het andere op "Geen":
    - **Charges** (Betalingen / Charges and Refunds)
+   - **Balance** (Saldo en saldotransacties), nodig om de transactiekosten te lezen
    - **Terminal** (Terminal Readers)
 4. Maak de sleutel aan en kopieer hem. Hij begint met `rk_live_`. Hij werkt alleen om te lezen, dus er kan niets mee betaald of terugbetaald worden.
 
@@ -28,7 +29,7 @@ Er zijn drie stappen. Samen kost dit ongeveer 10 minuten. Je plakt nergens een g
 
 ## Een partner toevoegen
 1. Ga naar `/portaal` en log in met je beheerders-account (hetzelfde als bij Beheer).
-2. Klik op **Partners beheren** en dan op **Nieuwe partner**.
+2. Klik op **Partners** en dan op **Nieuwe partner**.
 3. Vul de naam, het e-mailadres, het percentage en de terminal(s) in. De terminals haalt het portaal zelf uit Stripe, je kiest ze uit een lijst. Een terminal kan maar aan één partner gekoppeld zijn.
 4. Maak in Supabase een inlog aan met **hetzelfde e-mailadres**: **Authentication**, **Users**, **Add user**, **Create new user** (laat "Auto Confirm User" aan).
 5. Stuur de partner de link naar `/portaal`. Via "Wachtwoord vergeten?" kiest de partner zelf een wachtwoord.
@@ -38,14 +39,27 @@ Er zijn drie stappen. Samen kost dit ongeveer 10 minuten. Je plakt nergens een g
 - Per betaling kijkt het portaal naar de terminal waarop is betaald. Alleen betalingen op de terminals van die partner tellen.
 - **Verhuren** is het aantal betaalde betalingen. **Omzet** is wat is betaald, minus terugbetalingen.
 - Niet meegeteld: mislukte betalingen, alleen gereserveerde bedragen die niet zijn afgeschreven, en betalingen van precies de borg (`DEPOSIT_CENTS`).
-- **Jouw deel** is het ingestelde percentage van de omzet van die terminals.
+- **Netto opbrengst** is de omzet min de transactiekosten van Stripe.
+- **Jouw deel** is het ingestelde percentage van de netto opbrengst van die terminals.
 - Het scherm ververst zichzelf elke 30 seconden.
 
 ## Als er cijfers ontbreken
-Log in als beheerder en ga naar Partners beheren. Zie je daar geen terminals in de lijst, dan is de Stripe-koppeling niet goed. Cijfers kloppen niet? Vergelijk een paar betalingen met het Stripe-dashboard. Bedragen zijn de bedragen zoals betaald via de terminal.
+Log in als beheerder en ga naar Partners. Zie je daar geen terminals in de lijst, dan is de Stripe-koppeling niet goed. Cijfers kloppen niet? Vergelijk een paar betalingen met het Stripe-dashboard. Bedragen zijn de bedragen zoals betaald via de terminal.
 
 ## Stap 4: wachtwoorden instellen (beheerder)
 1. Supabase: Project Settings, API Keys, kopieer de **Secret key**.
 2. Vercel: Settings, Environment Variables, voeg `SUPABASE_SERVICE_ROLE_KEY` toe met die waarde. Daarna **Redeploy**.
-3. Portaal: Partners beheren, kies de partner, onder "Inloggen" vul je een wachtwoord in (of "Genereer") en klik "Wachtwoord instellen".
+3. Portaal: Partners, kies de partner, onder "Inloggen" vul je een wachtwoord in (of "Genereer") en klik "Wachtwoord instellen".
 4. Geef het wachtwoord door aan de partner. De partner kan het zelf wijzigen via "Wachtwoord wijzigen" in het portaal. Wachtwoorden worden nergens opgeslagen.
+
+## Stap 5: uitbetalingen aanzetten
+1. Supabase: **SQL Editor**, **New query**, plak alles uit `supabase-uitbetalingen.sql` en klik **Run**.
+2. Stripe: geef de bestaande beperkte sleutel ook **Lezen** op **Balance** (Saldo). Zonder dat recht zet het portaal geen bedragen vast en zie je daar een melding van.
+
+### Hoe het werkt
+- De partner kiest in het portaal onder **Uitbetalingen** elke maand, elk kwartaal, elk halfjaar of elk jaar, en vult naam en IBAN in.
+- Vijf dagen na het einde van een periode staat het bedrag vast, omdat borg en huur soms pas later worden afgeschreven of terugbetaald. Het vastzetten gebeurt zodra jij inlogt in het portaal.
+- Jij ziet het bedrag bij **Te betalen**, maakt het zelf over en klikt op **Zet op betaald**. De partner ziet dat meteen. Vergissing? Klik op **Ongedaan maken** of bij Betaald op **Terugzetten**.
+- Wisselt een partner van ritme, dan sluit de nieuwe periode aan op de laatste afgesloten periode.
+- Een nieuw percentage geldt voor de hele lopende periode. Een terugbetaling na het vastzetten verandert het bedrag niet meer.
+- Koppel een terminal pas los als de lopende periode is afgesloten.
