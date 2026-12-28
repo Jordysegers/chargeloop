@@ -102,7 +102,7 @@ function demoLayer(){
   changePassword:function(){return wait(1)}}}
 
 /* ---------- schermen ---------- */
-function shell(inner){document.body.classList.remove('pt-in');root.innerHTML=inner}
+function shell(inner){root.innerHTML=inner}
 function loginView(msg,mode){
  stop();var forgot=mode==='forgot';
  shell('<div class="pt-login"><div class="pt-card"><span class="label">Partnerportaal</span><h2>'+(forgot?'Wachtwoord vergeten':'Inloggen')+'</h2><p class="pt-sub">'+(forgot?'Vul je e-mailadres in. Je krijgt een link om een nieuw wachtwoord te kiezen.':'Bekijk realtime hoe vaak jouw ChargeLoop-station is gebruikt en wat jouw deel is.')+'</p><form id="pt-lf" class="it"><label>E-mailadres<input id="pt-e" type="email" autocomplete="username" required></label>'+(forgot?'':'<label>Wachtwoord<input id="pt-p" type="password" autocomplete="current-password" required></label>')+'<p id="pt-m" class="pt-m'+(msg&&msg.ok?' ok':'')+'" role="alert">'+esc(msg&&msg.t||'')+'</p><div class="acts"><button type="submit" class="btn btn-or">'+(forgot?'Stuur link':'Inloggen')+'</button></div></form><p class="pt-alt"><a href="#" id="pt-sw">'+(forgot?'Terug naar inloggen':'Wachtwoord vergeten?')+'</a></p>'+(DEMO?'':'<p class="pt-hint">Nog geen account? Je krijgt je inloggegevens van ChargeLoop zodra je partner bent.</p>')+'</div></div>');
@@ -166,7 +166,7 @@ function render(){
   if(st.tab!=='uit')st.tab='cijfers';
   html=bar(who,back)+nav()+(st.tab==='uit'?'<div id="pt-pay"></div>':rangeTabs()+feeWarn(d)+(d.truncated?'<p class="pt-warn">Er zijn heel veel betalingen in deze periode. De cijfers zijn mogelijk niet volledig. Kies een kortere periode.</p>':'')+dash(p,d.range.label));
  }
- document.body.classList.add('pt-in');root.innerHTML=html;bind();stamp();
+ root.innerHTML=html;bind();stamp();
  var b=$('#pt-back');if(b)b.onclick=function(){st.partnerId=null;st.view='overview';st.pay=null;load(true)};
  root.querySelectorAll('[data-open]').forEach(function(r){r.onclick=function(){st.partnerId=r.getAttribute('data-open');st.pay=null;load(true)};r.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();r.onclick()}}});
  root.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){st.tab=b.getAttribute('data-tab');st.tr=st.tab==='terminals'?null:st.tr;render();window.scrollTo({top:0});if(st.tab==='cijfers')load(false);else schedule()}});
@@ -307,7 +307,7 @@ function payForm(box,p,o){
 function setupView(p){
  stop();shell('<div class="pt-login"><div class="pt-card" id="pt-first"></div></div>');
  payForm($('#pt-first'),p,{head:'<span class="label">Eerste keer inloggen</span><h2>Welkom, '+esc(p.name)+'</h2><p class="pt-sub pt-intro">Waar mogen we jouw deel naartoe overmaken? Vul dit een keer in, daarna zie je je cijfers. Je kunt het later altijd wijzigen.</p>',btn:'Opslaan en verder',cancel:logoutNow,cancelT:'Uitloggen',done:async function(){st.setup=true;st.pay=null;await load(false);toast('Opgeslagen. Welkom in je portaal.')}});
- document.body.classList.add('pt-in');var f=$('#pt-first .pt-sf');f.insertBefore($('fieldset',f),$('.pt-m',f));$('legend',f).textContent='Hoe vaak wil je uitbetaald worden?'}
+ var f=$('#pt-first .pt-sf');f.insertBefore($('fieldset',f),$('.pt-m',f));$('legend',f).textContent='Hoe vaak wil je uitbetaald worden?'}
 
 function drawPartnerPay(h,p){
  var cur=p.next.filter(function(n){return n.state==='current'})[0],pend=p.next.filter(function(n){return n.state!=='current'}).reverse(),s=p.settings,ready=!!(s.iban&&s.account_name),adm=isAdmin();
