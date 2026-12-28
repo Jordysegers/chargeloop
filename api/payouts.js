@@ -26,6 +26,7 @@ module.exports = async (req, res) => {
     const { rows, notice, view } = await P.settle({ partners, token, all, admin: user.admin, now });
     if (all) return L.send(res, 200, { ok: true, notice, partners: partners.map(view), payouts: rows });
     const me = partners[0];
-    return L.send(res, 200, { ok: true, notice, partner: { ...view(me), payouts: rows.filter(r => r.partner_id === me.id) } });
+    const partner = { ...view(me), payouts: rows.filter(r => r.partner_id === me.id) };
+    return L.send(res, 200, { ok: true, notice, partner: user.admin ? partner : L.forPartner(partner) });
   } catch (e) { return L.fail(res, e); }
 };

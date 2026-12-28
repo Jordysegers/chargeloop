@@ -2982,3 +2982,5 @@ body[data-page="portaal"] main>section:first-child{padding-top:28px!important}bo
 .pt-pc .on::before,.pt-pc .off::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1F9D57;margin-right:7px;vertical-align:1px}.pt-pc .off::before{background:#9AA8B5}
 @media(max-width:860px){.pt .pt-pd>summary{display:grid!important;grid-template-columns:48px minmax(0,1fr) 20px;gap:12px 14px;padding:16px!important}.pt-pd>summary::after{grid-column:3;grid-row:1}.pt .pt-pd>summary>.pt-pc{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px}.pt .pt-pd>.pt-pf{padding:16px!important}}
 .pt-rd>small{display:block;margin:2px 0 8px}.pt-pc small{white-space:nowrap}
+.pt .pt-kpis.pt-k2{grid-template-columns:1fr 1fr}.pt .pt-k2 .pt-k.main,.pt .pt-k2 .pt-k:last-child{grid-column:auto}.pt .pt-k2 .pt-k:last-child b{font-size:40px;line-height:1.15}@media(max-width:860px){.pt .pt-k2 .pt-k b{font-size:32px!important}}
+.pt .pt-t4 .pt-th,.pt .pt-t4 .pt-tr{grid-template-columns:1.6fr .8fr 1fr 1.2fr}@media(max-width:860px){.pt .pt-t4 .pt-tr{grid-template-columns:1fr 1fr}}

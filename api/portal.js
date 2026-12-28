@@ -43,6 +43,6 @@ module.exports = async (req, res) => {
       const all = charges.reduce((n, c) => n + (L.feeOf(c) || 0), 0), shown = out.reduce((n, p) => n + p.totals.fee_cents, 0);
       return L.send(res, 200, { ok: true, admin: true, range: rangeOut, truncated, fees, generated_at: now, other_fee_cents: Math.max(0, all - shown), partners: out });
     }
-    return L.send(res, 200, { ok: true, admin: user.admin, range: rangeOut, truncated, fees, generated_at: now, partner: out[0] });
+    return L.send(res, 200, { ok: true, admin: user.admin, range: rangeOut, truncated, fees, generated_at: now, partner: user.admin ? out[0] : L.forPartner(out[0]) });
   } catch (e) { return L.fail(res, e); }
 };
