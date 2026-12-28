@@ -6,6 +6,12 @@
    "maxDuration": 30
   }
  },
+ "crons": [
+  {
+   "path": "/api/payout-mail",
+   "schedule": "15 7 6 * *"
+  }
+ ],
  "headers": [
   {
    "source": "/portaal",

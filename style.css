@@ -2965,3 +2965,7 @@ body[data-page="portaal"] main>section:first-child{padding-top:28px!important}bo
 .pt-calc .s{padding:4px 0 4px 16px!important;border:0!important;font-size:14px!important}.pt-calc .s dd{font-weight:500}
 .pt-per{font-weight:600;margin:18px 0 4px}.pt-tot{text-align:right}.pt-tot small{display:block;color:var(--muted);font-size:14px}
 @media(max-width:860px){.pt .pt-kpis.pt-k5{grid-template-columns:1fr 1fr}.pt .pt-t7 .pt-tr{grid-template-columns:1fr 1fr}}
+.pt-sta{margin:14px 0 4px}.pt-sta>small{font-size:14px;color:var(--muted)}.pt-sta dt span{margin-left:10px;font-size:14px;font-weight:400;opacity:.85}.pt-po .pt-sta{max-width:none}.pt .pt-next .pt-sta>small{color:#C9D4DE}
+.pt-mail{display:flex;align-items:center;justify-content:space-between;gap:20px}.pt-mail h3{margin:0 0 4px}.pt-mail p{margin:0}.pt-mail .btn{flex:none}
+@media(max-width:860px){.pt-mail{flex-direction:column;align-items:stretch}}
+.pt .pt-mail .btn{border:1px solid rgba(2,41,67,.25)!important}

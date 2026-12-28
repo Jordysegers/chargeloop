@@ -58,11 +58,19 @@ Log in als beheerder en ga naar Partners. Zie je daar geen terminals in de lijst
 
 ### Hoe het werkt
 - Bij de eerste keer inloggen vult de partner verplicht het rekeningnummer en de rekeninghouder in en kiest hoe vaak er wordt uitbetaald (maand, kwartaal, halfjaar of jaar). Wijzigen kan later onder **Uitbetalingen**. Dit geldt ook voor bestaande partners die dit nog niet hebben ingevuld.
-- Vijf dagen na het einde van een periode staat het bedrag vast, omdat borg en huur soms pas later worden afgeschreven of terugbetaald. Het vastzetten gebeurt zodra jij inlogt in het portaal.
-- Jij ziet het bedrag bij **Te betalen**, maakt het zelf over en klikt op **Zet op betaald**. De partner ziet dat meteen. Vergissing? Klik op **Ongedaan maken** of bij Betaald op **Terugzetten**.
+- Vijf dagen na het einde van een periode staat het bedrag vast, omdat borg en huur soms pas later worden afgeschreven of terugbetaald. Het vastzetten gebeurt zodra jij inlogt in het portaal, of vanzelf bij de maandmail.
+- Stripe betaalt alles uit aan ChargeLoop. Jij ziet bij **Te betalen** wat elke partner krijgt, met het bedrag per station, en maakt dat zelf in een keer over. Klik daarna op **Zet op overgemaakt**. Datum en tijd worden bewaard en staan bij **Overgemaakt**. Vergissing? Klik op **Zet op niet overgemaakt**.
 - **Drempel van 10 euro:** open periodes van een partner tellen op. Pas bij 10 euro of meer (inclusief btw) staat het bij **Te betalen**, als een overboeking. Tot die tijd staat het bij **Komt eraan**. De drempel staat bovenin `portal.js` als `MIN_CENTS`.
 - **Btw:** alle bedragen zijn inclusief 21% btw. Het bedrag exclusief btw staat erbij. Het partnerdeel wordt dus als bedrag inclusief btw behandeld. Laat je boekhouder dit bevestigen, ook voor partners die onder de kleineondernemersregeling vallen.
 - **Transactiekosten:** wat Stripe inhoudt op verhuringen staat apart bij de cijfers, per terminal, per verhuur en per uitbetaling. De beheerder ziet ook de kosten op andere betalingen, zoals borg.
 - Wisselt een partner van ritme, dan sluit de nieuwe periode aan op de laatste afgesloten periode.
 - Een nieuw percentage geldt voor de hele lopende periode. Een terugbetaling na het vastzetten verandert het bedrag niet meer.
 - Koppel een terminal pas los als de lopende periode is afgesloten.
+
+## Stap 6: maandmail met de uitbetalingen
+Op de 6e van elke maand krijg je een mail met het bedrag per partner en per station. Hij gaat naar hetzelfde adres als de aanvragen van de website (`MAIL_TO`, standaard info@chargeloop.nl).
+
+1. Vercel, **Settings**, **Environment Variables**: voeg `CRON_SECRET` toe. Verzin zelf een lange, willekeurige waarde van minstens 32 letters en cijfers. Je hoeft hem nergens anders in te vullen.
+2. Staat `SUPABASE_SERVICE_ROLE_KEY` er nog niet? Voeg die dan ook toe, zie stap 4.
+3. Doe een **Redeploy**.
+4. Portaal, **Uitbetalingen**, onderaan bij **Maandmail**: klik op **Stuur hem nu**. Komt de mail binnen zonder melding over `CRON_SECRET`, dan is alles goed ingesteld.
