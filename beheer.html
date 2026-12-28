@@ -32,7 +32,7 @@ var MEDIA=[['laad-telefoon.webp','Home'],['step1.webp','Home, stap 1'],['step2.w
  ['og-image.jpg','Standaardafbeelding voor Google en gedeelde links','Dit is de afbeelding die Google en WhatsApp standaard bij je pagina\'s tonen.'],['logo.png','Logo bovenaan elke pagina'],['logo-footer.png','Logo in de footer'],['icon-512.png','Logo in je bedrijfsgegevens voor Google','Google gebruikt deze als logo van ChargeLoop.'],
  ['lightning.png','Home, icoontje'],['usb-c.png','Home, icoontje'],['micro-usb.png','Home, icoontje'],
  ['signature-strip.png','E-mailhandtekening'],['icon-mail.png','E-mailhandtekening'],['icon-tel.png','E-mailhandtekening'],
- ['station.webp',''],['station-zaak.webp',''],['logo.jpg','']];
+ ['logo.jpg','']];
 async function vMedia(){
  var hide={},del={},seo={};try{var d=await db.doc('settings/media').get();if(d.exists&&d.data()){hide=d.data().hide||{};del=d.data().del||{}}}catch(e){LE(e)}
  try{var s2=await db.doc('settings/seo').get();if(s2.exists)seo=s2.data()||{}}catch(e){}
