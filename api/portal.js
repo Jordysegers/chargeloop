@@ -39,7 +39,9 @@ module.exports = async (req, res) => {
     });
 
     if (user.admin && !q.partner) {
-      return L.send(res, 200, { ok: true, admin: true, range: rangeOut, truncated, fees, generated_at: now, partners: out });
+      // Stripe houdt ook kosten in op betalingen die niet bij een partner horen, zoals borg. Die laten we apart zien.
+      const all = charges.reduce((n, c) => n + (L.feeOf(c) || 0), 0), shown = out.reduce((n, p) => n + p.totals.fee_cents, 0);
+      return L.send(res, 200, { ok: true, admin: true, range: rangeOut, truncated, fees, generated_at: now, other_fee_cents: Math.max(0, all - shown), partners: out });
     }
     return L.send(res, 200, { ok: true, admin: user.admin, range: rangeOut, truncated, fees, generated_at: now, partner: out[0] });
   } catch (e) { return L.fail(res, e); }

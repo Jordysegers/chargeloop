@@ -2959,3 +2959,9 @@ body[data-page="portaal"] main>section:first-child{padding-top:28px!important}bo
 .ck button{flex:none;background:none;border:0;padding:3px 0;font:inherit;font-size:14px;line-height:18px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:#4A5E70}.ck .ck-g{color:#022943;font-weight:600}
 .ck-st{min-height:1.5em;margin-top:12px}.md-again{justify-self:start;background:none;border:0;padding:4px 0;font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:#C0392B}
 @media(max-width:600px){.ck li{flex-wrap:wrap;gap:6px 18px}.ck label{flex:1 0 100%}.ck .ck-g{margin-left:38px}.ck .ck-d{margin-left:38px}.ck .ck-g+.ck-d{margin-left:0}}
+/* Portaal: transactiekosten, btw en drempel */
+.pt .pt-kpis.pt-k5{grid-template-columns:repeat(4,1fr)}.pt .pt-k5 .pt-k.main{grid-column:1/-1}.pt .pt-k5 .pt-k:last-child{grid-column:auto}
+.pt .pt-t7 .pt-th,.pt .pt-t7 .pt-tr{grid-template-columns:1.8fr .5fr .8fr 1fr .9fr 1fr 1fr}
+.pt-calc .s{padding:4px 0 4px 16px!important;border:0!important;font-size:14px!important}.pt-calc .s dd{font-weight:500}
+.pt-per{font-weight:600;margin:18px 0 4px}.pt-tot{text-align:right}.pt-tot small{display:block;color:var(--muted);font-size:14px}
+@media(max-width:860px){.pt .pt-kpis.pt-k5{grid-template-columns:1fr 1fr}.pt .pt-t7 .pt-tr{grid-template-columns:1fr 1fr}}
