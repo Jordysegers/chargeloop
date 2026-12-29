@@ -2984,3 +2984,9 @@ body[data-page="portaal"] main>section:first-child{padding-top:28px!important}bo
 .pt-rd>small{display:block;margin:2px 0 8px}.pt-pc small{white-space:nowrap}
 .pt .pt-kpis.pt-k2{grid-template-columns:1fr 1fr}.pt .pt-k2 .pt-k.main,.pt .pt-k2 .pt-k:last-child{grid-column:auto}.pt .pt-k2 .pt-k:last-child b{font-size:40px;line-height:1.15}@media(max-width:860px){.pt .pt-k2 .pt-k b{font-size:32px!important}}
 .pt .pt-t4 .pt-th,.pt .pt-t4 .pt-tr{grid-template-columns:1.6fr .8fr 1fr 1.2fr}@media(max-width:860px){.pt .pt-t4 .pt-tr{grid-template-columns:1fr 1fr}}
+
+/* iconen bij Waarom ChargeLoop */
+.wm li{justify-content:flex-start;gap:10px}.wm li .wm-i+h3{margin-top:auto;padding-top:14px}
+@media(max-width:700px){.wm li .wm-i+h3{padding-top:0}}
+.wm-i{display:block;width:52px;height:52px;margin:0 0 0 -4px;fill:none;stroke:#022943;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}.wm-i .o{stroke:#FE6615}.wm-i .v{fill:#FE6615;stroke:none}.wm-i .n{fill:#022943;stroke:none}.wm-i .w{stroke:#fff;stroke-width:1.9}
+@media(max-width:700px){.wm-i{width:46px;height:46px}.wm li .wm-i+h3{margin-top:10px}}
