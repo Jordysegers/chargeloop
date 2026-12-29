@@ -1464,7 +1464,7 @@ h3{font-weight:700!important}
 .b3 b,.br b,.eur b,.flat3 .no,.gprice b,.mdl .mnum,.mslots b,.pt-k b,.stc b.n,.tl b,.vl b,.fig b,.nums b,.vs-c .big,.crow b,.wi b,.lu .n{font-weight:800!important}
 .b-sand{background:#EEF1F5}
 /* Header: geen cirkels, bliksems of golf; een rustige foto onder een donkerblauwe laag */
-.top{background:linear-gradient(180deg,rgba(2,41,67,.93) 0%,rgba(2,41,67,.86) 100%),url(zaak-cafe.webp) center 40%/cover no-repeat!important}
+.top{background:linear-gradient(180deg,rgba(2,41,67,.93) 0%,rgba(2,41,67,.86) 100%),url(zaak-cafe.webp?v=1798830000) center 40%/cover no-repeat!important}
 .top::before,.top::after{display:none!important}
 .wavebox{display:none!important}
 .nohero .hero{padding-bottom:72px}
@@ -2572,7 +2572,7 @@ h3{font-weight:700!important}
 .b3 b,.br b,.eur b,.flat3 .no,.gprice b,.mdl .mnum,.mslots b,.pt-k b,.stc b.n,.tl b,.vl b,.fig b,.nums b,.vs-c .big,.crow b,.wi b,.lu .n{font-weight:800!important}
 .b-sand{background:#EEF1F5}
 /* Header: geen cirkels, bliksems of golf; een rustige foto onder een donkerblauwe laag */
-.top{background:linear-gradient(180deg,rgba(2,41,67,.93) 0%,rgba(2,41,67,.86) 100%),url(zaak-cafe.webp) center 40%/cover no-repeat!important}
+.top{background:linear-gradient(180deg,rgba(2,41,67,.93) 0%,rgba(2,41,67,.86) 100%),url(zaak-cafe.webp?v=1798830000) center 40%/cover no-repeat!important}
 .top::before,.top::after{display:none!important}
 .wavebox{display:none!important}
 .nohero .hero{padding-bottom:72px}
