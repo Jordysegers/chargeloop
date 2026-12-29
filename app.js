@@ -146,7 +146,7 @@ async function footer(){
  var wa='https://wa.me/'+c.tel.replace(/[^\d]/g,'');
  document.querySelectorAll('[data-wa]').forEach(function(a){a.href=wa});document.querySelectorAll('[data-tel]').forEach(function(a){a.href=telhref(c.tel);a.textContent=c.tel});
  document.querySelectorAll('[data-soc]').forEach(function(n){n.innerHTML=soc(c)});
- if(f)f.innerHTML='<div class="wrap"><div class="fcols"><div><a class="lg plain" href="/"><img src="logo.png" alt="ChargeLoop"></a><p class="fp">Tap, Charge &amp; Return. Pak een powerbank, laad op en ga weer door.</p><div class="soc">'+soc(c)+'</div></div>'+
+ if(f)f.innerHTML='<div class="wrap"><div class="fcols"><div><a class="lg plain" href="/"><img src="logo-voet.png" width="840" height="191" alt="ChargeLoop"></a><p class="fp">Tap, Charge &amp; Return. Pak een powerbank, laad op en ga weer door.</p><div class="soc">'+soc(c)+'</div></div>'+
  '<div><h4>Voor jou</h4><a href="/#hoe-het-werkt">Hoe het werkt</a><a href="vind-een-station">Vind een station</a><a href="faq">FAQ</a><a href="contact">Contact</a></div>'+
  '<div><h4>Voor bedrijven</h4><a href="voor-bedrijven">Partner worden</a><a href="voor-bedrijven#stations">Onze modellen</a><a href="evenementen-en-festivals">Evenementen &amp; festivals</a><a href="portaal">Partner inloggen</a></div>'+
  '<div><h4>Contact</h4><div class="cl">'+IC.pinm+'<span>'+esc(c.adres||DEF.contact.adres).split(',').map(function(x){return x.trim()}).join('<br>')+'</span></div><a class="cl" href="mailto:'+esc(c.email)+'">'+IC.mailm+'<span>'+esc(c.email)+'</span></a><a class="cl" href="'+wa+'" target="_blank" rel="noopener">'+IC.wa+'<span>WhatsApp</span></a></div></div>'+
