@@ -24,9 +24,10 @@ async function mail(subject, html, text, once) {
   if (!key) throw new L.HttpError(503, 'geen_mail', 'RESEND_API_KEY ontbreekt in Vercel.');
   const headers = { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' };
   if (once) headers['Idempotency-Key'] = once; // Vercel kan een taak een enkele keer dubbel starten
+  const cc = (process.env.MAIL_CC || '').split(',').map(s => s.trim()).filter(Boolean);
   const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers, body: JSON.stringify({
     from: process.env.MAIL_FROM || 'ChargeLoop Website <website@chargeloop.nl>',
-    to: (process.env.MAIL_TO || 'info@chargeloop.nl').split(',').map(s => s.trim()).filter(Boolean), subject, html, text }) });
+    to: (process.env.MAIL_TO || 'info@chargeloop.nl').split(',').map(s => s.trim()).filter(Boolean), ...(cc.length ? { cc } : {}), subject, html, text }) });
   if (!r.ok) { console.error('Resend fout', r.status); throw new L.HttpError(502, 'mail', 'Versturen via Resend is mislukt (' + r.status + ').'); }
 }
 const frame = (title, body) => '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#022943;max-width:600px">' +

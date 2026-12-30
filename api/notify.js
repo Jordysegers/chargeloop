@@ -5,6 +5,7 @@
 //   RESEND_API_KEY  de API-sleutel uit Resend (verplicht)
 //   MAIL_FROM       afzender, bijv. "ChargeLoop Website <website@chargeloop.nl>" (domein moet geverifieerd zijn in Resend)
 //   MAIL_TO         ontvanger, standaard info@chargeloop.nl
+//   MAIL_CC         extra ontvanger in de CC (mag leeg blijven, meerdere met een komma)
 
 const TYPES = {
   contact: 'Contactformulier',
@@ -90,6 +91,8 @@ module.exports = async (req, res) => {
       to: (process.env.MAIL_TO || 'info@chargeloop.nl').split(',').map(s => s.trim()).filter(Boolean),
       subject, html, text,
     };
+    const cc = (process.env.MAIL_CC || '').split(',').map(s => s.trim()).filter(Boolean);
+    if (cc.length) payload.cc = cc;
     if (validReply) payload.reply_to = validReply;
 
     const r = await fetch('https://api.resend.com/emails', {
