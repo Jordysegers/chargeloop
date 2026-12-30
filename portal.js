@@ -66,9 +66,9 @@ function realLayer(){
  return {
   portal:function(range,pid){return call('/api/portal?range='+encodeURIComponent(range)+(pid?'&partner='+encodeURIComponent(pid):''))},
   readers:function(){return call('/api/readers')},
-  list:function(){return rest('partners?select=id,name,email,share_pct,active,partner_readers(reader_id,label)&order=name.asc')},
+  list:function(){return rest('partners?select=id,name,email,share_pct,active,created_at,partner_readers(reader_id,label)&order=name.asc')},
   savePartner:async function(p){
-   var body={name:p.name,email:p.email,share_pct:p.share_pct,active:p.active},id=p.id;
+   var body={name:p.name,email:p.email,share_pct:p.share_pct,active:p.active},id=p.id;if(p.start)body.created_at=p.start+'-01T12:00:00Z';
    if(id)await rest('partners?id=eq.'+id,'PATCH',body);else{var r=await rest('partners','POST',body,'return=representation');id=r[0].id}
    var have={};(p._orig||[]).forEach(function(x){have[x.reader_id]=1});var want={};p.readers.forEach(function(x){want[x.reader_id]=1});
    for(var k in have)if(!want[k])await rest('partner_readers?reader_id=eq.'+encodeURIComponent(k)+'&partner_id=eq.'+id,'DELETE');
@@ -110,7 +110,7 @@ function demoLayer(){
    var p=P.filter(function(x){return x.id===(pid||'d1')})[0];return wait({ok:true,admin:st.demoAdmin,range:rg,generated_at:Date.now(),partner:build(p,range)})},
   readers:function(){return wait({ok:true,recent:{total:100,without_reader:6,by_reader:{tmr_demo_1:31,tmr_demo_2:22,tmr_demo_3:19,tmr_demo_4:12,tmr_demo_6:10}},readers:[{id:'tmr_demo_1',label:'Bar',status:'online',device_type:'bbpos_wisepos_e'},{id:'tmr_demo_2',label:'Terras',status:'online'},{id:'tmr_demo_3',label:'Lobby',status:'online'},{id:'tmr_demo_4',label:'Hoofdpodium',status:'online'},{id:'tmr_demo_5',label:'Camping',status:'offline'},{id:'tmr_demo_6',label:'Foodcourt',status:'online'},{id:'tmr_demo_7',label:'Nieuw station',status:'online'}],linked:[]})},
   list:function(){return wait(P)},
-  savePartner:function(p){if(!p.id){p.id='d'+(P.length+1+Math.floor(Math.random()*999));P.push({id:p.id,name:p.name,email:p.email,share_pct:p.share_pct,active:p.active,partner_readers:p.readers.map(function(r){return {reader_id:r.reader_id,label:r.label}})})}else{var x=P.filter(function(q){return q.id===p.id})[0];x.name=p.name;x.email=p.email;x.share_pct=p.share_pct;x.active=p.active;x.partner_readers=p.readers.map(function(r){return {reader_id:r.reader_id,label:r.label}})}return wait(p.id)},
+  savePartner:function(p){if(!p.id){p.id='d'+(P.length+1+Math.floor(Math.random()*999));P.push({id:p.id,name:p.name,email:p.email,share_pct:p.share_pct,active:p.active,created_at:p.start?p.start+'-01T12:00:00Z':undefined,partner_readers:p.readers.map(function(r){return {reader_id:r.reader_id,label:r.label}})})}else{var x=P.filter(function(q){return q.id===p.id})[0];x.name=p.name;x.email=p.email;x.share_pct=p.share_pct;x.active=p.active;if(p.start)x.created_at=p.start+'-01T12:00:00Z';x.partner_readers=p.readers.map(function(r){return {reader_id:r.reader_id,label:r.label}})}return wait(p.id)},
   deletePartner:function(id){P=P.filter(function(x){return x.id!==id});return wait(1)},
   first:function(on){SET.d1=on?{freq:'month',account_name:'',iban:'',iban_changed_at:null}:{freq:'month',account_name:'Café De Haven B.V.',iban:'NL91ABNA0417164300',iban_changed_at:null}},
   payouts:function(pid){if(st.demoAdmin&&!pid)return wait({ok:true,partners:P.map(pview),payouts:PO.slice().sort(function(a,b){return a.period_end<b.period_end?1:-1})});var p=P.filter(function(x){return x.id===(pid||'d1')})[0],v=pview(p);v.payouts=PO.filter(function(q){return q.partner_id===p.id});return wait({ok:true,partner:v})},
@@ -368,11 +368,16 @@ function readerOpts(sel,partnerId){
  M.readers.forEach(function(r){seen[r.id]=1;var other=M.linked[r.id]&&M.linked[r.id]!==partnerId;o+='<option value="'+esc(r.id)+'"'+(r.id===sel?' selected':'')+(other?' disabled':'')+'>'+esc((r.label?r.label+' · ':'')+r.id+(r.status?' · '+r.status:'')+(other?' (al gekoppeld)':''))+'</option>'});
  if(sel&&!seen[sel])o+='<option value="'+esc(sel)+'" selected>'+esc(sel)+'</option>';
  return o}
+// Uitbetalingen tellen vanaf de 1e van de maand van partners.created_at (zie openPeriods in lib/payouts.js).
+function startMonth(p){var d=p.created_at?new Date(p.created_at):new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)}
+function startOpts(p){var cur=startMonth(p),d=new Date(),l=[];for(var i=0;i<24;i++){var x=new Date(d.getFullYear(),d.getMonth()-i,1);l.push(x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2))}if(l.indexOf(cur)<0)l.push(cur);
+ return l.map(function(m){return '<option value="'+m+'"'+(m===cur?' selected':'')+'>'+cap(MONL[+m.slice(5)-1])+' '+m.slice(0,4)+'</option>'}).join('')}
 function partnerCard(p){
  var id=p.id||'nieuw';
  return '<form class="it pt-pf" data-id="'+esc(id)+'">'+(p.id?'':'<div class="pt-pfh"><b>Nieuwe partner</b></div>')+
  '<div class="pt-row"><label>Naam<input name="name" value="'+esc(p.name||'')+'" required placeholder="Bijvoorbeeld Café De Haven"></label><label>E-mailadres (voor inloggen)<input name="email" type="email" value="'+esc(p.email||'')+'" required></label></div>'+
  '<div class="pt-row"><label>Percentage van de netto opbrengst<span class="pt-pct"><input name="share" type="number" min="0" max="100" step="0.5" value="'+esc(p.share_pct!=null?p.share_pct:20)+'" required><i>%</i></span></label><label class="pt-chk"><input name="active" type="checkbox"'+(p.active===false?'':' checked')+'> Actief (mag inloggen)</label></div>'+
+ '<div class="pt-row"><label>Uitbetalen vanaf<select name="start">'+startOpts(p)+'</select></label><small class="pt-sub">Kies de maand waarin het station is geplaatst. Verhuren van daarvoor tellen niet mee bij Uitbetalingen. Dit kan tot de eerste periode is afgesloten.</small></div>'+
  '<div class="pt-rd"><b>Gekoppelde terminals</b>'+(p.id?'<small class="pt-sub">Koppel een terminal pas los als de lopende periode is afgesloten, anders tellen die verhuren niet meer mee.</small>':'')+'<div class="pt-rdl">'+((p.partner_readers||[]).map(function(r){return rdRow(r.reader_id,r.label,p.id)}).join(''))+'</div><button type="button" class="pt-link" data-add>+ Terminal toevoegen</button>'+(M.err?'<small class="pt-warnt">Terminals ophalen uit Stripe lukt nog niet ('+esc(M.err)+').</small>':'')+'</div>'+
  (p.id?'<div class="pt-acc"><b>Inloggen</b><small>De partner logt in met het e-mailadres hierboven. Stel hier een wachtwoord in (minimaal 8 tekens). De partner kan het daarna zelf wijzigen.</small><div class="pt-accr"><input type="password" name="pw" autocomplete="new-password" placeholder="Nieuw wachtwoord" aria-label="Nieuw wachtwoord voor deze partner"><button type="button" class="pt-mini" data-show>Toon</button><button type="button" class="pt-mini" data-gen>Genereer</button><button type="button" class="pt-mini main" data-setpw>Wachtwoord instellen</button></div><p class="pt-m" data-pm role="status"></p></div>':'<p class="pt-sub">Sla de partner eerst op. Daarna kun je een wachtwoord instellen, zodat de partner kan inloggen.</p>')+'<p class="pt-m" role="alert"></p><div class="acts"><button type="submit">Opslaan</button>'+(p.id?'<button type="button" class="del" data-del>Verwijderen</button>':'<button type="button" class="del" data-cancel>Annuleren</button>')+'</div></form>'}
 function rdRow(rid,label,pid){return '<div class="pt-rdr"><select name="rid">'+readerOpts(rid,pid)+'</select><input name="rlabel" value="'+esc(label||'')+'" placeholder="Naam, bijv. Bar"><button type="button" class="pt-x" data-rm aria-label="Terminal loskoppelen">×</button></div>'}
@@ -408,7 +413,7 @@ function wire(f){
   var base=M.list.filter(function(x){return x.id===id})[0];
   var rows=[].slice.call(f.querySelectorAll('.pt-rdr')).map(function(r){return {reader_id:r.querySelector('select').value,label:r.querySelector('input').value.trim()}}).filter(function(r){return r.reader_id});
   var ids={},dup=false;rows.forEach(function(r){if(ids[r.reader_id])dup=true;ids[r.reader_id]=1});if(dup){m.textContent='Een terminal staat dubbel in de lijst.';return}
-  var p={id:id==='nieuw'?null:id,name:f.name.value.trim(),email:f.email.value.trim().toLowerCase(),share_pct:parseFloat(String(f.share.value).replace(',','.')),active:f.active.checked,readers:rows,_orig:base?(base.partner_readers||[]):[]};
+  var p={id:id==='nieuw'?null:id,name:f.name.value.trim(),email:f.email.value.trim().toLowerCase(),share_pct:parseFloat(String(f.share.value).replace(',','.')),active:f.active.checked,start:!base||f.start.value!==startMonth(base)?f.start.value:null,readers:rows,_orig:base?(base.partner_readers||[]):[]};
   if(!(p.share_pct>=0&&p.share_pct<=100)){m.textContent='Vul een percentage tussen 0 en 100 in.';return}
   try{await N.savePartner(p);toast('Opgeslagen.');manage()}
   catch(x){var t=String(x.message||'');m.textContent=/duplicate|23505|unique/i.test(t+x.code)?'Dit e-mailadres of deze terminal is al in gebruik bij een andere partner.':'Opslaan mislukt: '+t}}}
